@@ -11,7 +11,7 @@ import streamlit as st
 
 import db
 import respaldo
-from configuracion import cargar_configuracion
+from configuracion import GRUPOS_POR_DIA, cargar_configuracion, filtrar_ejercicios
 from datos_ejemplo import cargar_datos_ejemplo
 from importar_notas import RIR_POR_DEFECTO, importar, interpretar
 from progresion import resumen_sesion, sugerir_proxima_sesion
@@ -77,8 +77,13 @@ if base == "Ejemplo":
 fecha = st.date_input("Fecha", value="today", format="DD/MM/YYYY")
 fecha_iso = fecha.isoformat()
 ejercicios = {e["id"]: e for e in db.listar_ejercicios(conexion)}
+# Solo filtra la lista (no se guarda). Upper = push + pull + core; Lower = legs + core.
+tipo_dia = st.segmented_control(
+    "Día", list(GRUPOS_POR_DIA), default="Todos", required=True, key=f"{base}_tipo_dia",
+)
+visibles = filtrar_ejercicios(list(ejercicios.values()), tipo_dia)
 ejercicio_id = st.selectbox(
-    "Ejercicio", list(ejercicios), format_func=lambda i: ejercicios[i]["nombre"]
+    "Ejercicio", [e["id"] for e in visibles], format_func=lambda i: ejercicios[i]["nombre"]
 )
 ejercicio = ejercicios[ejercicio_id]
 

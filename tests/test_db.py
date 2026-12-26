@@ -186,3 +186,42 @@ def test_carpeta_de_datos():
 def test_rutas_de_bases_en_pc_y_telefono():
     assert db.rutas_de_bases("win32") == {"Real": "./gym.db", "Ejemplo": "./ejemplo.db"}
     assert db.rutas_de_bases("emscripten") == {"Real": "/mnt/gym.db"}  # sin "Ejemplo"
+
+# ---------- Fase 2: migración ----------
+
+ESQUEMA_ANTIGUO = """
+CREATE TABLE modos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE, rep_min INTEGER NOT NULL,
+    rep_max INTEGER NOT NULL, rir_min INTEGER NOT NULL, rir_max INTEGER NOT NULL,
+    descanso_compuesto TEXT NOT NULL, descanso_aislado TEXT NOT NULL, fuente TEXT NOT NULL);
+CREATE TABLE ejercicios (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE,
+    modo_id INTEGER NOT NULL REFERENCES modos(id), rep_min INTEGER NOT NULL, rep_max INTEGER NOT NULL,
+    incremento_kg REAL NOT NULL, unidad_ingreso TEXT NOT NULL, mancuernas INTEGER NOT NULL,
+    tipo TEXT NOT NULL);
+CREATE TABLE sesiones (id INTEGER PRIMARY KEY, fecha TEXT NOT NULL);
+CREATE TABLE series (id INTEGER PRIMARY KEY, sesion_id INTEGER NOT NULL REFERENCES sesiones(id),
+    ejercicio_id INTEGER NOT NULL REFERENCES ejercicios(id), orden INTEGER NOT NULL,
+    peso_kg REAL NOT NULL, repeticiones INTEGER NOT NULL, rir INTEGER NOT NULL);
+INSERT INTO modos VALUES (1, 'hipertrofia', 6, 12, 1, 3, '2 a 3 min', '1 a 2 min', 'x');
+INSERT INTO ejercicios VALUES (1, 'Press de banca', 1, 6, 10, 5.0, 'kg', 0, 'compuesto');
+INSERT INTO sesiones VALUES (1, '2026-12-22');
+INSERT INTO series VALUES (1, 1, 1, 1, 60, 10, 2);
+"""
+
+
+def test_migracion_agrega_grupo_sin_perder_datos():
+    # Una base creada ANTES de la Fase 2 (sin la columna grupo), con una serie guardada.
+    con = db.conectar(":memory:")
+    con.executescript(ESQUEMA_ANTIGUO)
+
+    db.crear_tablas(con)  # aquí corre la migración
+
+    columnas = {fila[1] for fila in con.execute("PRAGMA table_info(ejercicios)")}
+    assert "grupo" in columnas
+    assert db.historial_de_ejercicio(con, 1) == [[Serie(60, 10, 2)]]  # el historial sigue ahí
+    db.crear_tablas(con)  # correrla otra vez no falla
+    con.close()
+
+
+def test_grupo_invalido_lo_rechaza_la_base(conexion, modo_id):
+    with pytest.raises(sqlite3.IntegrityError):
+        db.guardar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "lb", 2, "aislado", "brazos")

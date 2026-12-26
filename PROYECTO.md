@@ -29,7 +29,7 @@ Python, SQLite y Streamlit. Explicar las decisiones y avanzar en pasos pequeños
 
 Se construye por fases. No se empieza una fase hasta que la anterior se use de verdad. Lo que no esté en la fase actual no se implementa, aunque parezca fácil.
 
-### Fase 1: MVP (la fase actual)
+### Fase 1: MVP (completa en código; falta el criterio de uso)
 
 Objetivo: poder usarlo en el gym y que me diga qué hacer la próxima vez.
 
@@ -42,12 +42,12 @@ Objetivo: poder usarlo en el gym y que me diga qué hacer la próxima vez.
 
 Criterio de "MVP terminado": lo uso en mis entrenamientos durante 2 semanas seguidas, sin volver a la nota del celular.
 
-### Fase 2: mejoras sobre el MVP
+### Fase 2: mejoras sobre el MVP (la fase actual: iniciada el 26-12-2026 por decisión del usuario)
 
 Se eligen según lo que falte al usar el MVP, no por adelantado.
 
 - Interruptor kg / lb para mostrar (el ingreso por ejercicio ya está en Fase 1).
-- Tipo de sesión elegido al empezar (Upper, Lower, Auxiliares) y selector filtrado por grupo: Upper = push + pull, Lower = legs, Auxiliares = todos. Requiere guardar el grupo en la base (migración: agregar columna a `ejercicios`).
+- [x] Filtro por tipo de día (Upper, Lower, Auxiliares, Todos) sobre el selector de ejercicios.
 - Hora de inicio y fin de sesión, automática.
 - Registro del peso corporal.
 - Link a video de técnica por ejercicio, elegido por mí.
@@ -120,6 +120,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] App del teléfono publicada en https://matenilg.github.io/proyecto-gym/ (reemplaza la prueba del contador).
 - [x] Importar desde notas: se pega el texto de la nota en la app (sin archivos). Total: 95 pruebas pasan.
 - [x] 38 ejercicios cargados (los 8 iniciales + 30 revisados por el usuario), ordenados por grupo en `configuracion.py`.
+- [x] Fase 2: filtro por tipo de día. Grupo guardado en la base (migración automática). Total: 111 pruebas pasan.
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
@@ -172,7 +173,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - MuscleWiki: el link por ejercicio (Fase 2) puede ser a su página, sin API. La API va en Fase 3 y tiene un problema: en stlite la clave quedaría pública en docs/index.html.
 - Importar notas: formato `peso x reps` con RIR opcional `@N` (si falta se asume 2), una línea de fecha `dd/mm` antes de cada día, `x3` para series repetidas. Hay vista previa; si hay errores no deja importar; no duplica un ejercicio que ya tiene series ese día.
 - Base de ejercicios automática (wger / free-exercise-db / MuscleWiki): queda para Fase 3. En Fase 2, formulario en la app para agregar un ejercicio.
-- Clasificación: cada EJERCICIO tiene un grupo fijo (push, pull, legs, core; push/pull = Upper, legs = Lower). El TIPO DE SESIÓN (Upper, Lower, Auxiliares) es del día, no del ejercicio: Auxiliares puede tener cualquier grupo. Por ahora el grupo es un comentario en `configuracion.py`; guardarlo en la base y filtrar el selector es Fase 2.
+- Clasificación: cada EJERCICIO tiene un grupo fijo (push, pull, legs, core), guardado en la base. El tipo de día NO se guarda: es solo un filtro de pantalla. Upper = push + pull + core; Lower = legs + core; Auxiliares y Todos = todos. Al abrir, "Todos". Orden: por grupo y luego alfabético.
+- Migraciones: `db.migrar` agrega columnas nuevas a bases existentes (`ALTER TABLE`) sin tocar los datos; corre siempre al abrir la app.
 - Los 8 ejercicios iniciales van primero y en su orden en `configuracion.py`: sus id (1 a 8) ya existen en bases creadas.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.

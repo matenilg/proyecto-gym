@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS ejercicios (
     incremento_kg  REAL NOT NULL CHECK (incremento_kg > 0),
     unidad_ingreso TEXT NOT NULL CHECK (unidad_ingreso IN ('kg', 'lb')),
     mancuernas     INTEGER NOT NULL CHECK (mancuernas IN (0, 1, 2)),
-    tipo           TEXT NOT NULL CHECK (tipo IN ('compuesto', 'aislado'))
+    tipo           TEXT NOT NULL CHECK (tipo IN ('compuesto', 'aislado')),
+    grupo          TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core'))
 );
 
 CREATE TABLE IF NOT EXISTS sesiones (
@@ -79,7 +80,22 @@ def conectar(ruta: str) -> sqlite3.Connection:
 
 def crear_tablas(conexion: sqlite3.Connection) -> None:
     conexion.executescript(ESQUEMA)
+    migrar(conexion)
     conexion.commit()
+
+
+def migrar(conexion: sqlite3.Connection) -> None:
+    """Pone al día las bases creadas con una versión anterior del esquema.
+
+    CREATE TABLE IF NOT EXISTS no modifica una tabla que ya existe: las columnas
+    nuevas hay que agregarlas aparte, sin tocar los datos.
+    """
+    columnas = {fila[1] for fila in conexion.execute("PRAGMA table_info(ejercicios)")}
+    if "grupo" not in columnas:  # Fase 2: filtro por tipo de día
+        conexion.execute(
+            "ALTER TABLE ejercicios ADD COLUMN grupo TEXT "
+            "CHECK (grupo IN ('push', 'pull', 'legs', 'core'))"
+        )
 
 
 # ---------- Guardar ----------
@@ -108,7 +124,7 @@ def guardar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
 
 
 def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg,
-                      unidad_ingreso, mancuernas, tipo) -> int:
+                      unidad_ingreso, mancuernas, tipo, grupo=None) -> int:
     """Crea el ejercicio, o lo actualiza si ya existe uno con ese nombre. Devuelve su id.
 
     Su rango debe quedar dentro del rango del modo.
@@ -127,17 +143,18 @@ def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
 
     conexion.execute(
         """INSERT INTO ejercicios (nombre, modo_id, rep_min, rep_max, incremento_kg,
-                                   unidad_ingreso, mancuernas, tipo)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                                   unidad_ingreso, mancuernas, tipo, grupo)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT (nombre) DO UPDATE SET
                modo_id = excluded.modo_id,
                rep_min = excluded.rep_min, rep_max = excluded.rep_max,
                incremento_kg = excluded.incremento_kg,
-               mancuernas = excluded.mancuernas, tipo = excluded.tipo""",
+               mancuernas = excluded.mancuernas, tipo = excluded.tipo,
+               grupo = excluded.grupo""",
         # unidad_ingreso NO se actualiza: la de configuracion.py es solo la inicial;
         # después manda la que elijas en la app (cambiar_unidad).
         (nombre, modo_id, rep_min, rep_max, incremento_kg,
-         unidad_ingreso, mancuernas, tipo),
+         unidad_ingreso, mancuernas, tipo, grupo),
     )
     conexion.commit()
     return id_de_ejercicio(conexion, nombre)
@@ -202,10 +219,10 @@ def buscar_sesion(conexion, fecha: str) -> int | None:
 
 def listar_ejercicios(conexion) -> list[dict]:
     filas = conexion.execute(
-        """SELECT id, nombre, rep_min, rep_max, incremento_kg, unidad_ingreso
+        """SELECT id, nombre, rep_min, rep_max, incremento_kg, unidad_ingreso, tipo, grupo
            FROM ejercicios ORDER BY id"""
     ).fetchall()
-    columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso"]
+    columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo"]
     return [dict(zip(columnas, fila)) for fila in filas]
 
 

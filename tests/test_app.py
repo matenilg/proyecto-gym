@@ -32,6 +32,7 @@ def test_la_pantalla_carga_con_los_38_ejercicios(app):
 
 
 def test_guardar_y_borrar_una_serie(app):
+    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
     app.number_input[0].set_value(60.0)   # peso
     app.number_input[1].set_value(10)     # repeticiones
     app.button[0].click().run()           # Guardar serie
@@ -54,6 +55,7 @@ def test_un_ejercicio_en_lb_se_guarda_en_kg(app):
 
 def test_sugerencia_en_pantalla_con_datos_de_ejemplo(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
     assert not app.exception
     # Press de banca (id 1): el escenario termina en 10/10/10 con RIR 2 -> subir a 65 kg.
     assert "Subir: 65 kg" in app.success[0].value
@@ -70,10 +72,12 @@ def test_sugerencia_en_libras(app):
 
 def test_el_peso_se_prellena_con_la_sugerencia(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
     assert app.number_input[0].value == 65  # banca: sugerencia subir a 65 kg
 
 def test_grafico_de_progreso_y_tabla(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
     app.toggle[0].set_value(True).run()  # "Ver como tabla"
     assert not app.exception
     tabla = app.dataframe[0].value
@@ -94,6 +98,7 @@ def test_boton_de_respaldo_en_la_barra_lateral(app):
 
 def test_al_subir_de_peso_las_reps_parten_del_minimo(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
     # Banca: la sugerencia es subir a 65 kg; el rango es 6-10 -> se prellena con 6.
     assert app.number_input[1].value == 6
 
@@ -113,3 +118,26 @@ def test_importar_desde_notas_en_pantalla(app):
     boton.click().run()
     assert not app.exception
     assert series_guardadas() == [(60.0, 10, 2), (60.0, 9, 2)]
+
+# ---------- Fase 2: filtro por tipo de día ----------
+
+def nombres_en_selector(app):
+    return list(app.selectbox[0].options)  # AppTest ya entrega los nombres formateados
+
+
+def test_filtro_por_dia_por_defecto_todos(app):
+    assert app.get("button_group")[0].value == "Todos"
+    assert len(app.selectbox[0].options) == 38
+
+
+def test_filtro_upper_y_lower(app):
+    app.get("button_group")[0].set_value("Upper").run()
+    assert not app.exception
+    upper = nombres_en_selector(app)
+    assert "Press de banca" in upper and "Remo" in upper and "Crunch en polea" in upper
+    assert "Sentadilla búlgara" not in upper
+
+    app.get("button_group")[0].set_value("Lower").run()
+    lower = nombres_en_selector(app)
+    assert "Sentadilla búlgara" in lower and "Crunch en polea" in lower
+    assert "Press de banca" not in lower

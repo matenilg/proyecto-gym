@@ -2,7 +2,7 @@ import pytest
 
 import configuracion
 import db
-from configuracion import EJERCICIOS, cargar_configuracion
+from configuracion import EJERCICIOS, cargar_configuracion, filtrar_ejercicios
 from unidades import a_kg, desde_kg, formatear_peso, kg_a_lb, lb_a_kg
 
 
@@ -88,3 +88,47 @@ def test_los_8_iniciales_mantienen_su_id(conexion):
     iniciales = ["Press de banca", "Pull over", "Remo", "Pull-up", "Elevaciones laterales",
                  "Curl bayesiano", "Sentadilla búlgara", "Extensión de cuádriceps"]
     assert [db.id_de_ejercicio(conexion, n) for n in iniciales] == list(range(1, 9))
+
+# ---------- Fase 2: grupos y filtro por día ----------
+
+def test_todos_los_ejercicios_tienen_grupo_valido():
+    assert all(e.get("grupo") in {"push", "pull", "legs", "core"} for e in EJERCICIOS)
+
+
+def test_el_grupo_llega_a_la_base(conexion):
+    cargar_configuracion(conexion)
+    banca = next(e for e in db.listar_ejercicios(conexion) if e["nombre"] == "Press de banca")
+    assert banca["grupo"] == "push"
+
+
+def _ej(nombre, grupo):
+    return {"nombre": nombre, "grupo": grupo}
+
+
+LISTA = [_ej("Sentadilla", "legs"), _ej("Remo", "pull"), _ej("Crunch", "core"),
+         _ej("Banca", "push"), _ej("Aperturas", "push")]
+
+
+def test_filtro_upper():
+    nombres = [e["nombre"] for e in filtrar_ejercicios(LISTA, "Upper")]
+    assert nombres == ["Aperturas", "Banca", "Remo", "Crunch"]  # push, pull, core; alfabético
+
+
+def test_filtro_lower():
+    assert [e["nombre"] for e in filtrar_ejercicios(LISTA, "Lower")] == ["Sentadilla", "Crunch"]
+
+
+@pytest.mark.parametrize("dia", ["Auxiliares", "Todos"])
+def test_auxiliares_y_todos_muestran_todo(dia):
+    assert len(filtrar_ejercicios(LISTA, dia)) == 5
+
+
+def test_orden_ignora_tildes():
+    lista = [_ej("Zancadas", "legs"), _ej("Aducción", "legs"), _ej("Abducción", "legs")]
+    assert [e["nombre"] for e in filtrar_ejercicios(lista, "Lower")] == ["Abducción", "Aducción", "Zancadas"]
+
+
+def test_ejercicio_sin_grupo_solo_en_todos():
+    lista = LISTA + [_ej("Raro", None)]
+    assert "Raro" not in [e["nombre"] for e in filtrar_ejercicios(lista, "Upper")]
+    assert filtrar_ejercicios(lista, "Todos")[-1]["nombre"] == "Raro"  # al final
