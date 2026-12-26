@@ -113,6 +113,9 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Paso 0: repositorio conectado a GitHub (https://github.com/matenilg/proyecto-gym, público).
 - [x] Prueba de stlite en el Android: el dato se mantiene al cerrar Chrome. App en https://matenilg.github.io/proyecto-gym/
 - [x] Paso 1: función de progresión (`progresion.py`) con 14 pruebas que pasan (`tests/test_progresion.py`).
+- [x] Paso 2: base de datos (`db.py`) con tablas modos, ejercicios, sesiones y series; 10 pruebas (`tests/test_db.py`). Total: 24 pruebas pasan.
+- [ ] Paso 3: `datos_ejemplo.py`.
+- [ ] Cargar el modo hipertrofia real (con fuente) y tus ejercicios reales en la base.
 - [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
@@ -141,5 +144,9 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Orden de las reglas: subir > bajo el mínimo > estancado > tope con RIR 0 > mantener.
 - Peso de una sesión = el más alto de sus series (se asume el mismo peso en todas).
 - Series y sugerencias se representan con `dataclass`.
+- Base de datos: tablas `modos`, `ejercicios`, `sesiones` (fecha) y `series`. La sesión es una tabla aparte porque en Fase 2 lleva tipo y horas.
+- Las funciones de `db.py` reciben la conexión como parámetro (misma función en PC, teléfono y pruebas). Las pruebas usan base en memoria.
+- El rango de un ejercicio debe quedar dentro del rango de su modo (se valida al agregarlo).
+- `mancuernas` por ejercicio: 0 (barra/máquina/peso corporal), 1 o 2.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
 - No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.

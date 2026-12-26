@@ -1,0 +1,99 @@
+import sqlite3
+
+import pytest
+
+import db
+from progresion import ConfigEjercicio, Serie, sugerir_proxima_sesion
+
+
+@pytest.fixture
+def conexion():
+    """Base de datos nueva en memoria para cada prueba: nunca toca datos reales."""
+    con = db.conectar(":memory:")
+    db.crear_tablas(con)
+    yield con
+    con.close()
+
+
+@pytest.fixture
+def modo_id(conexion):
+    return db.agregar_modo(conexion, "hipertrofia", 6, 12, 1, 3,
+                           "2 a 3 min", "1 a 2 min", "Pendiente de verificar")
+
+
+@pytest.fixture
+def banca_id(conexion, modo_id):
+    return db.agregar_ejercicio(conexion, "Press banca", modo_id, 8, 12, 5.0,
+                                "kg", 0, "compuesto")
+
+
+def test_crear_tablas_dos_veces_no_falla(conexion):
+    db.crear_tablas(conexion)
+
+
+def test_rango_fuera_del_modo_da_error(conexion, modo_id):
+    with pytest.raises(ValueError):
+        db.agregar_ejercicio(conexion, "Curl", modo_id, 10, 15, 2.268, "lb", 2, "aislado")
+
+
+def test_unidad_invalida_la_rechaza_la_base(conexion, modo_id):
+    with pytest.raises(sqlite3.IntegrityError):
+        db.agregar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "libras", 2, "aislado")
+
+
+def test_serie_de_sesion_inexistente_da_error(conexion, banca_id):
+    with pytest.raises(sqlite3.IntegrityError):
+        db.registrar_serie(conexion, 999, banca_id, 60, 10, 2)
+
+
+def test_orden_de_series_se_calcula_solo(conexion, banca_id):
+    sesion = db.crear_sesion(conexion, "2026-12-26")
+    for _ in range(3):
+        db.registrar_serie(conexion, sesion, banca_id, 60, 10, 2)
+    ordenes = [fila[0] for fila in conexion.execute("SELECT orden FROM series ORDER BY id")]
+    assert ordenes == [1, 2, 3]
+
+
+def test_historial_vacio(conexion, banca_id):
+    assert db.historial_de_ejercicio(conexion, banca_id) == []
+
+
+def test_historial_agrupa_por_sesion_y_ordena_por_fecha(conexion, banca_id):
+    # Se registra primero la sesión más nueva, para comprobar que ordena por fecha.
+    nueva = db.crear_sesion(conexion, "2026-12-29")
+    db.registrar_serie(conexion, nueva, banca_id, 62.5, 8, 2)
+    vieja = db.crear_sesion(conexion, "2026-12-26")
+    db.registrar_serie(conexion, vieja, banca_id, 60, 12, 2)
+    db.registrar_serie(conexion, vieja, banca_id, 60, 11, 1)
+
+    historial = db.historial_de_ejercicio(conexion, banca_id)
+    assert historial == [
+        [Serie(60, 12, 2), Serie(60, 11, 1)],
+        [Serie(62.5, 8, 2)],
+    ]
+
+
+def test_historial_solo_trae_el_ejercicio_pedido(conexion, modo_id, banca_id):
+    curl = db.agregar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "lb", 2, "aislado")
+    sesion = db.crear_sesion(conexion, "2026-12-26")
+    db.registrar_serie(conexion, sesion, banca_id, 60, 10, 2)
+    db.registrar_serie(conexion, sesion, curl, 11.34, 12, 2)
+
+    assert db.historial_de_ejercicio(conexion, curl) == [[Serie(11.34, 12, 2)]]
+
+
+def test_config_de_ejercicio(conexion, banca_id):
+    assert db.config_de_ejercicio(conexion, banca_id) == ConfigEjercicio(8, 12, 5.0, 1)
+
+
+def test_de_la_base_a_la_sugerencia(conexion, banca_id):
+    # Prueba de integración: base de datos -> regla de progresión.
+    sesion = db.crear_sesion(conexion, "2026-12-26")
+    for _ in range(3):
+        db.registrar_serie(conexion, sesion, banca_id, 60, 12, 2)
+
+    historial = db.historial_de_ejercicio(conexion, banca_id)
+    config = db.config_de_ejercicio(conexion, banca_id)
+    sugerencia = sugerir_proxima_sesion(historial, config)
+    assert sugerencia.accion == "subir"
+    assert sugerencia.peso_kg == 65

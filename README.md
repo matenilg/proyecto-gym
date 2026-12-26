@@ -9,8 +9,10 @@ Hecho con Python, SQLite y Streamlit. En el teléfono corre con [stlite](https:/
 ```
 Proyecto-Gym/
 ├── progresion.py          Regla de progresión: lógica pura, sin interfaz ni base de datos.
+├── db.py                  Base de datos SQLite: tablas, guardar y leer.
 ├── tests/
-│   └── test_progresion.py Pruebas de la regla de progresión (pytest).
+│   ├── test_progresion.py Pruebas de la regla de progresión (pytest).
+│   └── test_db.py         Pruebas de la base de datos (usa una base en memoria).
 ├── docs/
 │   └── index.html         Página que publica GitHub Pages (por ahora, la prueba de stlite).
 │
@@ -29,7 +31,7 @@ Proyecto-Gym/
 └── .pytest_cache/         Generada por pytest. No se abre ni se edita.
 ```
 
-Próximamente (Fase 1): base de datos SQLite, `datos_ejemplo.py` y la app de Streamlit.
+Próximamente (Fase 1): `datos_ejemplo.py` y la app de Streamlit.
 
 ## Cómo correr las pruebas
 

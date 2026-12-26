@@ -1,0 +1,167 @@
+"""Base de datos SQLite: crear tablas, guardar y leer.
+
+Todas las funciones reciben la conexión como parámetro, así sirven igual en el PC,
+en el teléfono (stlite, ruta en /mnt) y en las pruebas (base en memoria).
+Todos los pesos se guardan en kg.
+"""
+
+import sqlite3
+
+from progresion import ConfigEjercicio, Serie, Sesion
+
+ESQUEMA = """
+CREATE TABLE IF NOT EXISTS modos (
+    id                 INTEGER PRIMARY KEY,
+    nombre             TEXT NOT NULL UNIQUE,
+    rep_min            INTEGER NOT NULL,
+    rep_max            INTEGER NOT NULL,
+    rir_min            INTEGER NOT NULL,
+    rir_max            INTEGER NOT NULL,
+    descanso_compuesto TEXT NOT NULL,
+    descanso_aislado   TEXT NOT NULL,
+    fuente             TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ejercicios (
+    id             INTEGER PRIMARY KEY,
+    nombre         TEXT NOT NULL UNIQUE,
+    modo_id        INTEGER NOT NULL REFERENCES modos(id),
+    rep_min        INTEGER NOT NULL,
+    rep_max        INTEGER NOT NULL,
+    incremento_kg  REAL NOT NULL CHECK (incremento_kg > 0),
+    unidad_ingreso TEXT NOT NULL CHECK (unidad_ingreso IN ('kg', 'lb')),
+    mancuernas     INTEGER NOT NULL CHECK (mancuernas IN (0, 1, 2)),
+    tipo           TEXT NOT NULL CHECK (tipo IN ('compuesto', 'aislado'))
+);
+
+CREATE TABLE IF NOT EXISTS sesiones (
+    id    INTEGER PRIMARY KEY,
+    fecha TEXT NOT NULL  -- formato 'AAAA-MM-DD'
+);
+
+CREATE TABLE IF NOT EXISTS series (
+    id           INTEGER PRIMARY KEY,
+    sesion_id    INTEGER NOT NULL REFERENCES sesiones(id),
+    ejercicio_id INTEGER NOT NULL REFERENCES ejercicios(id),
+    orden        INTEGER NOT NULL,
+    peso_kg      REAL NOT NULL CHECK (peso_kg >= 0),
+    repeticiones INTEGER NOT NULL CHECK (repeticiones > 0),
+    rir          INTEGER NOT NULL CHECK (rir >= 0)
+);
+"""
+
+
+def conectar(ruta: str) -> sqlite3.Connection:
+    """Abre la base y activa las llaves foráneas (SQLite las trae apagadas)."""
+    conexion = sqlite3.connect(ruta)
+    conexion.execute("PRAGMA foreign_keys = ON")
+    return conexion
+
+
+def crear_tablas(conexion: sqlite3.Connection) -> None:
+    conexion.executescript(ESQUEMA)
+    conexion.commit()
+
+
+# ---------- Guardar ----------
+
+def agregar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
+                 descanso_compuesto, descanso_aislado, fuente) -> int:
+    cursor = conexion.execute(
+        """INSERT INTO modos (nombre, rep_min, rep_max, rir_min, rir_max,
+                              descanso_compuesto, descanso_aislado, fuente)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+        (nombre, rep_min, rep_max, rir_min, rir_max,
+         descanso_compuesto, descanso_aislado, fuente),
+    )
+    conexion.commit()
+    return cursor.lastrowid
+
+
+def agregar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg,
+                      unidad_ingreso, mancuernas, tipo) -> int:
+    """Agrega un ejercicio. Su rango debe quedar dentro del rango del modo."""
+    fila = conexion.execute(
+        "SELECT rep_min, rep_max FROM modos WHERE id = ?", (modo_id,)
+    ).fetchone()
+    if fila is None:
+        raise ValueError(f"No existe el modo con id {modo_id}.")
+    modo_min, modo_max = fila
+    if not (modo_min <= rep_min <= rep_max <= modo_max):
+        raise ValueError(
+            f"El rango {rep_min}–{rep_max} debe estar dentro del rango "
+            f"del modo ({modo_min}–{modo_max})."
+        )
+
+    cursor = conexion.execute(
+        """INSERT INTO ejercicios (nombre, modo_id, rep_min, rep_max, incremento_kg,
+                                   unidad_ingreso, mancuernas, tipo)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+        (nombre, modo_id, rep_min, rep_max, incremento_kg,
+         unidad_ingreso, mancuernas, tipo),
+    )
+    conexion.commit()
+    return cursor.lastrowid
+
+
+def crear_sesion(conexion, fecha: str) -> int:
+    cursor = conexion.execute("INSERT INTO sesiones (fecha) VALUES (?)", (fecha,))
+    conexion.commit()
+    return cursor.lastrowid
+
+
+def registrar_serie(conexion, sesion_id, ejercicio_id, peso_kg, repeticiones, rir) -> int:
+    """Guarda una serie. El orden (1, 2, 3...) se calcula solo dentro de la sesión y el ejercicio."""
+    (cantidad,) = conexion.execute(
+        "SELECT COUNT(*) FROM series WHERE sesion_id = ? AND ejercicio_id = ?",
+        (sesion_id, ejercicio_id),
+    ).fetchone()
+    cursor = conexion.execute(
+        """INSERT INTO series (sesion_id, ejercicio_id, orden, peso_kg, repeticiones, rir)
+           VALUES (?, ?, ?, ?, ?, ?)""",
+        (sesion_id, ejercicio_id, cantidad + 1, peso_kg, repeticiones, rir),
+    )
+    conexion.commit()
+    return cursor.lastrowid
+
+
+# ---------- Leer ----------
+
+def config_de_ejercicio(conexion, ejercicio_id) -> ConfigEjercicio:
+    """La configuración que necesita la regla de progresión."""
+    fila = conexion.execute(
+        """SELECT e.rep_min, e.rep_max, e.incremento_kg, m.rir_min
+           FROM ejercicios AS e
+           JOIN modos AS m ON m.id = e.modo_id
+           WHERE e.id = ?""",
+        (ejercicio_id,),
+    ).fetchone()
+    if fila is None:
+        raise ValueError(f"No existe el ejercicio con id {ejercicio_id}.")
+    rep_min, rep_max, incremento_kg, rir_min = fila
+    return ConfigEjercicio(rep_min, rep_max, incremento_kg, rir_min)
+
+
+def historial_de_ejercicio(conexion, ejercicio_id) -> list[Sesion]:
+    """Sesiones de un ejercicio, de la más antigua a la más reciente.
+
+    Devuelve el formato que recibe sugerir_proxima_sesion: una lista de sesiones,
+    y cada sesión es una lista de Serie.
+    """
+    filas = conexion.execute(
+        """SELECT s.sesion_id, s.peso_kg, s.repeticiones, s.rir
+           FROM series AS s
+           JOIN sesiones AS se ON se.id = s.sesion_id
+           WHERE s.ejercicio_id = ?
+           ORDER BY se.fecha, se.id, s.orden""",
+        (ejercicio_id,),
+    ).fetchall()
+
+    historial: list[Sesion] = []
+    sesion_actual = None
+    for sesion_id, peso_kg, repeticiones, rir in filas:
+        if sesion_id != sesion_actual:  # empieza una sesión nueva
+            historial.append([])
+            sesion_actual = sesion_id
+        historial[-1].append(Serie(peso_kg, repeticiones, rir))
+    return historial
