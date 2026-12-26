@@ -116,13 +116,13 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Paso 3: `configuracion.py` (modo + 8 ejercicios reales), `datos_ejemplo.py` (escenarios inventados en `ejemplo.db`) y `unidades.py`. Total: 40 pruebas pasan.
 - [x] Paso 4: pantalla de Streamlit para registrar series (`app.py`), con selector kg/lb por ejercicio. Total: 53 pruebas pasan.
 - [x] Paso 6: gráfico de progreso por ejercicio (peso y repeticiones totales, dos gráficos separados) con opción de ver como tabla. Total: 65 pruebas pasan.
-- [x] Respaldo: botón para descargar la base y para restaurarla desde un archivo (espaldo.py). Total: 71 pruebas pasan.
-- [x] Versión para el teléfono armada: construir_web.py genera docs/index.html con la app completa (bases en /mnt). Total: 75 pruebas pasan.
-- [ ] Probar docs/index.html en el navegador (http://localhost:8000) y, si funciona, hacer commit + push para publicarla en GitHub Pages. Aún NO está publicada: GitHub Pages sigue mostrando la prueba del contador.
+- [x] Respaldo: botón para descargar la base y para restaurarla desde un archivo (`respaldo.py`). Total: 71 pruebas pasan.
+- [x] Versión para el teléfono armada: `construir_web.py` genera `docs/index.html` con la app completa (bases en /mnt). Total: 75 pruebas pasan.
+- [ ] Probar `docs/index.html` en el navegador (http://localhost:8000) y, si funciona, hacer commit + push para publicarla en GitHub Pages. Aún NO está publicada: GitHub Pages sigue mostrando la prueba del contador.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [x] Paso 5: sugerencia y "última vez" en la pantalla; el motivo sale en la unidad del ejercicio; se muestran descanso y fuente del modo. Total: 63 pruebas pasan.
-- [ ] Verificar las 4 fuentes candidatas de FUENTES.md (borrador) y cargar la cita en configuracion.py (hoy dice "Pendiente de verificar").
+- [ ] Verificar las 4 fuentes candidatas de `FUENTES.md` (borrador) y cargar la cita en `configuracion.py` (hoy dice "Pendiente de verificar").
 - [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
@@ -162,8 +162,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - El peso del formulario se prellena: con la última serie de hoy si ya hay; si no, con el peso sugerido.
 - Las keys de los widgets incluyen la base (Real/Ejemplo) para que sus valores no se mezclen.
 - Gráfico: dos gráficos separados (peso en la unidad del ejercicio; repeticiones totales por sesión), nunca uno con dos ejes. Aparece desde 2 sesiones. Dentro de un desplegable para no alargar la pantalla en el gym.
-- Respaldo en la barra lateral. Restaurar exige marcar una confirmación, valida que el archivo sea una base de esta app y guarda antes una copia de la base actual (.antes_de_restaurar).
-- Teléfono: construir_web.py copia los módulos de la app dentro de docs/index.html (como texto JSON). Se rearma y se publica cada vez que cambia el código. En stlite las bases van en /mnt (db.carpeta_de_datos).
+- Respaldo en la barra lateral. Restaurar exige marcar una confirmación, valida que el archivo sea una base de esta app y guarda antes una copia de la base actual (`.antes_de_restaurar`).
+- Teléfono: `construir_web.py` copia los módulos de la app dentro de `docs/index.html` (como texto JSON). Se rearma y se publica cada vez que cambia el código. En stlite las bases van en /mnt (`db.carpeta_de_datos`).
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
 - No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.
