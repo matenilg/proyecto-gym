@@ -81,3 +81,28 @@ def test_progreso_1rm_ejercicio_normal_no_necesita_peso_corporal():
     banca = {"mancuernas": 0, "suma_peso_corporal": 0}
     puntos = progreso_1rm([("2026-12-03", [Serie(60, 10, 0)])], banca, [])
     assert puntos[0]["e1rm_kg"] == pytest.approx(80)  # 60 x (1 + 10/30)
+
+
+# ---------- Hora de la sesión ----------
+
+from datetime import datetime, timezone
+
+from metricas import hora_local, resumen_horario
+
+
+def test_hora_local_chile_de_noche_sigue_siendo_el_mismo_dia():
+    utc = datetime(2026, 12, 27, 0, 30, tzinfo=timezone.utc)  # 21:30 del 26 en Chile (UTC-3)
+    local = hora_local(utc, 180)
+    assert (local.date().isoformat(), local.strftime("%H:%M")) == ("2026-12-26", "21:30")
+
+
+def test_hora_local_sin_desfase_usa_la_del_equipo():
+    utc = datetime(2026, 12, 27, 0, 30, tzinfo=timezone.utc)
+    assert hora_local(utc, None) == utc.astimezone()
+
+
+def test_resumen_horario():
+    assert resumen_horario(["18:05", "18:40", "19:17"]) == "18:05 – 19:17 · 1 h 12 min"
+    assert resumen_horario(["18:05", "18:50"]) == "18:05 – 18:50 · 45 min"
+    assert resumen_horario(["18:05"]) == "desde las 18:05"
+    assert resumen_horario([]) is None

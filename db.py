@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS ejercicios (
     tipo           TEXT NOT NULL CHECK (tipo IN ('compuesto', 'aislado')),
     grupo          TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core')),
     suma_peso_corporal INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1)),
-    video          TEXT
+    video          TEXT,
+    provisional    INTEGER NOT NULL DEFAULT 0 CHECK (provisional IN (0, 1))  -- agregado desde la app
 );
 
 CREATE TABLE IF NOT EXISTS peso_corporal (
@@ -56,7 +57,8 @@ CREATE TABLE IF NOT EXISTS series (
     orden        INTEGER NOT NULL,
     peso_kg      REAL NOT NULL CHECK (peso_kg >= 0),
     repeticiones INTEGER NOT NULL CHECK (repeticiones > 0),
-    rir          INTEGER NOT NULL CHECK (rir >= 0)
+    rir          INTEGER NOT NULL CHECK (rir >= 0),
+    hora         TEXT  -- 'HH:MM' local al guardarla en la app; NULL si se importó o es de otro día
 );
 """
 
@@ -92,11 +94,17 @@ def crear_tablas(conexion: sqlite3.Connection) -> None:
     conexion.commit()
 
 
-# Columnas agregadas después de crear la tabla (nombre -> definición), en orden de aparición.
-COLUMNAS_NUEVAS_EJERCICIOS = {
-    "grupo": "TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core'))",  # Fase 2: filtro por día
-    "suma_peso_corporal": "INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1))",  # Fase 2: 1RM
-    "video": "TEXT",  # Fase 2: link al video de técnica
+# Columnas agregadas después de crear cada tabla (tabla -> {nombre -> definición}), en orden.
+COLUMNAS_NUEVAS = {
+    "ejercicios": {
+        "grupo": "TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core'))",  # Fase 2: filtro por día
+        "suma_peso_corporal": "INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1))",  # 1RM
+        "video": "TEXT",  # Fase 2: link al video de técnica
+        "provisional": "INTEGER NOT NULL DEFAULT 0 CHECK (provisional IN (0, 1))",  # agregado en la app
+    },
+    "series": {
+        "hora": "TEXT",  # Fase 2: hora de inicio y fin de la sesión
+    },
 }
 
 
@@ -107,10 +115,11 @@ def migrar(conexion: sqlite3.Connection) -> None:
     nuevas hay que agregarlas aparte, sin tocar los datos.
     """
     # Una tabla nueva (ej. peso_corporal) la crea solo el CREATE TABLE IF NOT EXISTS del esquema.
-    columnas = {fila[1] for fila in conexion.execute("PRAGMA table_info(ejercicios)")}
-    for columna, definicion in COLUMNAS_NUEVAS_EJERCICIOS.items():
-        if columna not in columnas:
-            conexion.execute(f"ALTER TABLE ejercicios ADD COLUMN {columna} {definicion}")
+    for tabla, nuevas in COLUMNAS_NUEVAS.items():
+        columnas = {fila[1] for fila in conexion.execute(f"PRAGMA table_info({tabla})")}
+        for columna, definicion in nuevas.items():
+            if columna not in columnas:
+                conexion.execute(f"ALTER TABLE {tabla} ADD COLUMN {columna} {definicion}")
 
 
 # ---------- Guardar ----------
@@ -140,7 +149,7 @@ def guardar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
 
 def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg,
                       unidad_ingreso, mancuernas, tipo, grupo=None,
-                      suma_peso_corporal=False, video=None) -> int:
+                      suma_peso_corporal=False, video=None, provisional=False) -> int:
     """Crea el ejercicio, o lo actualiza si ya existe uno con ese nombre. Devuelve su id.
 
     Su rango debe quedar dentro del rango del modo.
@@ -160,8 +169,8 @@ def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
     conexion.execute(
         """INSERT INTO ejercicios (nombre, modo_id, rep_min, rep_max, incremento_kg,
                                    unidad_ingreso, mancuernas, tipo, grupo,
-                                   suma_peso_corporal, video)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                   suma_peso_corporal, video, provisional)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT (nombre) DO UPDATE SET
                modo_id = excluded.modo_id,
                rep_min = excluded.rep_min, rep_max = excluded.rep_max,
@@ -169,11 +178,13 @@ def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
                mancuernas = excluded.mancuernas, tipo = excluded.tipo,
                grupo = excluded.grupo,
                suma_peso_corporal = excluded.suma_peso_corporal,
-               video = excluded.video""",
+               video = excluded.video,
+               provisional = excluded.provisional""",
         # unidad_ingreso NO se actualiza: la de configuracion.py es solo la inicial;
         # después manda la que elijas en la app (cambiar_unidad).
+        # provisional: al pasar un ejercicio de la app a configuracion.py queda en 0 (aceptado).
         (nombre, modo_id, rep_min, rep_max, incremento_kg,
-         unidad_ingreso, mancuernas, tipo, grupo, int(suma_peso_corporal), video),
+         unidad_ingreso, mancuernas, tipo, grupo, int(suma_peso_corporal), video, int(provisional)),
     )
     conexion.commit()
     return id_de_ejercicio(conexion, nombre)
@@ -205,16 +216,20 @@ def borrar_serie(conexion, serie_id) -> None:
     conexion.commit()
 
 
-def registrar_serie(conexion, sesion_id, ejercicio_id, peso_kg, repeticiones, rir) -> int:
-    """Guarda una serie. El orden (1, 2, 3...) se calcula solo dentro de la sesión y el ejercicio."""
+def registrar_serie(conexion, sesion_id, ejercicio_id, peso_kg, repeticiones, rir,
+                    hora: str | None = None) -> int:
+    """Guarda una serie. El orden (1, 2, 3...) se calcula solo dentro de la sesión y el ejercicio.
+
+    hora: 'HH:MM' local, para saber cuándo empezó y terminó la sesión.
+    """
     (cantidad,) = conexion.execute(
         "SELECT COUNT(*) FROM series WHERE sesion_id = ? AND ejercicio_id = ?",
         (sesion_id, ejercicio_id),
     ).fetchone()
     cursor = conexion.execute(
-        """INSERT INTO series (sesion_id, ejercicio_id, orden, peso_kg, repeticiones, rir)
-           VALUES (?, ?, ?, ?, ?, ?)""",
-        (sesion_id, ejercicio_id, cantidad + 1, peso_kg, repeticiones, rir),
+        """INSERT INTO series (sesion_id, ejercicio_id, orden, peso_kg, repeticiones, rir, hora)
+           VALUES (?, ?, ?, ?, ?, ?, ?)""",
+        (sesion_id, ejercicio_id, cantidad + 1, peso_kg, repeticiones, rir, hora),
     )
     conexion.commit()
     return cursor.lastrowid
@@ -239,11 +254,11 @@ def buscar_sesion(conexion, fecha: str) -> int | None:
 def listar_ejercicios(conexion) -> list[dict]:
     filas = conexion.execute(
         """SELECT id, nombre, rep_min, rep_max, incremento_kg, unidad_ingreso, tipo, grupo,
-                  mancuernas, suma_peso_corporal, video
+                  mancuernas, suma_peso_corporal, video, provisional
            FROM ejercicios ORDER BY id"""
     ).fetchall()
     columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo",
-                "mancuernas", "suma_peso_corporal", "video"]
+                "mancuernas", "suma_peso_corporal", "video", "provisional"]
     return [dict(zip(columnas, fila)) for fila in filas]
 
 
@@ -372,3 +387,35 @@ def progreso_de_ejercicio(conexion, ejercicio_id) -> list[dict]:
         }
         for fecha, series in _sesiones_con_fecha(conexion, ejercicio_id, None)
     ]
+
+# ---------- Ejercicios agregados desde la app (provisionales) ----------
+
+def id_del_modo(conexion, nombre: str) -> int | None:
+    fila = conexion.execute("SELECT id FROM modos WHERE nombre = ?", (nombre,)).fetchone()
+    return fila[0] if fila else None
+
+
+def rango_del_modo(conexion, modo_id) -> tuple[int, int]:
+    return conexion.execute("SELECT rep_min, rep_max FROM modos WHERE id = ?", (modo_id,)).fetchone()
+
+
+def borrar_ejercicio_provisional(conexion, ejercicio_id) -> None:
+    """Rechazar una propuesta: borra el ejercicio y sus series. Solo si es provisional."""
+    fila = conexion.execute("SELECT provisional FROM ejercicios WHERE id = ?", (ejercicio_id,)).fetchone()
+    if fila is None or fila[0] != 1:
+        raise ValueError("Solo se pueden borrar ejercicios provisionales (agregados desde la app).")
+    conexion.execute("DELETE FROM series WHERE ejercicio_id = ?", (ejercicio_id,))
+    conexion.execute("DELETE FROM ejercicios WHERE id = ?", (ejercicio_id,))
+    conexion.commit()
+
+
+# ---------- Hora de la sesión ----------
+
+def horas_de_fecha(conexion, fecha: str) -> list[str]:
+    """Las horas registradas ese día (todas las series, de todos los ejercicios), ordenadas."""
+    filas = conexion.execute(
+        """SELECT series.hora FROM series JOIN sesiones ON sesiones.id = series.sesion_id
+           WHERE sesiones.fecha = ? AND series.hora IS NOT NULL ORDER BY series.hora""",
+        (fecha,),
+    ).fetchall()
+    return [hora for (hora,) in filas]

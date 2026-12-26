@@ -15,7 +15,8 @@ Proyecto-Gym/
 ├── configuracion.py       Configuración REAL: modo y mis 38 ejercicios (por grupo).
 ├── datos_ejemplo.py       Datos INVENTADOS para probar; crea ejemplo.db.
 ├── respaldo.py            Descargar y restaurar una copia de la base.
-├── metricas.py            1RM estimado (Epley) y peso corporal de referencia.
+├── metricas.py            1RM estimado (Epley), hora local y duración de la sesión.
+├── nuevo_ejercicio.py     Agregar ejercicios desde la app: validar y armar la propuesta.
 ├── importar_notas.py      Lee el texto pegado desde la app de notas y lo guarda.
 ├── construir_web.py       Arma docs/index.html (la app para el teléfono) con el código actual.
 ├── tests/
@@ -27,7 +28,8 @@ Proyecto-Gym/
 │   ├── test_respaldo.py     Pruebas del respaldo.
 │   ├── test_construir_web.py Pruebas de la página para el teléfono.
 │   ├── test_importar_notas.py Pruebas del importador de notas.
-│   └── test_metricas.py     Pruebas del 1RM estimado.
+│   ├── test_metricas.py     Pruebas del 1RM estimado y la hora de la sesión.
+│   └── test_nuevo_ejercicio.py Pruebas de agregar ejercicios.
 ├── docs/
 │   └── index.html         Página que publica GitHub Pages. GENERADA por construir_web.py.
 │

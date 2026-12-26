@@ -1,3 +1,4 @@
+import datetime
 """Pruebas de la pantalla con AppTest (viene con Streamlit): corre app.py sin navegador."""
 
 from pathlib import Path
@@ -181,3 +182,65 @@ def test_boton_de_video_de_tecnica(app):
     botones = [b for b in app.get("link_button") if b.proto.label == "▶️ Ver técnica"]
     assert len(botones) == 1
     assert botones[0].proto.url.startswith("https://www.youtube.com/watch?v=")
+
+# ---------- Fase 2: agregar ejercicio y hora de la sesión ----------
+
+def _expander_agregar(app):
+    return next(e for e in app.expander if e.label == "➕ Agregar ejercicio")
+
+
+def test_agregar_ejercicio_provisional_y_proponerlo(app):
+    caja = _expander_agregar(app)
+    next(t for t in caja.text_input if t.label == "Nombre").input("Press Arnold")
+    next(t for t in caja.text_input if t.label.startswith("Video")).input("https://youtu.be/pLWGR3sMz2c?si=x")
+    next(b for b in caja.button if b.label == "Agregar").click().run()
+    assert not app.exception
+    con = db.conectar("gym.db")
+    nuevo = next(e for e in db.listar_ejercicios(con) if e["nombre"] == "Press Arnold")
+    con.close()
+    assert nuevo["provisional"] == 1
+    assert nuevo["video"] == "https://www.youtube.com/watch?v=pLWGR3sMz2c"
+    assert nuevo["unidad_ingreso"] == "kg" and nuevo["mancuernas"] == 0  # equipo por defecto: barra
+    propuestas = [b for b in app.get("link_button") if b.proto.label == "📨 Proponer"]
+    assert len(propuestas) == 1
+    assert propuestas[0].proto.url.startswith("https://github.com/matenilg/proyecto-gym/issues/new?")
+    assert any(o.startswith("🆕 Press Arnold") for o in app.selectbox[0].options)
+
+
+def test_agregar_ejercicio_repetido_muestra_error(app):
+    caja = _expander_agregar(app)
+    next(t for t in caja.text_input if t.label == "Nombre").input("press de BANCA")
+    next(b for b in caja.button if b.label == "Agregar").click().run()
+    assert [e.value for e in app.error] == ["Ya existe «Press de banca»."]
+
+
+def test_borrar_provisional_pide_confirmar(app):
+    caja = _expander_agregar(app)
+    next(t for t in caja.text_input if t.label == "Nombre").input("Press Arnold")
+    next(b for b in caja.button if b.label == "Agregar").click().run()
+    borrar = next(b for b in app.button if b.label == "🗑️ Borrar")
+    assert borrar.disabled
+    next(c for c in app.checkbox if c.label == "Borrar también sus series").check().run()
+    next(b for b in app.button if b.label == "🗑️ Borrar").click().run()
+    con = db.conectar("gym.db")
+    assert db.id_de_ejercicio(con, "Press Arnold") is None
+    con.close()
+
+
+def test_guardar_serie_registra_la_hora_y_muestra_la_sesion(app):
+    app.selectbox[0].set_value(1).run()
+    next(b for b in app.button if b.label == "Guardar serie").click().run()
+    con = db.conectar("gym.db")
+    (hora,) = con.execute("SELECT hora FROM series").fetchone()
+    con.close()
+    assert hora is not None and len(hora) == 5  # 'HH:MM'
+    assert any(c.value.startswith("⏱️ Sesión: desde las") for c in app.caption)
+
+
+def test_serie_de_un_dia_pasado_no_guarda_hora(app):
+    next(d for d in app.date_input if d.label == "Fecha").set_value(datetime.date(2026, 12, 1)).run()
+    app.selectbox[0].set_value(1).run()
+    next(b for b in app.button if b.label == "Guardar serie").click().run()
+    con = db.conectar("gym.db")
+    assert con.execute("SELECT hora FROM series").fetchone() == (None,)
+    con.close()

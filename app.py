@@ -14,7 +14,8 @@ import respaldo
 from configuracion import GRUPOS_POR_DIA, cargar_configuracion, filtrar_ejercicios
 from datos_ejemplo import cargar_datos_ejemplo
 from importar_notas import RIR_POR_DEFECTO, importar, interpretar
-from metricas import progreso_1rm
+from metricas import hora_local, progreso_1rm, resumen_horario
+from nuevo_ejercicio import EQUIPOS, GRUPOS, armar_ejercicio, normalizar_video, url_propuesta, validar
 from progresion import resumen_sesion, sugerir_proxima_sesion
 from unidades import a_kg, desde_kg, formatear_peso
 
@@ -28,6 +29,10 @@ ESTILO_ACCION = {  # cómo se muestra cada sugerencia: (función de Streamlit, �
 }
 
 st.set_page_config(page_title="Gym", page_icon="🏋️", layout="centered")
+
+# Hora del navegador: en el teléfono Python tiene el reloj en UTC (ver metricas.hora_local).
+ahora = hora_local(datetime.datetime.now(datetime.timezone.utc), st.context.timezone_offset)
+hoy_local = ahora.date()
 
 # ---------- Base de datos ----------
 if len(RUTAS) > 1:
@@ -49,7 +54,7 @@ with st.sidebar:
     st.divider()
     st.subheader("⚖️ Peso corporal (opcional)")
     historial_pc = db.historial_peso_corporal(conexion)
-    fecha_pc = st.date_input("Fecha del pesaje", value="today", format="DD/MM/YYYY", key=f"{base}_fecha_pc")
+    fecha_pc = st.date_input("Fecha del pesaje", value=hoy_local, format="DD/MM/YYYY", key=f"{base}_fecha_pc")
     fecha_pc_iso = fecha_pc.isoformat()
     peso_del_dia = dict(historial_pc).get(fecha_pc_iso)
     if historial_pc:
@@ -113,7 +118,7 @@ st.title("Registrar")
 if base == "Ejemplo":
     st.caption("⚠️ Estás en la base de EJEMPLO.")
 
-fecha = st.date_input("Fecha", value="today", format="DD/MM/YYYY")
+fecha = st.date_input("Fecha", value=hoy_local, format="DD/MM/YYYY")
 fecha_iso = fecha.isoformat()
 ejercicios = {e["id"]: e for e in db.listar_ejercicios(conexion)}
 # Solo filtra la lista (no se guarda). Upper = push + pull + core; Lower = legs + core.
@@ -122,9 +127,12 @@ tipo_dia = st.segmented_control(
 )
 visibles = filtrar_ejercicios(list(ejercicios.values()), tipo_dia)
 ejercicio_id = st.selectbox(
-    "Ejercicio", [e["id"] for e in visibles], format_func=lambda i: ejercicios[i]["nombre"]
+    "Ejercicio", [e["id"] for e in visibles],
+    format_func=lambda i: ("🆕 " if ejercicios[i]["provisional"] else "") + ejercicios[i]["nombre"],
 )
 ejercicio = ejercicios[ejercicio_id]
+if ejercicio["provisional"]:
+    st.caption("🆕 Provisional: lo agregaste desde la app y falta aceptarlo (ver «➕ Agregar ejercicio»).")
 
 unidad = st.segmented_control(
     "Unidad", ["kg", "lb"], default=ejercicio["unidad_ingreso"],
@@ -205,11 +213,16 @@ rir = st.segmented_control(
 
 if st.button("Guardar serie", type="primary", width="stretch"):
     sesion_id = db.sesion_de_fecha(conexion, fecha_iso)
-    db.registrar_serie(conexion, sesion_id, ejercicio_id, a_kg(peso, unidad), repeticiones, rir)
+    # La hora solo tiene sentido si la serie es de hoy (no al completar un día pasado).
+    hora = ahora.strftime("%H:%M") if fecha == hoy_local else None
+    db.registrar_serie(conexion, sesion_id, ejercicio_id, a_kg(peso, unidad), repeticiones, rir, hora=hora)
     st.toast("Serie guardada ✅")
 
 # ---------- Series de hoy ----------
 st.subheader(f"{fecha:%d/%m} · {ejercicio['nombre']}")
+horario = resumen_horario(db.horas_de_fecha(conexion, fecha_iso))  # todos los ejercicios del día
+if horario:
+    st.caption(f"⏱️ Sesión: {horario} (de la primera a la última serie)")
 hoy = series_de_hoy()  # se vuelve a leer: puede haber una serie recién guardada
 
 if not hoy:
@@ -272,7 +285,7 @@ with st.expander("📋 Importar desde notas", expanded=False):
     texto = st.text_area("Texto de la nota", height=150, key=f"{base}_notas_{numero_importacion}",
                          placeholder="22/12\nBanca 60x10, 60x9, 60x8@1\nRemo 60x10x3")
     if texto.strip():
-        registros, errores = interpretar(texto, list(ejercicios.values()), datetime.date.today())
+        registros, errores = interpretar(texto, list(ejercicios.values()), hoy_local)
         for error in errores:
             st.error(f"Línea {error.numero_linea}: «{error.texto.strip()}» — {error.mensaje}")
         if registros:
@@ -296,5 +309,72 @@ with st.expander("📋 Importar desde notas", expanded=False):
             st.session_state["mensaje"] = mensaje
             st.session_state["importaciones"] = numero_importacion + 1  # limpia el cuadro de texto
             st.rerun()
+
+# ---------- Agregar ejercicio (provisional + propuesta) ----------
+# Se puede usar al tiro; "Proponer" abre un issue de GitHub para pasarlo a configuracion.py.
+with st.expander("➕ Agregar ejercicio", expanded=False):
+    modo = db.parametros_del_modo(conexion, ejercicio_id)  # todos usan el modo hipertrofia
+    modo_id = db.id_del_modo(conexion, modo["modo"])
+    rango_modo = db.rango_del_modo(conexion, modo_id)
+    with st.form(f"{base}_nuevo_ejercicio", clear_on_submit=False, border=False):
+        nombre_nuevo = st.text_input("Nombre", placeholder="ej. Press Arnold")
+        col_grupo, col_tipo = st.columns(2)
+        with col_grupo:
+            grupo_nuevo = st.selectbox("Grupo", list(GRUPOS), format_func=GRUPOS.get)
+        with col_tipo:
+            tipo_nuevo = st.selectbox("Tipo", ["compuesto", "aislado"],
+                                      help="Compuesto: varias articulaciones (más descanso).")
+        equipo_nuevo = st.selectbox(
+            "Equipo", list(EQUIPOS),
+            format_func=lambda e: f"{e} (saltos de {formatear_peso(EQUIPOS[e]['incremento_kg'], EQUIPOS[e]['unidad_ingreso'])})",
+        )
+        mancuernas_nuevo = st.segmented_control(
+            "Mancuernas (solo si el equipo es Mancuernas)", [1, 2], default=2, required=True,
+            format_func=lambda n: "Una (unilateral)" if n == 1 else "Dos",
+        )
+        col_min, col_max = st.columns(2)
+        with col_min:
+            rep_min_nuevo = st.number_input("Reps mínimo", min_value=rango_modo[0], max_value=rango_modo[1], value=8)
+        with col_max:
+            rep_max_nuevo = st.number_input("Reps máximo", min_value=rango_modo[0], max_value=rango_modo[1], value=12)
+        video_nuevo = st.text_input("Video de YouTube (opcional)", placeholder="Pega el link de Compartir")
+        agregar = st.form_submit_button("Agregar", type="primary", width="stretch")
+
+    if agregar:
+        nuevo = armar_ejercicio(nombre_nuevo, grupo_nuevo, tipo_nuevo, equipo_nuevo, mancuernas_nuevo,
+                                rep_min_nuevo, rep_max_nuevo)
+        errores = validar(nuevo, [e["nombre"] for e in ejercicios.values()], rango_modo)
+        try:
+            video = normalizar_video(video_nuevo)
+        except ValueError as error:
+            errores.append(str(error))
+        for error in errores:
+            st.error(error)
+        if not errores:
+            db.guardar_ejercicio(conexion, modo_id=modo_id, video=video, provisional=True, **nuevo)
+            st.session_state["mensaje"] = f"«{nuevo['nombre']}» agregado ✅ Ya puedes registrarlo."
+            st.rerun()
+
+    provisionales = [e for e in ejercicios.values() if e["provisional"]]
+    if provisionales:
+        st.markdown("**Provisionales** (falta aceptarlos)")
+        st.caption("«Proponer» abre GitHub con todo escrito: solo toca «Create». "
+                   "Luego, en una sesión con Claude, se acepta o se rechaza.")
+    for provisional in provisionales:
+        st.write(f"🆕 {provisional['nombre']}")
+        datos = {k: provisional[k] for k in ("nombre", "rep_min", "rep_max", "incremento_kg",
+                                             "unidad_ingreso", "mancuernas", "tipo", "grupo")}
+        if provisional["suma_peso_corporal"]:
+            datos["suma_peso_corporal"] = True
+        col_proponer, col_borrar = st.columns(2)
+        with col_proponer:
+            st.link_button("📨 Proponer", url_propuesta(datos, provisional["video"]), width="stretch")
+        with col_borrar:
+            confirmar = st.checkbox("Borrar también sus series", key=f"{base}_confirmar_{provisional['id']}")
+            if st.button("🗑️ Borrar", key=f"{base}_borrar_{provisional['id']}", disabled=not confirmar,
+                         width="stretch"):
+                db.borrar_ejercicio_provisional(conexion, provisional["id"])
+                st.session_state["mensaje"] = f"«{provisional['nombre']}» borrado"
+                st.rerun()
 
 conexion.close()

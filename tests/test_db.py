@@ -258,3 +258,21 @@ def test_migracion_agrega_columna_video():
     db.crear_tablas(con)
     assert db.listar_ejercicios(con)[0]["video"] is None
     con.close()
+
+# ---------- Fase 2: hora de las series y migración general ----------
+
+def test_horas_de_fecha_de_todos_los_ejercicios(conexion, banca_id):
+    sesion = db.sesion_de_fecha(conexion, "2026-12-26")
+    db.registrar_serie(conexion, sesion, banca_id, 60, 10, 2, hora="18:40")
+    db.registrar_serie(conexion, sesion, banca_id, 60, 9, 2, hora="18:05")
+    db.registrar_serie(conexion, sesion, banca_id, 60, 8, 2)  # importada: sin hora
+    assert db.horas_de_fecha(conexion, "2026-12-26") == ["18:05", "18:40"]
+
+
+def test_migracion_agrega_hora_a_series_y_provisional_a_ejercicios():
+    con = db.conectar(":memory:")
+    con.executescript(ESQUEMA_ANTIGUO)
+    db.crear_tablas(con)
+    assert "hora" in {fila[1] for fila in con.execute("PRAGMA table_info(series)")}
+    assert db.listar_ejercicios(con)[0]["provisional"] == 0
+    con.close()

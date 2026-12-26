@@ -42,17 +42,17 @@ Objetivo: poder usarlo en el gym y que me diga qué hacer la próxima vez.
 
 Criterio de "MVP terminado": lo uso en mis entrenamientos durante 2 semanas seguidas, sin volver a la nota del celular.
 
-### Fase 2: mejoras sobre el MVP (la fase actual: iniciada el 26-12-2026 por decisión del usuario)
+### Fase 2: mejoras sobre el MVP (completa en código el 26-12-2026; faltan las confirmaciones del usuario)
 
 Se eligen según lo que falte al usar el MVP, no por adelantado.
 
-- Interruptor kg / lb para mostrar (el ingreso por ejercicio ya está en Fase 1).
+- [-] Interruptor kg / lb general: SACADO de la Fase 2 (recomendación de Claude, por confirmar). El selector kg/lb por ejercicio ya cambia cómo se ingresa y cómo se ve.
 - [x] Filtro por tipo de día (Upper, Lower, Auxiliares, Todos) sobre el selector de ejercicios.
-- Hora de inicio y fin de sesión, automática.
+- [x] Hora de inicio y fin de sesión, automática: cada serie guarda su hora; inicio = primera serie del día, fin = última.
 - [x] Registro del peso corporal.
 - [x] Link a video de técnica por ejercicio. (38 links propuestos por Claude, pendientes de revisión).
 - [x] Gráfico de 1RM estimado (Epley con reps + RIR, mejor serie de la sesión; poco preciso sobre ~10 reps).
-- Completar los ~20 ejercicios (con un formulario en la app para agregarlos).
+- [x] Agregar ejercicios desde la app (opción C): formulario -> ejercicio provisional usable al tiro + botón «Proponer» (issue de GitHub). Hay 38 ejercicios oficiales.
 
 ## Regla de progresión (v1)
 
@@ -122,15 +122,16 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Fase 2: filtro por tipo de día. Grupo guardado en la base (migración automática). Total: 111 pruebas pasan.
 - [x] Fase 2: peso corporal (registro + gráfico) y 1RM estimado por ejercicio. Total: 130 pruebas pasan.
 - [ ] Revisar los 38 videos de técnica en configuracion.py (`VIDEOS`) y cambiar los que no sirvan.
+- [x] Fase 2 completa en código: hora de la sesión, agregar ejercicios (provisional + propuesta) y fecha local en el teléfono. Total: 170 pruebas pasan.
+- [ ] Aceptar o rechazar ejercicios propuestos: pedirle a Claude «revisa las propuestas» (lee los issues abiertos de GitHub).
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [x] Paso 5: sugerencia y "última vez" en la pantalla; el motivo sale en la unidad del ejercicio; se muestran descanso y fuente del modo. Total: 63 pruebas pasan.
 - [x] Fuentes del modo hipertrofia revisadas por el usuario y cargadas en la app (ver FUENTES.md).
-- [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
+- [x] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
-- [ ] Fase 2: el 1RM estimado de dominadas y fondos debe usar peso corporal + lastre.
 
 ## Decisiones tomadas
 
@@ -178,6 +179,9 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - 1RM estimado: Epley con reps + RIR (Epley supone series al fallo), mejor serie de cada sesión. Dos mancuernas: peso total (x2). Pull-up y fondos (`suma_peso_corporal`): peso corporal + lastre, con el último peso corporal registrado antes de esa fecha (si no hay, el primero). Se muestra en la unidad del ejercicio.
 - Peso corporal: OPCIONAL y ocasional (no se pide por sesión). En kg, un registro por día, en la barra lateral con su propia fecha (no la de la sesión); el campo se prellena con el último peso. No se importa desde notas ni se carga un valor inicial: se ingresa desde la app. Confirmado por el usuario junto con las 9 recomendaciones de peso corporal y 1RM.
 - Videos de técnica: diccionario `VIDEOS` en configuracion.py (nombre -> link), aparte de `EJERCICIOS` para editarlo fácil; columna `video` en la base; botón "▶️ Ver técnica" bajo el rango del ejercicio. Los links los eligió Claude desde búsquedas en YouTube (en español; "Pájaros en máquina" en inglés): el usuario los revisa y cambia a mano.
+- Agregar ejercicios (opción C, elegida por el usuario): desde la app se crean PROVISIONALES (columna `provisional`, marca 🆕) y se usan al tiro. «Proponer» abre un issue de GitHub ya escrito (sin claves en la página). Aceptar = pegar la línea en configuracion.py: como se guarda por nombre, el provisional pasa a oficial y conserva sus series. Rechazar = cerrar el issue y borrarlo en la app (borra también sus series, con confirmación). El incremento sale del equipo elegido (barra, mancuernas, polea/máquina, lastre).
+- Hora de la sesión: cada serie guarda 'HH:MM' local solo si es del día de hoy (no al completar días pasados ni al importar notas). Se muestra «⏱️ Sesión: 18:05 – 19:17 · 1 h 12 min».
+- Fecha y hora local: en el teléfono Python corre con reloj UTC; se usa el desfase del navegador (`st.context.timezone_offset`). Sin esto, después de las 21:00 en Chile la fecha por defecto sería la de mañana.
 - Migraciones: `db.migrar` agrega columnas nuevas a bases existentes (`ALTER TABLE`) sin tocar los datos; corre siempre al abrir la app.
 - Los 8 ejercicios iniciales van primero y en su orden en `configuracion.py`: sus id (1 a 8) ya existen en bases creadas.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.

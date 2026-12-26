@@ -6,6 +6,8 @@ El 1RM estimado es eso, una estimación: se vuelve poco precisa sobre ~10 repeti
 Sirve para ver la TENDENCIA de un mismo ejercicio, no como número exacto.
 """
 
+from datetime import datetime, timedelta, timezone
+
 from progresion import Serie, Sesion
 
 
@@ -65,3 +67,30 @@ def progreso_1rm(sesiones: list[tuple[str, Sesion]], ejercicio: dict,
                 return []
         puntos.append({"fecha": fecha, "e1rm_kg": e1rm_sesion(series, extra, factor)})
     return puntos
+
+
+# ---------- Hora y duración de la sesión ----------
+
+def hora_local(ahora_utc: datetime, desfase_min: int | None) -> datetime:
+    """La hora del navegador.
+
+    En el teléfono Python corre dentro del navegador y su reloj está en UTC: sin esto, a las
+    21:00 en Chile ya sería "mañana". desfase_min viene del navegador (st.context.timezone_offset)
+    con la convención de JavaScript: minutos que hay que SUMAR a la hora local para llegar a UTC
+    (Chile, UTC-3 -> 180). Si es None (no llegó), se usa la zona horaria del equipo.
+    """
+    if desfase_min is None:
+        return ahora_utc.astimezone()
+    return ahora_utc.astimezone(timezone(-timedelta(minutes=desfase_min)))
+
+
+def resumen_horario(horas: list[str]) -> str | None:
+    """'18:05 – 19:17 · 1 h 12 min' a partir de las horas de las series ('HH:MM'). None si no hay."""
+    if not horas:
+        return None
+    inicio, fin = min(horas), max(horas)
+    if inicio == fin:
+        return f"desde las {inicio}"
+    minutos = int((datetime.strptime(fin, "%H:%M") - datetime.strptime(inicio, "%H:%M")).total_seconds() // 60)
+    duracion = f"{minutos // 60} h {minutos % 60:02d} min" if minutos >= 60 else f"{minutos} min"
+    return f"{inicio} – {fin} · {duracion}"

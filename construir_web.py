@@ -24,6 +24,7 @@ ARCHIVOS = [
     "respaldo.py",
     "importar_notas.py",
     "metricas.py",
+    "nuevo_ejercicio.py",
 ]
 
 PLANTILLA = """<!DOCTYPE html>
