@@ -58,8 +58,14 @@ ESCENARIOS = {
 }
 
 
+# Peso corporal inventado (para el 1RM de Pull-up, que suma peso corporal + lastre).
+PESOS_CORPORALES = [("2026-11-30", 63.8), ("2026-12-07", 64.0), ("2026-12-14", 64.1)]
+
+
 def cargar_datos_ejemplo(conexion) -> None:
     cargar_configuracion(conexion)
+    for fecha, peso in PESOS_CORPORALES:
+        db.guardar_peso_corporal(conexion, fecha, peso)
     sesiones_por_fecha = {}  # una sesión por día, compartida por los ejercicios de ese día
 
     for nombre, (fechas, sesiones) in ESCENARIOS.items():

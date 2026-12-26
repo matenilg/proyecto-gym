@@ -225,3 +225,29 @@ def test_migracion_agrega_grupo_sin_perder_datos():
 def test_grupo_invalido_lo_rechaza_la_base(conexion, modo_id):
     with pytest.raises(sqlite3.IntegrityError):
         db.guardar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "lb", 2, "aislado", "brazos")
+
+# ---------- Fase 2: peso corporal y columna suma_peso_corporal ----------
+
+def test_peso_corporal_uno_por_dia_y_ordenado(conexion):
+    db.guardar_peso_corporal(conexion, "2026-12-20", 64.0)
+    db.guardar_peso_corporal(conexion, "2026-12-01", 63.8)
+    db.guardar_peso_corporal(conexion, "2026-12-20", 64.2)  # mismo día: reemplaza
+    assert db.historial_peso_corporal(conexion) == [("2026-12-01", 63.8), ("2026-12-20", 64.2)]
+    db.borrar_peso_corporal(conexion, "2026-12-01")
+    assert db.historial_peso_corporal(conexion) == [("2026-12-20", 64.2)]
+
+
+def test_peso_corporal_invalido_lo_rechaza_la_base(conexion):
+    with pytest.raises(sqlite3.IntegrityError):
+        db.guardar_peso_corporal(conexion, "2026-12-20", 0)
+
+
+def test_migracion_agrega_suma_peso_corporal_y_tabla_peso_corporal():
+    con = db.conectar(":memory:")
+    con.executescript(ESQUEMA_ANTIGUO)
+    db.crear_tablas(con)
+    columnas = {fila[1] for fila in con.execute("PRAGMA table_info(ejercicios)")}
+    assert {"grupo", "suma_peso_corporal"} <= columnas
+    assert db.listar_ejercicios(con)[0]["suma_peso_corporal"] == 0  # valor por defecto
+    assert db.historial_peso_corporal(con) == []                      # tabla nueva creada
+    con.close()

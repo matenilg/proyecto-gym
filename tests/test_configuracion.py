@@ -132,3 +132,8 @@ def test_ejercicio_sin_grupo_solo_en_todos():
     lista = LISTA + [_ej("Raro", None)]
     assert "Raro" not in [e["nombre"] for e in filtrar_ejercicios(lista, "Upper")]
     assert filtrar_ejercicios(lista, "Todos")[-1]["nombre"] == "Raro"  # al final
+
+def test_pull_up_y_fondos_suman_peso_corporal(conexion):
+    cargar_configuracion(conexion)
+    con_pc = {e["nombre"] for e in db.listar_ejercicios(conexion) if e["suma_peso_corporal"]}
+    assert con_pc == {"Pull-up", "Fondos en paralelas"}

@@ -49,9 +49,9 @@ Se eligen según lo que falte al usar el MVP, no por adelantado.
 - Interruptor kg / lb para mostrar (el ingreso por ejercicio ya está en Fase 1).
 - [x] Filtro por tipo de día (Upper, Lower, Auxiliares, Todos) sobre el selector de ejercicios.
 - Hora de inicio y fin de sesión, automática.
-- Registro del peso corporal.
+- [x] Registro del peso corporal.
 - Link a video de técnica por ejercicio, elegido por mí.
-- Gráfico de 1RM estimado (fórmula de Epley: peso x (1 + repeticiones / 30); poco precisa sobre unas 10 repeticiones).
+- [x] Gráfico de 1RM estimado (Epley con reps + RIR, mejor serie de la sesión; poco preciso sobre ~10 reps).
 - Completar los ~20 ejercicios (con un formulario en la app para agregarlos).
 
 ## Regla de progresión (v1)
@@ -121,6 +121,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Importar desde notas: se pega el texto de la nota en la app (sin archivos). Total: 95 pruebas pasan.
 - [x] 38 ejercicios cargados (los 8 iniciales + 30 revisados por el usuario), ordenados por grupo en `configuracion.py`.
 - [x] Fase 2: filtro por tipo de día. Grupo guardado en la base (migración automática). Total: 111 pruebas pasan.
+- [x] Fase 2: peso corporal (registro + gráfico) y 1RM estimado por ejercicio. Total: 130 pruebas pasan.
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
@@ -174,6 +175,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Importar notas: formato `peso x reps` con RIR opcional `@N` (si falta se asume 2), una línea de fecha `dd/mm` antes de cada día, `x3` para series repetidas. Hay vista previa; si hay errores no deja importar; no duplica un ejercicio que ya tiene series ese día.
 - Base de ejercicios automática (wger / free-exercise-db / MuscleWiki): queda para Fase 3. En Fase 2, formulario en la app para agregar un ejercicio.
 - Clasificación: cada EJERCICIO tiene un grupo fijo (push, pull, legs, core), guardado en la base. El tipo de día NO se guarda: es solo un filtro de pantalla. Upper = push + pull + core; Lower = legs + core; Auxiliares y Todos = todos. Al abrir, "Todos". Orden: por grupo y luego alfabético.
+- 1RM estimado: Epley con reps + RIR (Epley supone series al fallo), mejor serie de cada sesión. Dos mancuernas: peso total (x2). Pull-up y fondos (`suma_peso_corporal`): peso corporal + lastre, con el último peso corporal registrado antes de esa fecha (si no hay, el primero). Se muestra en la unidad del ejercicio.
+- Peso corporal: en kg, un registro por día (guardar otra vez lo reemplaza), en un desplegable propio con gráfico y cambio desde el primer registro.
 - Migraciones: `db.migrar` agrega columnas nuevas a bases existentes (`ALTER TABLE`) sin tocar los datos; corre siempre al abrir la app.
 - Los 8 ejercicios iniciales van primero y en su orden en `configuracion.py`: sus id (1 a 8) ya existen en bases creadas.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.

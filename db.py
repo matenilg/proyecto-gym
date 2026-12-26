@@ -33,7 +33,14 @@ CREATE TABLE IF NOT EXISTS ejercicios (
     unidad_ingreso TEXT NOT NULL CHECK (unidad_ingreso IN ('kg', 'lb')),
     mancuernas     INTEGER NOT NULL CHECK (mancuernas IN (0, 1, 2)),
     tipo           TEXT NOT NULL CHECK (tipo IN ('compuesto', 'aislado')),
-    grupo          TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core'))
+    grupo          TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core')),
+    suma_peso_corporal INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1))
+);
+
+CREATE TABLE IF NOT EXISTS peso_corporal (
+    id      INTEGER PRIMARY KEY,
+    fecha   TEXT NOT NULL UNIQUE,  -- un registro por día
+    peso_kg REAL NOT NULL CHECK (peso_kg > 0)
 );
 
 CREATE TABLE IF NOT EXISTS sesiones (
@@ -84,18 +91,24 @@ def crear_tablas(conexion: sqlite3.Connection) -> None:
     conexion.commit()
 
 
+# Columnas agregadas después de crear la tabla (nombre -> definición), en orden de aparición.
+COLUMNAS_NUEVAS_EJERCICIOS = {
+    "grupo": "TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core'))",  # Fase 2: filtro por día
+    "suma_peso_corporal": "INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1))",  # Fase 2: 1RM
+}
+
+
 def migrar(conexion: sqlite3.Connection) -> None:
     """Pone al día las bases creadas con una versión anterior del esquema.
 
     CREATE TABLE IF NOT EXISTS no modifica una tabla que ya existe: las columnas
     nuevas hay que agregarlas aparte, sin tocar los datos.
     """
+    # Una tabla nueva (ej. peso_corporal) la crea solo el CREATE TABLE IF NOT EXISTS del esquema.
     columnas = {fila[1] for fila in conexion.execute("PRAGMA table_info(ejercicios)")}
-    if "grupo" not in columnas:  # Fase 2: filtro por tipo de día
-        conexion.execute(
-            "ALTER TABLE ejercicios ADD COLUMN grupo TEXT "
-            "CHECK (grupo IN ('push', 'pull', 'legs', 'core'))"
-        )
+    for columna, definicion in COLUMNAS_NUEVAS_EJERCICIOS.items():
+        if columna not in columnas:
+            conexion.execute(f"ALTER TABLE ejercicios ADD COLUMN {columna} {definicion}")
 
 
 # ---------- Guardar ----------
@@ -124,7 +137,8 @@ def guardar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
 
 
 def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg,
-                      unidad_ingreso, mancuernas, tipo, grupo=None) -> int:
+                      unidad_ingreso, mancuernas, tipo, grupo=None,
+                      suma_peso_corporal=False) -> int:
     """Crea el ejercicio, o lo actualiza si ya existe uno con ese nombre. Devuelve su id.
 
     Su rango debe quedar dentro del rango del modo.
@@ -143,18 +157,20 @@ def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
 
     conexion.execute(
         """INSERT INTO ejercicios (nombre, modo_id, rep_min, rep_max, incremento_kg,
-                                   unidad_ingreso, mancuernas, tipo, grupo)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                   unidad_ingreso, mancuernas, tipo, grupo,
+                                   suma_peso_corporal)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT (nombre) DO UPDATE SET
                modo_id = excluded.modo_id,
                rep_min = excluded.rep_min, rep_max = excluded.rep_max,
                incremento_kg = excluded.incremento_kg,
                mancuernas = excluded.mancuernas, tipo = excluded.tipo,
-               grupo = excluded.grupo""",
+               grupo = excluded.grupo,
+               suma_peso_corporal = excluded.suma_peso_corporal""",
         # unidad_ingreso NO se actualiza: la de configuracion.py es solo la inicial;
         # después manda la que elijas en la app (cambiar_unidad).
         (nombre, modo_id, rep_min, rep_max, incremento_kg,
-         unidad_ingreso, mancuernas, tipo, grupo),
+         unidad_ingreso, mancuernas, tipo, grupo, int(suma_peso_corporal)),
     )
     conexion.commit()
     return id_de_ejercicio(conexion, nombre)
@@ -219,10 +235,12 @@ def buscar_sesion(conexion, fecha: str) -> int | None:
 
 def listar_ejercicios(conexion) -> list[dict]:
     filas = conexion.execute(
-        """SELECT id, nombre, rep_min, rep_max, incremento_kg, unidad_ingreso, tipo, grupo
+        """SELECT id, nombre, rep_min, rep_max, incremento_kg, unidad_ingreso, tipo, grupo,
+                  mancuernas, suma_peso_corporal
            FROM ejercicios ORDER BY id"""
     ).fetchall()
-    columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo"]
+    columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo",
+                "mancuernas", "suma_peso_corporal"]
     return [dict(zip(columnas, fila)) for fila in filas]
 
 
@@ -311,6 +329,33 @@ def ultima_sesion(conexion, ejercicio_id, antes_de: str | None = None) -> tuple[
     """(fecha, series) de la sesión más reciente del ejercicio, o None si no hay."""
     sesiones = _sesiones_con_fecha(conexion, ejercicio_id, antes_de)
     return sesiones[-1] if sesiones else None
+
+
+def sesiones_de_ejercicio(conexion, ejercicio_id) -> list[tuple[str, Sesion]]:
+    """[(fecha, series), ...] de todas las sesiones del ejercicio (para métricas como el 1RM)."""
+    return _sesiones_con_fecha(conexion, ejercicio_id, None)
+
+
+# ---------- Peso corporal ----------
+
+def guardar_peso_corporal(conexion, fecha: str, peso_kg: float) -> None:
+    """Un registro por día: si ya había uno ese día, lo reemplaza."""
+    conexion.execute(
+        """INSERT INTO peso_corporal (fecha, peso_kg) VALUES (?, ?)
+           ON CONFLICT (fecha) DO UPDATE SET peso_kg = excluded.peso_kg""",
+        (fecha, peso_kg),
+    )
+    conexion.commit()
+
+
+def borrar_peso_corporal(conexion, fecha: str) -> None:
+    conexion.execute("DELETE FROM peso_corporal WHERE fecha = ?", (fecha,))
+    conexion.commit()
+
+
+def historial_peso_corporal(conexion) -> list[tuple[str, float]]:
+    """[(fecha, peso_kg), ...] de la más antigua a la más reciente."""
+    return conexion.execute("SELECT fecha, peso_kg FROM peso_corporal ORDER BY fecha").fetchall()
 
 
 def progreso_de_ejercicio(conexion, ejercicio_id) -> list[dict]:

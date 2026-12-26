@@ -82,7 +82,7 @@ def test_grafico_de_progreso_y_tabla(app):
     assert not app.exception
     tabla = app.dataframe[0].value
     assert len(tabla) == 5  # banca tiene 5 sesiones de ejemplo
-    assert list(tabla.columns) == ["Peso (kg)", "Repeticiones totales"]
+    assert list(tabla.columns) == ["Peso (kg)", "Repeticiones totales", "1RM estimado (kg)"]
     assert list(tabla["Peso (kg)"]) == [60, 60, 60, 60, 60]
 
 
@@ -141,3 +141,25 @@ def test_filtro_upper_y_lower(app):
     lower = nombres_en_selector(app)
     assert "Sentadilla búlgara" in lower and "Crunch en polea" in lower
     assert "Press de banca" not in lower
+
+# ---------- Fase 2: peso corporal y 1RM ----------
+
+def test_guardar_peso_corporal_desde_la_pantalla(app):
+    campo = next(n for n in app.number_input if n.label == "Peso corporal (kg)")
+    campo.set_value(64.3).run()
+    boton = next(b for b in app.button if b.label.startswith("Guardar peso"))
+    boton.click().run()
+    assert not app.exception
+    con = db.conectar("gym.db")
+    assert [p for _, p in db.historial_peso_corporal(con)] == [64.3]
+    con.close()
+
+
+def test_1rm_de_pull_up_con_datos_de_ejemplo(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(4).run()  # Pull-up (suma peso corporal)
+    app.toggle[0].set_value(True).run()
+    assert not app.exception
+    tabla = app.dataframe[0].value
+    # Primera sesión: 63,8 kg + 5 kg de lastre, 8 reps + RIR 2 -> 68,8 x (1 + 10/30)
+    assert tabla["1RM estimado (kg)"].iloc[0] == pytest.approx(91.73, abs=0.01)

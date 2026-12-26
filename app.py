@@ -14,6 +14,7 @@ import respaldo
 from configuracion import GRUPOS_POR_DIA, cargar_configuracion, filtrar_ejercicios
 from datos_ejemplo import cargar_datos_ejemplo
 from importar_notas import RIR_POR_DEFECTO, importar, interpretar
+from metricas import progreso_1rm
 from progresion import resumen_sesion, sugerir_proxima_sesion
 from unidades import a_kg, desde_kg, formatear_peso
 
@@ -199,8 +200,59 @@ with st.expander("📈 Progreso", expanded=False):
         st.line_chart(tabla[[columna_peso]], height=180)
         st.markdown("**Repeticiones totales por sesión**")
         st.line_chart(tabla[["Repeticiones totales"]], height=180)
+
+        # 1RM estimado (Epley, ajustado por RIR). Tercer gráfico, misma escala que el peso.
+        historial_pc = db.historial_peso_corporal(conexion)
+        puntos_1rm = progreso_1rm(db.sesiones_de_ejercicio(conexion, ejercicio_id), ejercicio, historial_pc)
+        columna_1rm = f"1RM estimado ({unidad})"
+        if puntos_1rm:
+            tabla[columna_1rm] = [desde_kg(p["e1rm_kg"], unidad) for p in puntos_1rm]
+            st.markdown(f"**{columna_1rm}**")
+            st.line_chart(tabla[[columna_1rm]], height=180)
+            detalle = "peso corporal + lastre" if ejercicio["suma_peso_corporal"] else (
+                "peso de las 2 mancuernas" if ejercicio["mancuernas"] == 2 else "peso registrado")
+            st.caption(
+                f"Fórmula de Epley con la mejor serie de cada sesión, usando reps + RIR y {detalle}. "
+                "Es una estimación (poco precisa sobre ~10 reps): sirve para ver la tendencia."
+            )
+        elif ejercicio["suma_peso_corporal"]:
+            st.info("Registra tu peso corporal (más abajo) para ver el 1RM estimado de este ejercicio.")
+
         if st.toggle("Ver como tabla", key=f"{base}_tabla_{ejercicio_id}"):
             st.dataframe(tabla, width="stretch")
+
+# ---------- Peso corporal ----------
+with st.expander("⚖️ Peso corporal", expanded=False):
+    historial_pc = db.historial_peso_corporal(conexion)
+    peso_del_dia = dict(historial_pc).get(fecha_iso)
+    if peso_del_dia is not None:
+        st.write(f"Registrado el {fecha:%d/%m}: **{formatear_peso(peso_del_dia, 'kg')}**")
+    peso_pc = st.number_input(
+        "Peso corporal (kg)", min_value=20.0, max_value=300.0, step=0.1, format="%.1f",
+        value=peso_del_dia if peso_del_dia is not None else (historial_pc[-1][1] if historial_pc else None),
+        placeholder="ej. 63,8", key=f"{base}_peso_corporal_{fecha_iso}",
+    )
+    columna_guardar, columna_borrar = st.columns(2)
+    with columna_guardar:
+        if st.button(f"Guardar peso del {fecha:%d/%m}", disabled=peso_pc is None, width="stretch"):
+            db.guardar_peso_corporal(conexion, fecha_iso, round(peso_pc, 1))
+            st.session_state["mensaje"] = "Peso corporal guardado ✅"
+            st.rerun()
+    with columna_borrar:
+        if peso_del_dia is not None and st.button("Borrar este registro", width="stretch"):
+            db.borrar_peso_corporal(conexion, fecha_iso)
+            st.rerun()
+
+    if len(historial_pc) >= 2:
+        tabla_pc = pd.DataFrame({
+            "Fecha": pd.to_datetime([f for f, _ in historial_pc]),
+            "Peso corporal (kg)": [p for _, p in historial_pc],
+        }).set_index("Fecha")
+        st.line_chart(tabla_pc, height=180)
+        (fecha_inicio, peso_inicio), (_, peso_actual) = historial_pc[0], historial_pc[-1]
+        cambio = peso_actual - peso_inicio
+        st.caption(f"{cambio:+.1f} kg desde el {fecha_inicio[8:10]}/{fecha_inicio[5:7]}/{fecha_inicio[:4]}"
+                   .replace(".", ","))
 
 # ---------- Importar desde notas ----------
 with st.expander("📋 Importar desde notas", expanded=False):

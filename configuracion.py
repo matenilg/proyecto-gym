@@ -35,7 +35,8 @@ INC_POLEA_MAQUINA = lb_a_kg(10)
 INC_LASTRE = 2.5
 
 # mancuernas: 0 = barra, polea, máquina o peso corporal; 1 = una mancuerna; 2 = dos.
-# Pull-up y fondos: se registra solo el lastre.
+# Pull-up y fondos: se registra solo el lastre. suma_peso_corporal=True hace que el 1RM
+# estimado use peso corporal + lastre (si no se indica, es False).
 #
 # grupo: push, pull, legs o core. Es del EJERCICIO y no cambia.
 # El tipo de día (Upper / Lower / Auxiliares) es del DÍA: ver GRUPOS_POR_DIA más abajo.
@@ -50,7 +51,8 @@ EJERCICIOS = [
     {"nombre": "Remo", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
      "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto", "grupo": "pull"},
     {"nombre": "Pull-up", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_LASTRE,
-     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto", "grupo": "pull"},
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto", "grupo": "pull",
+     "suma_peso_corporal": True},
     {"nombre": "Elevaciones laterales", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado", "grupo": "push"},
     {"nombre": "Curl bayesiano", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
@@ -72,7 +74,8 @@ EJERCICIOS = [
     {"nombre": "Press de pecho en máquina", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto", "grupo": "push"},
     {"nombre": "Fondos en paralelas", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_LASTRE,
-     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto", "grupo": "push"},
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto", "grupo": "push",
+     "suma_peso_corporal": True},
     {"nombre": "Aperturas en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado", "grupo": "push"},
     {"nombre": "Elevaciones laterales con mancuernas", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
