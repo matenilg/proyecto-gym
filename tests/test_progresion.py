@@ -1,0 +1,96 @@
+import pytest
+
+from progresion import ConfigEjercicio, Serie, sugerir_proxima_sesion
+
+# Ejercicio de ejemplo: rango 8–12, sube de 2,5 en 2,5 kg.
+CONFIG = ConfigEjercicio(rep_min=8, rep_max=12, incremento_kg=2.5)
+
+
+def sesion(peso, reps, rir=2):
+    """Atajo: sesion(60, [12, 12, 12]) -> 3 series de 60 kg con RIR 2."""
+    return [Serie(peso, r, rir) for r in reps]
+
+
+# ---------- Casos de PROYECTO.md ----------
+
+def test_tope_en_todas_con_rir_2_sube_peso():
+    s = sugerir_proxima_sesion([sesion(60, [12, 12, 12], rir=2)], CONFIG)
+    assert s.accion == "subir"
+    assert s.peso_kg == 62.5
+    assert "12/12/12" in s.motivo
+
+
+def test_dentro_del_rango_mantiene_peso():
+    s = sugerir_proxima_sesion([sesion(60, [10, 9, 8])], CONFIG)
+    assert s.accion == "mantener"
+    assert s.peso_kg == 60
+
+
+def test_cuatro_sesiones_sin_mejora_marca_estancado():
+    historial = [sesion(60, [10, 9, 8])] * 5  # 4 sesiones seguidas sin mejorar a la anterior
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "estancado"
+
+
+# ---------- Casos borde decididos ----------
+
+def test_tope_con_rir_0_no_sube():
+    s = sugerir_proxima_sesion([sesion(60, [12, 12, 12], rir=0)], CONFIG)
+    assert s.accion == "mantener"
+    assert s.peso_kg == 60
+
+
+def test_tope_con_rir_alto_tambien_sube():
+    s = sugerir_proxima_sesion([sesion(60, [12, 12, 12], rir=4)], CONFIG)
+    assert s.accion == "subir"
+
+
+def test_una_serie_rir_0_en_el_tope_no_sube():
+    ultima = [Serie(60, 12, 2), Serie(60, 12, 1), Serie(60, 12, 0)]
+    s = sugerir_proxima_sesion([ultima], CONFIG)
+    assert s.accion == "mantener"
+
+
+def test_bajo_el_minimo_una_vez_mantiene():
+    historial = [sesion(60, [12, 12, 12]), sesion(62.5, [8, 7, 6])]
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "mantener"
+    assert s.peso_kg == 62.5
+
+
+def test_bajo_el_minimo_dos_veces_vuelve_al_peso_anterior():
+    historial = [sesion(60, [12, 12, 12]), sesion(62.5, [8, 7, 6]), sesion(62.5, [8, 7, 7])]
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "bajar"
+    assert s.peso_kg == 60
+
+
+def test_bajo_el_minimo_dos_veces_sin_peso_anterior_baja_un_incremento():
+    historial = [sesion(62.5, [7, 6, 6]), sesion(62.5, [7, 7, 6])]
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "bajar"
+    assert s.peso_kg == 60
+
+
+def test_tres_sesiones_sin_mejora_aun_no_es_estancamiento():
+    historial = [sesion(60, [10, 9, 8])] * 4  # solo 3 sesiones sin mejora
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "mantener"
+
+
+def test_una_mejora_reinicia_el_estancamiento():
+    historial = [sesion(60, [10, 9, 8])] * 3 + [sesion(60, [10, 10, 8])] + [sesion(60, [10, 10, 8])] * 2
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "mantener"
+
+
+def test_incremento_de_mancuerna_en_lb():
+    # 5 lb = 2,268 kg; los pesos se guardan en kg.
+    config = ConfigEjercicio(rep_min=8, rep_max=12, incremento_kg=2.268)
+    s = sugerir_proxima_sesion([sesion(11.34, [12, 12, 12])], config)
+    assert s.peso_kg == pytest.approx(13.61, abs=0.01)
+
+
+def test_sin_historial_da_error():
+    with pytest.raises(ValueError):
+        sugerir_proxima_sesion([], CONFIG)
