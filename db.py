@@ -36,7 +36,13 @@ CREATE TABLE IF NOT EXISTS ejercicios (
     grupo          TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core')),
     suma_peso_corporal INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1)),
     video          TEXT,
-    provisional    INTEGER NOT NULL DEFAULT 0 CHECK (provisional IN (0, 1))  -- agregado desde la app
+    provisional    INTEGER NOT NULL DEFAULT 0 CHECK (provisional IN (0, 1)),  -- agregado desde la app
+    incremento_propio REAL CHECK (incremento_propio IS NULL OR incremento_propio > 0)  -- ajustado en la app
+);
+
+CREATE TABLE IF NOT EXISTS ajustes (  -- preferencias de la app (ej. unidad para mostrar)
+    clave TEXT PRIMARY KEY,
+    valor TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS peso_corporal (
@@ -101,6 +107,8 @@ COLUMNAS_NUEVAS = {
         "suma_peso_corporal": "INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1))",  # 1RM
         "video": "TEXT",  # Fase 2: link al video de técnica
         "provisional": "INTEGER NOT NULL DEFAULT 0 CHECK (provisional IN (0, 1))",  # agregado en la app
+        # Salto ajustado en la app: tiene prioridad sobre incremento_kg (que viene de configuracion.py).
+        "incremento_propio": "REAL CHECK (incremento_propio IS NULL OR incremento_propio > 0)",
     },
     "series": {
         "hora": "TEXT",  # Fase 2: hora de inicio y fin de la sesión
@@ -253,12 +261,14 @@ def buscar_sesion(conexion, fecha: str) -> int | None:
 
 def listar_ejercicios(conexion) -> list[dict]:
     filas = conexion.execute(
-        """SELECT id, nombre, rep_min, rep_max, incremento_kg, unidad_ingreso, tipo, grupo,
-                  mancuernas, suma_peso_corporal, video, provisional
+        """SELECT id, nombre, rep_min, rep_max, COALESCE(incremento_propio, incremento_kg),
+                  unidad_ingreso, tipo, grupo, mancuernas, suma_peso_corporal, video, provisional,
+                  incremento_propio, incremento_kg
            FROM ejercicios ORDER BY id"""
     ).fetchall()
     columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo",
-                "mancuernas", "suma_peso_corporal", "video", "provisional"]
+                "mancuernas", "suma_peso_corporal", "video", "provisional",
+                "incremento_propio", "incremento_config"]  # incremento_kg = el que se usa
     return [dict(zip(columnas, fila)) for fila in filas]
 
 
@@ -282,7 +292,7 @@ def ultima_serie(conexion, ejercicio_id) -> Serie | None:
 def config_de_ejercicio(conexion, ejercicio_id) -> ConfigEjercicio:
     """La configuración que necesita la regla de progresión."""
     fila = conexion.execute(
-        """SELECT e.rep_min, e.rep_max, e.incremento_kg, m.rir_min, e.unidad_ingreso
+        """SELECT e.rep_min, e.rep_max, COALESCE(e.incremento_propio, e.incremento_kg), m.rir_min, e.unidad_ingreso
            FROM ejercicios AS e
            JOIN modos AS m ON m.id = e.modo_id
            WHERE e.id = ?""",
@@ -419,3 +429,23 @@ def horas_de_fecha(conexion, fecha: str) -> list[str]:
         (fecha,),
     ).fetchall()
     return [hora for (hora,) in filas]
+
+# ---------- Ajustes de la app ----------
+
+def cambiar_incremento(conexion, ejercicio_id, incremento_kg: float | None) -> None:
+    """Salto propio del ejercicio (en kg). None = volver al de configuracion.py."""
+    conexion.execute("UPDATE ejercicios SET incremento_propio = ? WHERE id = ?", (incremento_kg, ejercicio_id))
+    conexion.commit()
+
+
+def leer_ajuste(conexion, clave: str, por_defecto: str) -> str:
+    fila = conexion.execute("SELECT valor FROM ajustes WHERE clave = ?", (clave,)).fetchone()
+    return fila[0] if fila else por_defecto
+
+
+def guardar_ajuste(conexion, clave: str, valor: str) -> None:
+    conexion.execute(
+        "INSERT INTO ajustes (clave, valor) VALUES (?, ?) ON CONFLICT (clave) DO UPDATE SET valor = excluded.valor",
+        (clave, valor),
+    )
+    conexion.commit()

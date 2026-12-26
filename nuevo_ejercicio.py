@@ -12,6 +12,7 @@ import unicodedata
 from urllib.parse import quote, urlencode
 
 from configuracion import INC_BARRA, INC_LASTRE, INC_MANCUERNA, INC_POLEA_MAQUINA
+from unidades import kg_a_lb
 
 REPOSITORIO = "https://github.com/matenilg/proyecto-gym"
 
@@ -99,11 +100,27 @@ def validar(ejercicio: dict, nombres_existentes: list[str], rango_modo: tuple[in
     return errores
 
 
-def _constante_de(incremento_kg: float) -> str:
-    for datos in EQUIPOS.values():
-        if abs(datos["incremento_kg"] - incremento_kg) < 1e-9:
-            return datos["constante"]
-    return repr(incremento_kg)
+def equipo_de(ejercicio: dict) -> str:
+    """El equipo, deducido de cómo se registra el ejercicio."""
+    if ejercicio.get("suma_peso_corporal"):
+        return "Peso corporal + lastre"
+    if ejercicio["mancuernas"] > 0:
+        return "Mancuernas"
+    return "Polea o máquina" if ejercicio["unidad_ingreso"] == "lb" else "Barra"
+
+
+def _salto_como_texto(ejercicio: dict) -> str:
+    """El salto como se escribe en configuracion.py: la constante de SU equipo, o el valor ajustado.
+
+    (Solo la de su equipo: un salto de 2,5 kg en barra no debe leerse como INC_LASTRE.)
+    """
+    incremento_kg = ejercicio["incremento_kg"]
+    datos = EQUIPOS[equipo_de(ejercicio)]
+    if abs(datos["incremento_kg"] - incremento_kg) < 1e-9:
+        return datos["constante"]
+    if ejercicio["unidad_ingreso"] == "lb":  # ajustado en la app, en libras: legible (ej. lb_a_kg(7.5))
+        return f"lb_a_kg({kg_a_lb(incremento_kg):g})"
+    return f"{incremento_kg:g}"
 
 
 def linea_configuracion(ejercicio: dict) -> str:
@@ -111,7 +128,7 @@ def linea_configuracion(ejercicio: dict) -> str:
     extra = ',\n     "suma_peso_corporal": True' if ejercicio.get("suma_peso_corporal") else ""
     return (
         f'    {{"nombre": "{ejercicio["nombre"]}", "rep_min": {ejercicio["rep_min"]}, '
-        f'"rep_max": {ejercicio["rep_max"]}, "incremento_kg": {_constante_de(ejercicio["incremento_kg"])},\n'
+        f'"rep_max": {ejercicio["rep_max"]}, "incremento_kg": {_salto_como_texto(ejercicio)},\n'
         f'     "unidad_ingreso": "{ejercicio["unidad_ingreso"]}", "mancuernas": {ejercicio["mancuernas"]}, '
         f'"tipo": "{ejercicio["tipo"]}", "grupo": "{ejercicio["grupo"]}"{extra}}},'
     )

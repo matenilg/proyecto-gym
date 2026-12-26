@@ -144,3 +144,16 @@ def test_aceptar_es_pasarlo_a_configuracion_y_conserva_sus_series(conexion, monk
     aceptado = next(e for e in db.listar_ejercicios(conexion) if e["nombre"] == "Press Arnold")
     assert aceptado["id"] == nuevo and aceptado["provisional"] == 0
     assert len(db.historial_de_ejercicio(conexion, nuevo)) == 1
+
+
+def test_salto_ajustado_se_escribe_legible():
+    from unidades import lb_a_kg
+    polea = arnold(equipo="Polea o máquina")
+    polea["incremento_kg"] = lb_a_kg(7.5)
+    linea = linea_configuracion(polea)
+    assert "lb_a_kg(7.5)" in linea
+    resultado = eval(linea.strip().rstrip(","), {"lb_a_kg": lb_a_kg})
+    assert resultado["incremento_kg"] == pytest.approx(lb_a_kg(7.5))
+    barra = arnold(equipo="Barra")
+    barra["incremento_kg"] = 2.5
+    assert '"incremento_kg": 2.5,' in linea_configuracion(barra)

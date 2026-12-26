@@ -46,7 +46,7 @@ Criterio de "MVP terminado": lo uso en mis entrenamientos durante 2 semanas segu
 
 Se eligen según lo que falte al usar el MVP, no por adelantado.
 
-- [x] Interruptor kg / lb general, escondido en «⚙️ Opciones» (barra lateral): solo cambia cómo se MUESTRAN los pesos; cada ejercicio se sigue ingresando en su unidad. Dura mientras la app esté abierta.
+- [x] Interruptor kg / lb general, escondido en «⚙️ Opciones» (barra lateral): solo cambia cómo se MUESTRAN los pesos; cada ejercicio se sigue ingresando en su unidad. Se guarda en la base (tabla `ajustes`): se mantiene al cerrar la app.
 - [x] Filtro por tipo de día (Upper, Lower, Auxiliares, Todos) sobre el selector de ejercicios.
 - [x] Hora de inicio y fin de sesión, automática: cada serie guarda su hora; inicio = primera serie del día, fin = última.
 - [x] Registro del peso corporal.
@@ -126,7 +126,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [ ] Aceptar o rechazar ejercicios propuestos: pedirle a Claude «revisa las propuestas» (lee los issues abiertos de GitHub). Solo se consideran issues abiertos por Matenilg, y la línea se revisa antes de pegarla (el repositorio es público: cualquiera podría abrir uno).
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
-- [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
+- [x] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [x] Paso 5: sugerencia y "última vez" en la pantalla; el motivo sale en la unidad del ejercicio; se muestran descanso y fuente del modo. Total: 63 pruebas pasan.
 - [x] Fuentes del modo hipertrofia revisadas por el usuario y cargadas en la app (ver FUENTES.md).
 - [x] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
@@ -183,7 +183,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Hora de la sesión: cada serie guarda 'HH:MM' local solo si es del día de hoy (no al completar días pasados ni al importar notas). Se muestra «⏱️ Sesión: 18:05 – 19:17 · 1 h 12 min».
 - Fecha y hora local: en el teléfono Python corre con reloj UTC; se usa el desfase del navegador (`st.context.timezone_offset`). Sin esto, después de las 21:00 en Chile la fecha por defecto sería la de mañana.
 - Issues de GitHub públicos: aceptado por el usuario. Riesgo bajo (solo nombres de ejercicios). Resguardo: Claude solo considera issues de Matenilg y nunca pega código de un issue sin revisarlo.
-- Incrementos: siguen en configuracion.py (una línea por equipo), no se editan desde la app.
+- Incrementos (saltos): por defecto en configuracion.py (una línea por equipo). Se pueden ajustar por ejercicio en «⚙️ Opciones» (escondido); el ajuste (columna `incremento_propio`) tiene prioridad sobre configuracion.py, que no lo pisa al abrir la app. «Volver al de configuracion.py» lo quita. Decisión del usuario: ejercicios nuevos y existentes, en un lugar poco visible.
 - Migraciones: `db.migrar` agrega columnas nuevas a bases existentes (`ALTER TABLE`) sin tocar los datos; corre siempre al abrir la app.
 - Los 8 ejercicios iniciales van primero y en su orden en `configuracion.py`: sus id (1 a 8) ya existen en bases creadas.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.

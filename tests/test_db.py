@@ -276,3 +276,25 @@ def test_migracion_agrega_hora_a_series_y_provisional_a_ejercicios():
     assert "hora" in {fila[1] for fila in con.execute("PRAGMA table_info(series)")}
     assert db.listar_ejercicios(con)[0]["provisional"] == 0
     con.close()
+
+# ---------- Ajustes: salto propio y preferencias ----------
+
+def test_salto_propio_tiene_prioridad(conexion, banca_id):
+    db.cambiar_incremento(conexion, banca_id, 2.5)
+    assert db.config_de_ejercicio(conexion, banca_id).incremento_kg == 2.5
+    banca = next(e for e in db.listar_ejercicios(conexion) if e["id"] == banca_id)
+    assert (banca["incremento_kg"], banca["incremento_propio"], banca["incremento_config"]) == (2.5, 2.5, 5.0)
+    db.cambiar_incremento(conexion, banca_id, None)  # volver al de configuracion.py
+    assert db.config_de_ejercicio(conexion, banca_id).incremento_kg == 5.0
+
+
+def test_salto_propio_invalido(conexion, banca_id):
+    with pytest.raises(sqlite3.IntegrityError):
+        db.cambiar_incremento(conexion, banca_id, 0)
+
+
+def test_ajustes_se_guardan(conexion):
+    assert db.leer_ajuste(conexion, "vista_unidad", "Según el ejercicio") == "Según el ejercicio"
+    db.guardar_ajuste(conexion, "vista_unidad", "lb")
+    db.guardar_ajuste(conexion, "vista_unidad", "kg")
+    assert db.leer_ajuste(conexion, "vista_unidad", "x") == "kg"

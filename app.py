@@ -50,12 +50,19 @@ cargar_configuracion(conexion)  # crea tablas y aplica cambios de configuracion.
 
 # ---------- Opciones (barra lateral, escondidas) ----------
 # Solo cambia cómo se MUESTRAN los pesos. Cada ejercicio sigue ingresándose en su propia unidad.
-with st.sidebar.expander("⚙️ Opciones"):
+# Se guarda en la base (tabla ajustes): se mantiene al cerrar la app.
+OPCIONES_VISTA = ["Según el ejercicio", "kg", "lb"]
+opciones = st.sidebar.expander("⚙️ Opciones")  # más abajo se agrega aquí el salto del ejercicio
+with opciones:
+    vista_guardada = db.leer_ajuste(conexion, "vista_unidad", OPCIONES_VISTA[0])
     vista_unidad = st.radio(
-        "Mostrar pesos en", ["Según el ejercicio", "kg", "lb"], key="vista_unidad",
+        "Mostrar pesos en", OPCIONES_VISTA, key=f"{base}_vista_unidad",
+        index=OPCIONES_VISTA.index(vista_guardada) if vista_guardada in OPCIONES_VISTA else 0,
         help="«Según el ejercicio» usa la unidad elegida en cada ejercicio. "
              "kg o lb fuerza esa unidad en última vez, sugerencia, series y gráficos.",
     )
+    if vista_unidad != vista_guardada:
+        db.guardar_ajuste(conexion, "vista_unidad", vista_unidad)
 
 # ---------- Peso corporal (barra lateral, opcional) ----------
 # Se registra cuando quieras, con su propia fecha: no es parte de la sesión.
@@ -153,6 +160,28 @@ if unidad != ejercicio["unidad_ingreso"]:
 unidad_vista = unidad if vista_unidad == "Según el ejercicio" else vista_unidad  # solo para mostrar
 if unidad_vista != unidad:
     st.caption(f"Mostrando pesos en {unidad_vista} (⚙️ Opciones). Este ejercicio se ingresa en {unidad}.")
+
+# ---------- Salto del ejercicio (escondido en ⚙️ Opciones) ----------
+# Lo ajustado aquí tiene prioridad sobre configuracion.py (columna incremento_propio).
+with opciones:
+    st.divider()
+    st.markdown(f"**Salto de {ejercicio['nombre']}**")
+    st.caption("Cuánto sube el peso cuando la sugerencia es «subir».")
+    salto = st.number_input(
+        f"Salto ({unidad})", min_value=0.1, value=float(desde_kg(ejercicio["incremento_kg"], unidad)),
+        step=0.5, format="%g", key=f"{base}_salto_{ejercicio_id}_{unidad}",
+    )
+    ajustado = ejercicio["incremento_propio"] is not None
+    st.caption(f"Según configuracion.py: {formatear_peso(ejercicio['incremento_config'], unidad)}"
+               + (" · ahora usa el ajustado aquí" if ajustado else ""))
+    if st.button("Guardar salto", key=f"{base}_guardar_salto", width="stretch",
+                 disabled=abs(a_kg(salto, unidad) - ejercicio["incremento_kg"]) < 1e-6):
+        db.cambiar_incremento(conexion, ejercicio_id, a_kg(salto, unidad))
+        st.session_state["mensaje"] = f"Salto de {ejercicio['nombre']}: {formatear_peso(a_kg(salto, unidad), unidad)} ✅"
+        st.rerun()
+    if ajustado and st.button("Volver al de configuracion.py", key=f"{base}_volver_salto", width="stretch"):
+        db.cambiar_incremento(conexion, ejercicio_id, None)
+        st.rerun()
 
 
 def series_de_hoy():

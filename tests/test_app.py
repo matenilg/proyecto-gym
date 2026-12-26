@@ -259,3 +259,23 @@ def test_mostrar_en_lb_sin_cambiar_la_unidad_de_ingreso(app):
     con = db.conectar("ejemplo.db")
     assert db.listar_ejercicios(con)[0]["unidad_ingreso"] == "kg"  # no se guardó nada
     con.close()
+
+def test_la_vista_kg_lb_se_recuerda_al_volver_a_abrir(app):
+    next(r for r in app.radio if r.label == "Mostrar pesos en").set_value("lb").run()
+    reabierta = AppTest.from_file(APP, default_timeout=30)  # como cerrar y abrir la app
+    reabierta.run()
+    assert next(r for r in reabierta.radio if r.label == "Mostrar pesos en").value == "lb"
+
+
+def test_ajustar_el_salto_y_volver_al_de_configuracion(app):
+    app.selectbox[0].set_value(1).run()  # Press de banca: salto 5 kg en configuracion.py
+    boton = next(b for b in app.button if b.label == "Guardar salto")
+    assert boton.disabled  # sin cambios, no hay nada que guardar
+    next(n for n in app.number_input if n.label == "Salto (kg)").set_value(2.5).run()
+    next(b for b in app.button if b.label == "Guardar salto").click().run()
+    assert not app.exception
+    con = db.conectar("gym.db")
+    assert db.config_de_ejercicio(con, 1).incremento_kg == 2.5
+    next(b for b in app.button if b.label == "Volver al de configuracion.py").click().run()
+    assert db.config_de_ejercicio(con, 1).incremento_kg == 5.0
+    con.close()

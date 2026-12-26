@@ -151,3 +151,10 @@ def test_el_video_llega_a_la_base(conexion):
     cargar_configuracion(conexion)
     banca = next(e for e in db.listar_ejercicios(conexion) if e["nombre"] == "Press de banca")
     assert banca["video"] == VIDEOS["Press de banca"]
+
+def test_salto_ajustado_en_la_app_no_lo_pisa_configuracion(conexion):
+    cargar_configuracion(conexion)
+    banca = db.id_de_ejercicio(conexion, "Press de banca")
+    db.cambiar_incremento(conexion, banca, 2.5)
+    cargar_configuracion(conexion)  # se ejecuta cada vez que se abre la app
+    assert db.config_de_ejercicio(conexion, banca).incremento_kg == 2.5
