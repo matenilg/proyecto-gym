@@ -1,0 +1,14 @@
+# Entorno virtual (se recrea con requirements.txt)
+.venv/
+
+# Datos reales: nunca se suben
+*.db
+*.sqlite
+*.sqlite3
+
+# Archivos generados por Python y pytest
+__pycache__/
+.pytest_cache/
+
+# Configuración local de Claude Code
+.claude/settings.local.json

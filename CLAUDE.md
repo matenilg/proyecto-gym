@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+## Al empezar cada sesión
+
+1. Lee `PROYECTO.md`: tiene el objetivo, el alcance de la v1, las decisiones y los pendientes.
+2. Si algo del código contradice `PROYECTO.md`, avísame antes de cambiar nada.
+3. Al terminar una tarea, actualiza los pendientes y las decisiones de `PROYECTO.md`.
+
+## Sobre mí
+
+- Es mi primer proyecto. Sé Python hasta clases y herencia, y SQL hasta HAVING.
+- Quiero aprender, no solo recibir código hecho.
+- Respóndeme en español.
+
+## Cómo trabajar
+
+- Antes de escribir código, muéstrame un plan corto y espera mi confirmación.
+- Avanza en pasos pequeños: una tarea por vez.
+- Explica cada decisión técnica en pocas líneas: qué hiciste y por qué.
+- Si hay más de una opción razonable, dime las opciones y cuál recomiendas.
+- Sé directo: si algo es mala idea o va a complicar el proyecto, dímelo.
+- Trabajamos por fases, empezando por el MVP. Solo implementa lo que esté en la fase actual de `PROYECTO.md`. Si se te ocurre algo útil que está en otra fase, anótalo en los pendientes sin hacerlo.
+- No pases a la fase siguiente hasta que yo lo diga.
+- No instales librerías nuevas sin avisarme y explicar para qué sirven.
+
+## Stack
+
+Python, SQLite y Streamlit.
+
+## Código
+
+- Nombres de variables y funciones en español o inglés, pero siempre el mismo criterio en todo el proyecto.
+- Todo el peso se guarda en kg; la conversión a lb ocurre solo al mostrar.
+- La lógica de progresión va en funciones separadas de la interfaz, para poder probarla.
+- Cada regla de progresión tiene pruebas con los casos de `PROYECTO.md`.
+- Los datos de ejemplo van en un archivo aparte (`datos_ejemplo.py`) y nunca se mezclan con mis datos reales.
+
+## Pruebas
+
+- Escribe las pruebas de la función de progresión antes o junto con la función.
+- Antes de decir que algo está listo, ejecútalo y dime qué resultado obtuviste.
+
+## Gastar menos tokens
+
+- No leas archivos completos si basta con buscar la función que necesitas.
+- No releas archivos que ya leíste en esta sesión, salvo que hayan cambiado.
+- Respuestas breves: sin repetir el código que ya mostraste.

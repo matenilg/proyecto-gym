@@ -1,0 +1,135 @@
+# Proyecto: Registro de entrenamiento con progresión (hipertrofia)
+
+Primer proyecto de desarrollo de producto. Objetivo doble: aprender a construir un producto y tener algo que mostrar. Además, ser más ordenado y sistemático en el gym.
+
+## Pregunta que responde la app
+
+"¿Estoy progresando y qué hago en la próxima sesión?"
+
+No es un clon de Hevy. La diferencia es la sugerencia explicable de la próxima sesión, con parámetros que citan su fuente.
+
+## Perfil del usuario (para calibrar reglas)
+
+- Unos 3 años entrenando, nivel intermedio bajo. Progresión lenta, no semanal.
+- Peso corporal: 63,8 kg (registrar para seguir su evolución).
+- PRs de referencia: banca 80 kg, sentadilla 80 kg, peso muerto 120 kg. Solo como referencia inicial del 1RM estimado, NO como carga de trabajo.
+- Objetivo actual: hipertrofia.
+- Sesiones de unos 80 minutos.
+- Entrena 3 a 5 días por semana. Rutina:
+  - 3 días: Upper, Lower, Músculos auxiliares.
+  - 4 días: Upper, Lower, descanso, Upper, Lower.
+  - 5 días: Upper, Lower, Músculos auxiliares, Upper, Lower.
+- Durante las fiestas (dic 2026) entrena solo 2 días por semana. Esas semanas no sirven como línea base.
+
+## Stack
+
+Python, SQLite y Streamlit. Explicar las decisiones y avanzar en pasos pequeños (el usuario sabe Python hasta clases y herencia, y SQL hasta HAVING).
+
+## Cómo trabajamos: MVP primero, después se amplía
+
+Se construye por fases. No se empieza una fase hasta que la anterior se use de verdad. Lo que no esté en la fase actual no se implementa, aunque parezca fácil.
+
+### Fase 1: MVP (la fase actual)
+
+Objetivo: poder usarlo en el gym y que me diga qué hacer la próxima vez.
+
+1. Registrar series: ejercicio, peso (kg), repeticiones y repeticiones en reserva (RIR).
+2. Lista corta de ejercicios, solo los que hago (partir con 5 a 8 y crecer).
+3. Sugerencia de la próxima sesión por ejercicio con doble progresión, modo hipertrofia, con pruebas. Incluye detección de estancamiento.
+4. Un gráfico simple por ejercicio (peso y repeticiones en el tiempo).
+5. Unidad de ingreso por ejercicio (ej. mancuernas en lb, barra en kg). Se guarda siempre en kg.
+6. Usable en el teléfono Android (candidata: stlite) con botón para descargar un respaldo de los datos.
+
+Criterio de "MVP terminado": lo uso en mis entrenamientos durante 2 semanas seguidas, sin volver a la nota del celular.
+
+### Fase 2: mejoras sobre el MVP
+
+Se eligen según lo que falte al usar el MVP, no por adelantado.
+
+- Interruptor kg / lb para mostrar (el ingreso por ejercicio ya está en Fase 1).
+- Tipo de sesión elegido al empezar (Upper, Lower, Auxiliares).
+- Hora de inicio y fin de sesión, automática.
+- Registro del peso corporal.
+- Link a video de técnica por ejercicio, elegido por mí.
+- Gráfico de 1RM estimado (fórmula de Epley: peso x (1 + repeticiones / 30); poco precisa sobre unas 10 repeticiones).
+- Completar los ~20 ejercicios.
+
+## Regla de progresión (v1)
+
+Doble progresión por ejercicio:
+
+- Cada ejercicio tiene un rango de repeticiones y un incremento de peso propio (compuestos y aislados suben distinto).
+- Se mantiene el peso y se busca sumar repeticiones.
+- Cuando se llega al tope del rango en todas las series, con 1 a 3 repeticiones en reserva, se sugiere subir el peso el incremento mínimo.
+- Si se llega al tope del rango pero con RIR 0, no se sube: se repite el peso hasta lograr el tope con RIR 1 o más.
+- Si después de subir peso las repeticiones quedan bajo el mínimo del rango, se mantiene el peso una sesión más; si vuelve a pasar, se sugiere volver al peso anterior.
+- Si no mejora en 3 a 4 sesiones seguidas del mismo ejercicio, se marca como estancado y se sugiere revisar sueño, comida y descanso, o bajar un poco el peso.
+- La salida es una sugerencia, no una curva ideal. Se muestra la tendencia real, no una "progresión que se debería tener".
+
+## Modos (diseño)
+
+Un modo es solo configuración (datos), y hay una sola función de progresión que la lee. v1 incluye solo hipertrofia; agregar fuerza después es una fila nueva.
+
+Parámetros iniciales del modo hipertrofia (PLACEHOLDERS, pendientes de verificar con fuente):
+
+- Rango de repeticiones: 6 a 12. Cada ejercicio tiene su propio rango dentro de este (ej. 8 a 12).
+- RIR objetivo: 1 a 3.
+- Descanso sugerido: 2 a 3 min en compuestos, 1 a 2 min en aislados.
+
+Cada parámetro debe citar su fuente en la app. Las reglas las escribe el usuario; no se usa IA para decidir.
+
+## Fuentes y material
+
+- Rutinas de Jeff Nippard: se usan para armar las rutinas propias y los rangos. NO se copian dentro de la app (derechos de autor). Pendiente: ver qué material tiene el usuario.
+- Base de ejercicios: no armarla a mano. Evaluar bases abiertas (free-exercise-db, API de wger). Verificar licencia y traducir nombres antes de usarlas. Solo se cargan los ejercicios que el usuario hace.
+- Videos: elegidos a mano por ejercicio, no buscados automáticamente.
+
+## Pruebas
+
+Escribir casos de prueba para la función de progresión, por ejemplo:
+
+- 12, 12, 12 repeticiones con 2 en reserva: debe sugerir subir peso.
+- 10, 9, 8 repeticiones en un rango de 8 a 12: debe mantener el peso.
+- 3 a 4 sesiones sin mejora: debe marcar estancamiento.
+
+### Fase 3: más adelante
+
+- Modo fuerza.
+- Temporizador de descanso.
+- Base de ejercicios grande.
+- Asistente con IA que responda con las fuentes del usuario.
+- Más de un usuario.
+- Sugerir el peso de las series de calentamiento.
+
+## Pendientes
+
+- [ ] Cargar la rutina real (ejercicios por sesión, series, repeticiones, cargas de trabajo actuales).
+- [ ] Elegir un video de técnica por ejercicio.
+- [ ] Definir incremento de peso por ejercicio.
+- [ ] Verificar fuente de cada parámetro del modo hipertrofia.
+- [ ] Registrar entrenamientos en una nota del celular desde ya, para tener datos reales (formato fijo, ej. `Banca 60x10@2, 60x9@2`).
+- [x] Paso 0: Python 3.12 y Git instalados; repositorio git, `.gitignore`, entorno virtual `.venv` y librerías (`requirements.txt`).
+- [ ] Paso 0: configurar nombre y correo en git y hacer el primer commit.
+- [ ] Paso 0: conectar el repositorio a GitHub (el usuario tiene cuenta, nunca la ha usado).
+- [ ] Prueba de stlite en el Android: guardar un dato, cerrar el navegador y verificar que sigue ahí. Si falla, alternativa: Streamlit Community Cloud + base externa.
+- [ ] Revisar incrementos al cambiarse de gym.
+- [ ] Fase 2: el 1RM estimado de dominadas y fondos debe usar peso corporal + lastre.
+
+## Decisiones tomadas
+
+- Primer proyecto: app de gym (descartados por ahora: buscador de colegios y recomendador de builds de LoL).
+- Todo el cálculo vive dentro de la app, en Python.
+- Un solo modo (hipertrofia) en el MVP, con estructura lista para más.
+- Se construye por fases: MVP, luego mejoras según el uso real, luego lo demás.
+- Doble progresión confirmada: primero subir repeticiones; al llegar al tope del rango, subir peso, las repeticiones bajan y se repite el ciclo. "Mejorar" = más peso, o mismo peso con más repeticiones.
+- Mancuernas: se anota el peso de una. Cada ejercicio indica si usa 1 o 2 mancuernas (factor x2 interno, para volumen y 1RM).
+- Dominadas y fondos: se anota solo el lastre.
+- Incrementos del gym actual: mancuernas de 5 lb en 5 lb; barra mínimo +5 kg (discos de 5 kg y un par de 2,5 kg). Son configuración por ejercicio, porque va a cambiar de gym.
+- Solo se registran series efectivas, no el calentamiento.
+- Uso personal, no comercial: no se revisan licencias de bases de ejercicios. Igual no se publica material de Jeff Nippard en un repositorio público.
+- No se usan agentes por rol (entrenador, usuario, etc.): las reglas las decide el usuario. Se piden revisiones puntuales desde un punto de vista cuando haga falta.
+- Teléfono Android. Se programa con Streamlit normal en el PC y se prueba stlite para usarla en el teléfono.
+- Detección de estancamiento va en Fase 1 (es parte de la regla y de las pruebas).
+- Unidad de ingreso por ejercicio en Fase 1.
+- Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
+- No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.
