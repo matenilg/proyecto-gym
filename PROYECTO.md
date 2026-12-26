@@ -122,7 +122,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [x] Paso 5: sugerencia y "última vez" en la pantalla; el motivo sale en la unidad del ejercicio; se muestran descanso y fuente del modo. Total: 63 pruebas pasan.
-- [ ] Cargar la fuente real del modo hipertrofia (hoy dice "Pendiente de verificar").
+- [ ] Verificar las 4 fuentes candidatas de FUENTES.md (borrador) y cargar la cita en configuracion.py (hoy dice "Pendiente de verificar").
 - [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.

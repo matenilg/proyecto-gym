@@ -28,6 +28,7 @@ Proyecto-Gym/
 │   └── index.html         Página que publica GitHub Pages. GENERADA por construir_web.py.
 │
 ├── PROYECTO.md            Objetivo, fases, reglas, decisiones y pendientes.
+├── FUENTES.md             Fuentes de los parámetros del modo (borrador, sin verificar).
 ├── CLAUDE.md              Instrucciones para trabajar con Claude Code.
 ├── README.md              Este archivo.
 ├── requirements.txt       Librerías del proyecto con versión fija.
