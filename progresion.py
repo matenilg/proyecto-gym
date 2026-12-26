@@ -21,7 +21,7 @@ class ConfigEjercicio:
     rep_min: int
     rep_max: int
     incremento_kg: float
-    rir_min: int = 1  # RIR mínimo aceptable para subir de peso
+    rir_min: int = 1  # RIR mínimo para subir de peso (RIR 4+ también sube: peso liviano)
 
 
 @dataclass
@@ -60,8 +60,10 @@ def todas_en_el_tope(sesion: Sesion, config: ConfigEjercicio) -> bool:
     return all(serie.repeticiones >= config.rep_max for serie in sesion)
 
 
-def alguna_bajo_el_minimo(sesion: Sesion, config: ConfigEjercicio) -> bool:
-    return any(serie.repeticiones < config.rep_min for serie in sesion)
+def primera_bajo_el_minimo(sesion: Sesion, config: ConfigEjercicio) -> bool:
+    # Solo cuenta la primera serie: las siguientes bajan por fatiga.
+    # Si ni la primera llega al mínimo, el peso está muy alto.
+    return sesion[0].repeticiones < config.rep_min
 
 
 def hubo_mejora(anterior: Sesion, actual: Sesion) -> bool:
@@ -119,12 +121,12 @@ def sugerir_proxima_sesion(historial: list[Sesion],
                 f"con al menos {config.rir_min} RIR en cada serie ({rango}).",
             )
 
-    # Regla 4: bajo el mínimo del rango.
-    if alguna_bajo_el_minimo(ultima, config):
+    # Regla 4: la primera serie quedó bajo el mínimo del rango.
+    if primera_bajo_el_minimo(ultima, config):
         penultima = historial[-2] if len(historial) >= 2 else None
         if (penultima is not None
                 and peso_de_sesion(penultima) == peso
-                and alguna_bajo_el_minimo(penultima, config)):
+                and primera_bajo_el_minimo(penultima, config)):
             peso_bajo = peso_previo_menor(historial, peso, config)
             return Sugerencia(
                 "bajar", peso_bajo,
@@ -134,7 +136,7 @@ def sugerir_proxima_sesion(historial: list[Sesion],
         return Sugerencia(
             "mantener", peso,
             f"Mantén {formatear_kg(peso)} una sesión más: hiciste {reps}, "
-            f"bajo el mínimo del {rango}. Si se repite, toca bajar.",
+            f"la primera serie quedó bajo el mínimo del {rango}. Si se repite, toca bajar.",
         )
 
     # Regla 5: estancamiento.

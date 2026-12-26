@@ -52,17 +52,26 @@ def test_una_serie_rir_0_en_el_tope_no_sube():
 
 
 def test_bajo_el_minimo_una_vez_mantiene():
-    historial = [sesion(60, [12, 12, 12]), sesion(62.5, [8, 7, 6])]
+    historial = [sesion(60, [12, 12, 12]), sesion(62.5, [7, 6, 6])]
     s = sugerir_proxima_sesion(historial, CONFIG)
     assert s.accion == "mantener"
     assert s.peso_kg == 62.5
+    assert "bajo el mínimo" in s.motivo
 
 
 def test_bajo_el_minimo_dos_veces_vuelve_al_peso_anterior():
-    historial = [sesion(60, [12, 12, 12]), sesion(62.5, [8, 7, 6]), sesion(62.5, [8, 7, 7])]
+    historial = [sesion(60, [12, 12, 12]), sesion(62.5, [7, 6, 6]), sesion(62.5, [7, 7, 6])]
     s = sugerir_proxima_sesion(historial, CONFIG)
     assert s.accion == "bajar"
     assert s.peso_kg == 60
+
+
+def test_solo_cuenta_la_primera_serie_para_el_minimo():
+    # La primera serie llega al mínimo (8): las demás bajan por fatiga, no es para bajar.
+    historial = [sesion(60, [12, 12, 12]), sesion(62.5, [8, 7, 6]), sesion(62.5, [8, 7, 6])]
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "mantener"
+    assert s.peso_kg == 62.5
 
 
 def test_bajo_el_minimo_dos_veces_sin_peso_anterior_baja_un_incremento():

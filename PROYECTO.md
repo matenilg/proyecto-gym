@@ -112,8 +112,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Paso 0: git configurado como Matenilg (correo noreply de GitHub) y primer commit.
 - [x] Paso 0: repositorio conectado a GitHub (https://github.com/matenilg/proyecto-gym, público).
 - [x] Prueba de stlite en el Android: el dato se mantiene al cerrar Chrome. App en https://matenilg.github.io/proyecto-gym/
-- [x] Paso 1: función de progresión (`progresion.py`) con 13 pruebas que pasan (`tests/test_progresion.py`).
-- [ ] Confirmar interpretaciones del paso 1: "bajo el mínimo" = alguna serie bajo el mínimo; RIR mayor a 3 en el tope también sube.
+- [x] Paso 1: función de progresión (`progresion.py`) con 14 pruebas que pasan (`tests/test_progresion.py`).
 - [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
@@ -137,6 +136,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Detección de estancamiento va en Fase 1 (es parte de la regla y de las pruebas).
 - Unidad de ingreso por ejercicio en Fase 1.
 - Estancamiento = 4 sesiones seguidas del mismo ejercicio sin mejorar respecto a la sesión anterior (se necesitan 5 sesiones de historial).
+- "Bajo el mínimo" se mide solo con la primera serie (las siguientes bajan por fatiga; con saltos de 5 kg en barra, 8/7/6 es normal).
+- Tope del rango con RIR 4 o más también sube (el peso quedó liviano).
 - Orden de las reglas: subir > bajo el mínimo > estancado > tope con RIR 0 > mantener.
 - Peso de una sesión = el más alto de sus series (se asume el mismo peso en todas).
 - Series y sugerencias se representan con `dataclass`.
