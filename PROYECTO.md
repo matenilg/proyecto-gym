@@ -100,7 +100,6 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Asistente con IA que responda con las fuentes del usuario.
 - Más de un usuario.
 - Sugerir el peso de las series de calentamiento.
-- App instalable en el teléfono (opción A, elegida por el usuario el 26-12-2026): manifiesto (nombre, ícono, colores) para «Instalar app» con pantalla completa, y guardado de la app en el teléfono para abrirla sin internet. Sin APK ni app nativa (B y C descartadas: mucho trabajo para casi lo mismo; la carga de ~15 s no cambia). Diseño elegido (26-12-2026), inspirado en Ornn, el dios de la forja: ícono B, martillo sobre yunque con chispas, en bronce sobre fondo de brasa (diseño propio, no arte oficial). Paleta: carbón #1C1410 (fondos), bronce #C8843E (detalles), lava #E8590C (botones y selecciones), brasa #FFD27A (brillos). Nombre: «Fornnido» (fornido + Ornn), elegido el 26-12-2026; cabe completo bajo el ícono.
 
 ## Pendientes
 
@@ -123,6 +122,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Fase 2: filtro por tipo de día. Grupo guardado en la base (migración automática). Total: 111 pruebas pasan.
 - [x] Fase 2: peso corporal (registro + gráfico) y 1RM estimado por ejercicio. Total: 130 pruebas pasan.
 - [ ] Revisar los 38 videos de técnica en configuracion.py (`VIDEOS`) y cambiar los que no sirvan.
+- [x] App instalable «Fornnido» (adelantada de la Fase 3 por decisión del usuario, 26-12-2026): manifiesto, íconos (normal y adaptable), tema oscuro de la forja (.streamlit/config.toml, también en el PC) y service worker para abrir sin internet. Total: 183 pruebas pasan.
+- [ ] Probar en el teléfono: Chrome -> ⋮ -> «Instalar app»; abrir dos veces con internet y después en modo avión. Ver que los datos sigan ahí.
 - [x] Fase 2 completa en código: hora de la sesión, agregar ejercicios (provisional + propuesta) y fecha local en el teléfono. Total: 170 pruebas pasan.
 - [ ] Aceptar o rechazar ejercicios propuestos: pedirle a Claude «revisa las propuestas» (lee los issues abiertos de GitHub). Solo se consideran issues abiertos por Matenilg, y la línea se revisa antes de pegarla (el repositorio es público: cualquiera podría abrir uno).
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
@@ -185,6 +186,9 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Fecha y hora local: en el teléfono Python corre con reloj UTC; se usa el desfase del navegador (`st.context.timezone_offset`). Sin esto, después de las 21:00 en Chile la fecha por defecto sería la de mañana.
 - Issues de GitHub públicos: aceptado por el usuario. Riesgo bajo (solo nombres de ejercicios). Resguardo: Claude solo considera issues de Matenilg y nunca pega código de un issue sin revisarlo.
 - Incrementos (saltos): por defecto en configuracion.py (una línea por equipo). Se pueden ajustar por ejercicio en «⚙️ Opciones» (escondido); el ajuste (columna `incremento_propio`) tiene prioridad sobre configuracion.py, que no lo pisa al abrir la app. «Volver al de configuracion.py» lo quita. Decisión del usuario: ejercicios nuevos y existentes, en un lugar poco visible.
+- App instalable en el teléfono (opción A, elegida por el usuario el 26-12-2026): manifiesto (nombre, ícono, colores) para «Instalar app» con pantalla completa, y guardado de la app en el teléfono para abrirla sin internet. Sin APK ni app nativa (B y C descartadas: mucho trabajo para casi lo mismo; la carga de ~15 s no cambia). Diseño elegido (26-12-2026), inspirado en Ornn, el dios de la forja: ícono B, martillo sobre yunque con chispas, en bronce sobre fondo de brasa (diseño propio, no arte oficial). Paleta: carbón #1C1410 (fondos), bronce #C8843E (detalles), lava #E8590C (botones y selecciones), brasa #FFD27A (brillos). Nombre: «Fornnido» (fornido + Ornn), elegido el 26-12-2026; cabe completo bajo el ícono.
+- App instalable, cómo funciona: el service worker usa «primero internet» para los archivos propios (siempre la última versión; si no hay señal o tarda más de 4 s, la copia guardada) y «primero guardado» para stlite y Python del CDN (sus links incluyen la versión, nunca cambian). Requiere abrir la app una vez con internet DESPUÉS de instalarla para que quede todo guardado. No verificado aún en el teléfono que Python cargue sin internet.
+- Avisos «info» en bronce (theme.blueColor) para que combinen con la paleta.
 - Migraciones: `db.migrar` agrega columnas nuevas a bases existentes (`ALTER TABLE`) sin tocar los datos; corre siempre al abrir la app.
 - Los 8 ejercicios iniciales van primero y en su orden en `configuracion.py`: sus id (1 a 8) ya existen en bases creadas.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.

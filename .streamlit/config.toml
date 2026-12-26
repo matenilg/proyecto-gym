@@ -1,0 +1,12 @@
+# Colores de Fornnido (paleta de la forja). Streamlit lo lee en el PC;
+# construir_web.py copia la sección [theme] a la app del teléfono.
+[theme]
+base = "dark"
+primaryColor = "#E8590C"              # lava: botones y selecciones
+backgroundColor = "#1C1410"           # carbón: fondo
+secondaryBackgroundColor = "#2A1D17"  # carbón más claro: campos y barra lateral
+textColor = "#F3E7DB"                 # texto claro, cálido
+# Los avisos "info" (sugerencia «mantener», primera vez) en bronce en vez de azul.
+blueColor = "#C8843E"
+blueBackgroundColor = "#3A2817"
+blueTextColor = "#F2C27B"

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <!-- Fornnido: martillo sobre yunque con chispas (diseño B). Paleta: carbón, bronce, lava, brasa. -->
+  <defs>
+    <radialGradient id="brasa" cx="50%" cy="78%" r="70%">
+      <stop offset="0" stop-color="#7a2e0e"/><stop offset=".55" stop-color="#2a1a14"/><stop offset="1" stop-color="#140d0a"/>
+    </radialGradient>
+    <linearGradient id="bronce" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2c27b"/><stop offset=".5" stop-color="#c8843e"/><stop offset="1" stop-color="#8a5226"/>
+    </linearGradient>
+    <linearGradient id="lava" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff4d00"/><stop offset=".6" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffd27a"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" fill="url(#brasa)"/>
+  <g id="dibujo">
+    <path d="M18 62 H78 C78 68, 70 70, 62 70 L60 78 H70 V84 H30 V78 H40 L38 70 C28 70, 20 68, 18 62 Z" fill="url(#bronce)"/>
+    <path d="M18 62 H78" stroke="#ffd27a" stroke-width="2"/>
+    <g transform="rotate(-35 52 40)">
+      <rect x="49" y="26" width="6" height="40" rx="2" fill="#8a5226"/>
+      <rect x="38" y="18" width="28" height="14" rx="3" fill="url(#bronce)"/>
+    </g>
+    <g stroke="url(#lava)" stroke-width="3.5" stroke-linecap="round">
+      <path d="M66 54 L76 46"/><path d="M68 59 L82 56"/><path d="M62 51 L66 40"/>
+    </g>
+    <circle cx="80" cy="42" r="2.5" fill="#ffd27a"/><circle cx="72" cy="36" r="2" fill="#ff8a1f"/>
+  </g>
+</svg>

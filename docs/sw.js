@@ -1,0 +1,57 @@
+// Archivo GENERADO por construir_web.py: no editar a mano.
+const CACHE = "fornnido-v1";
+const ESPERA_MAXIMA_MS = 4000;
+
+self.addEventListener("install", () => self.skipWaiting());
+
+self.addEventListener("activate", (evento) => {
+  evento.waitUntil((async () => {
+    for (const nombre of await caches.keys()) {
+      if (nombre !== CACHE) await caches.delete(nombre);  // cachés de versiones anteriores
+    }
+    await self.clients.claim();
+  })());
+});
+
+async function guardar(pedido, respuesta) {
+  if (respuesta.ok || respuesta.type === "opaque") {
+    const cache = await caches.open(CACHE);
+    await cache.put(pedido, respuesta);
+  }
+}
+
+function conLimite(promesa, ms) {
+  return new Promise((resolver, rechazar) => {
+    const reloj = setTimeout(() => rechazar(new Error("sin respuesta")), ms);
+    promesa.then((v) => { clearTimeout(reloj); resolver(v); },
+                 (e) => { clearTimeout(reloj); rechazar(e); });
+  });
+}
+
+async function primeroInternet(pedido) {
+  const descarga = fetch(pedido).then((respuesta) => {
+    guardar(pedido, respuesta.clone());
+    return respuesta;
+  });
+  try {
+    return await conLimite(descarga, ESPERA_MAXIMA_MS);
+  } catch {
+    const guardada = await caches.match(pedido, { ignoreSearch: true });
+    return guardada || descarga;  // sin copia: se sigue esperando a internet
+  }
+}
+
+async function primeroGuardado(pedido) {
+  const guardada = await caches.match(pedido);
+  if (guardada) return guardada;
+  const respuesta = await fetch(pedido);
+  guardar(pedido, respuesta.clone());
+  return respuesta;
+}
+
+self.addEventListener("fetch", (evento) => {
+  const pedido = evento.request;
+  const url = new URL(pedido.url);
+  if (pedido.method !== "GET" || !url.protocol.startsWith("http")) return;
+  evento.respondWith(url.origin === self.location.origin ? primeroInternet(pedido) : primeroGuardado(pedido));
+});

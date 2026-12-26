@@ -18,7 +18,7 @@ Proyecto-Gym/
 ├── metricas.py            1RM estimado (Epley), hora local y duración de la sesión.
 ├── nuevo_ejercicio.py     Agregar ejercicios desde la app: validar y armar la propuesta.
 ├── importar_notas.py      Lee el texto pegado desde la app de notas y lo guarda.
-├── construir_web.py       Arma docs/index.html (la app para el teléfono) con el código actual.
+├── construir_web.py       Arma docs/ (la app Fornnido para el teléfono): página, manifiesto y service worker.
 ├── tests/
 │   ├── test_progresion.py   Pruebas de la regla de progresión (pytest).
 │   ├── test_db.py           Pruebas de la base de datos (usa una base en memoria).
@@ -31,14 +31,20 @@ Proyecto-Gym/
 │   ├── test_metricas.py     Pruebas del 1RM estimado y la hora de la sesión.
 │   └── test_nuevo_ejercicio.py Pruebas de agregar ejercicios.
 ├── diseno/
-│   └── propuestas_iconos.html  Propuestas de ícono y paleta (elegido: B, martillo y yunque). Se abre en el navegador.
-├── docs/
-│   └── index.html         Página que publica GitHub Pages. GENERADA por construir_web.py.
+│   ├── icono.svg          Ícono de Fornnido (martillo y yunque). Fuente de los PNG.
+│   ├── generar_iconos.py  Genera docs/iconos/*.png desde icono.svg (usa Edge, sin librerías).
+│   └── propuestas_iconos.html  Propuestas de ícono y paleta (elegido: B). Se abre en el navegador.
+├── docs/                  Lo que publica GitHub Pages. TODO GENERADO: no editar a mano.
+│   ├── index.html         La app (construir_web.py).
+│   ├── manifest.webmanifest  Nombre, ícono y colores para «Instalar app» (construir_web.py).
+│   ├── sw.js              Service worker: la app abre sin internet (construir_web.py).
+│   └── iconos/            PNG del ícono (diseno/generar_iconos.py).
 │
 ├── PROYECTO.md            Objetivo, fases, reglas, decisiones y pendientes.
 ├── FUENTES.md             Fuentes de los parámetros del modo (revisadas).
 ├── CLAUDE.md              Instrucciones para trabajar con Claude Code.
 ├── README.md              Este archivo.
+├── .streamlit/config.toml Colores de la app (tema de la forja). Lo usan el PC y el teléfono.
 ├── requirements.txt       Librerías del proyecto con versión fija.
 ├── pytest.ini             Configuración de las pruebas.
 ├── .gitignore             Lo que Git no sube.
@@ -63,4 +69,5 @@ Próximamente (Fase 1): versión para el teléfono.
 .venv\Scripts\python.exe -m pytest -v        # correr las pruebas
 .venv\Scripts\python.exe datos_ejemplo.py    # regenerar ejemplo.db y ver sus sugerencias
 .venv\Scripts\python.exe construir_web.py    # rearmar la app del teléfono (luego commit + push de docs/)
+.venv\Scripts\python.exe diseno\generar_iconos.py  # solo si cambia el ícono
 ```

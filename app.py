@@ -29,7 +29,7 @@ ESTILO_ACCION = {  # cómo se muestra cada sugerencia: (función de Streamlit, �
     "estancado": (st.warning, "⚠️"),
 }
 
-st.set_page_config(page_title="Gym", page_icon="🏋️", layout="centered")
+st.set_page_config(page_title="Fornnido", page_icon="🔨", layout="centered")
 
 # Hora del navegador: en el teléfono Python tiene el reloj en UTC (ver metricas.hora_local).
 ahora = hora_local(datetime.datetime.now(datetime.timezone.utc), st.context.timezone_offset)
