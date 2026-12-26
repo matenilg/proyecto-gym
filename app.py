@@ -16,7 +16,8 @@ from datos_ejemplo import RUTA_EJEMPLO, cargar_datos_ejemplo
 from progresion import resumen_sesion, sugerir_proxima_sesion
 from unidades import a_kg, desde_kg, formatear_peso
 
-RUTAS = {"Real": "gym.db", "Ejemplo": RUTA_EJEMPLO}
+CARPETA = db.carpeta_de_datos()  # "." en el PC, "/mnt" en el teléfono
+RUTAS = {"Real": os.path.join(CARPETA, "gym.db"), "Ejemplo": os.path.join(CARPETA, RUTA_EJEMPLO)}
 OPCIONES_RIR = [0, 1, 2, 3, 4]  # 4 significa "4 o más"
 ESTILO_ACCION = {  # cómo se muestra cada sugerencia: (función de Streamlit, ícono)
     "subir": (st.success, "⬆️"),

@@ -178,3 +178,7 @@ def test_parametros_del_modo_segun_tipo(conexion, modo_id, banca_id):
     assert db.parametros_del_modo(conexion, banca_id)["descanso"] == "2 a 3 min"
     assert db.parametros_del_modo(conexion, curl)["descanso"] == "1 a 2 min"
     assert db.parametros_del_modo(conexion, curl)["fuente"] == "Pendiente de verificar"
+
+def test_carpeta_de_datos():
+    assert db.carpeta_de_datos("emscripten") == "/mnt"  # teléfono (stlite)
+    assert db.carpeta_de_datos("win32") == "."           # PC

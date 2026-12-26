@@ -15,15 +15,17 @@ Proyecto-Gym/
 ├── configuracion.py       Configuración REAL: modo hipertrofia y mis ejercicios.
 ├── datos_ejemplo.py       Datos INVENTADOS para probar; crea ejemplo.db.
 ├── respaldo.py            Descargar y restaurar una copia de la base.
+├── construir_web.py       Arma docs/index.html (la app para el teléfono) con el código actual.
 ├── tests/
 │   ├── test_progresion.py   Pruebas de la regla de progresión (pytest).
 │   ├── test_db.py           Pruebas de la base de datos (usa una base en memoria).
 │   ├── test_configuracion.py Pruebas de la configuración y de kg <-> lb.
 │   ├── test_datos_ejemplo.py Cada escenario de ejemplo da la sugerencia esperada.
 │   ├── test_app.py          Prueba la pantalla sin navegador (AppTest de Streamlit).
-│   └── test_respaldo.py     Pruebas del respaldo.
+│   ├── test_respaldo.py     Pruebas del respaldo.
+│   └── test_construir_web.py Pruebas de la página para el teléfono.
 ├── docs/
-│   └── index.html         Página que publica GitHub Pages (por ahora, la prueba de stlite).
+│   └── index.html         Página que publica GitHub Pages. GENERADA por construir_web.py.
 │
 ├── PROYECTO.md            Objetivo, fases, reglas, decisiones y pendientes.
 ├── CLAUDE.md              Instrucciones para trabajar con Claude Code.
@@ -51,4 +53,5 @@ Próximamente (Fase 1): versión para el teléfono.
 .venv\Scripts\streamlit.exe run app.py       # abrir la app en el PC (http://localhost:8501)
 .venv\Scripts\python.exe -m pytest -v        # correr las pruebas
 .venv\Scripts\python.exe datos_ejemplo.py    # regenerar ejemplo.db y ver sus sugerencias
+.venv\Scripts\python.exe construir_web.py    # rearmar la app del teléfono (luego commit + push de docs/)
 ```

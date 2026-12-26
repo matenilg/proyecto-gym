@@ -6,6 +6,7 @@ Todos los pesos se guardan en kg.
 """
 
 import sqlite3
+import sys
 
 from progresion import ConfigEjercicio, Serie, Sesion
 
@@ -49,6 +50,15 @@ CREATE TABLE IF NOT EXISTS series (
     rir          INTEGER NOT NULL CHECK (rir >= 0)
 );
 """
+
+
+def carpeta_de_datos(plataforma: str = sys.platform) -> str:
+    """Dónde guardar las bases.
+
+    En el teléfono la app corre con stlite (Python en el navegador, plataforma
+    'emscripten'): ahí solo /mnt sobrevive a cerrar el navegador. En el PC, la carpeta actual.
+    """
+    return "/mnt" if plataforma == "emscripten" else "."
 
 
 def conectar(ruta: str) -> sqlite3.Connection:
