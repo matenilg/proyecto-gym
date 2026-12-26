@@ -105,7 +105,6 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 
 - [ ] Cargar la rutina real (ejercicios por sesión, series, repeticiones, cargas de trabajo actuales).
 - [ ] Elegir un video de técnica por ejercicio.
-- [ ] Definir incremento de peso por ejercicio.
 - [ ] Verificar fuente de cada parámetro del modo hipertrofia.
 - [ ] Registrar entrenamientos en una nota del celular desde ya, para tener datos reales (formato fijo, ej. `Banca 60x10@2, 60x9@2`).
 - [x] Paso 0: Python 3.12 y Git instalados; repositorio git, `.gitignore`, entorno virtual `.venv` y librerías (`requirements.txt`).
@@ -114,8 +113,10 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Prueba de stlite en el Android: el dato se mantiene al cerrar Chrome. App en https://matenilg.github.io/proyecto-gym/
 - [x] Paso 1: función de progresión (`progresion.py`) con 14 pruebas que pasan (`tests/test_progresion.py`).
 - [x] Paso 2: base de datos (`db.py`) con tablas modos, ejercicios, sesiones y series; 10 pruebas (`tests/test_db.py`). Total: 24 pruebas pasan.
-- [ ] Paso 3: `datos_ejemplo.py`.
-- [ ] Cargar el modo hipertrofia real (con fuente) y tus ejercicios reales en la base.
+- [x] Paso 3: `configuracion.py` (modo + 8 ejercicios reales), `datos_ejemplo.py` (escenarios inventados en `ejemplo.db`) y `unidades.py`. Total: 40 pruebas pasan.
+- [ ] Paso 4: pantalla de Streamlit para registrar series.
+- [ ] Paso 5: el motivo de la sugerencia sale en kg aunque el ejercicio se ingrese en lb (ej. "Mantén 6,8 kg" = 15 lb). Debe mostrarse en la unidad del ejercicio.
+- [ ] Cargar la fuente real del modo hipertrofia (hoy dice "Pendiente de verificar").
 - [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
@@ -148,5 +149,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Las funciones de `db.py` reciben la conexión como parámetro (misma función en PC, teléfono y pruebas). Las pruebas usan base en memoria.
 - El rango de un ejercicio debe quedar dentro del rango de su modo (se valida al agregarlo).
 - `mancuernas` por ejercicio: 0 (barra/máquina/peso corporal), 1 o 2.
+- La configuración real (modo y ejercicios) vive en `configuracion.py`, separada de los datos de ejemplo. Recargarla actualiza sin duplicar (`guardar_modo` / `guardar_ejercicio` usan `ON CONFLICT ... DO UPDATE`), así cambiar de gym es editar ese archivo.
+- Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
 - No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.

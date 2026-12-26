@@ -17,13 +17,13 @@ def conexion():
 
 @pytest.fixture
 def modo_id(conexion):
-    return db.agregar_modo(conexion, "hipertrofia", 6, 12, 1, 3,
+    return db.guardar_modo(conexion, "hipertrofia", 6, 12, 1, 3,
                            "2 a 3 min", "1 a 2 min", "Pendiente de verificar")
 
 
 @pytest.fixture
 def banca_id(conexion, modo_id):
-    return db.agregar_ejercicio(conexion, "Press banca", modo_id, 8, 12, 5.0,
+    return db.guardar_ejercicio(conexion, "Press banca", modo_id, 8, 12, 5.0,
                                 "kg", 0, "compuesto")
 
 
@@ -33,12 +33,12 @@ def test_crear_tablas_dos_veces_no_falla(conexion):
 
 def test_rango_fuera_del_modo_da_error(conexion, modo_id):
     with pytest.raises(ValueError):
-        db.agregar_ejercicio(conexion, "Curl", modo_id, 10, 15, 2.268, "lb", 2, "aislado")
+        db.guardar_ejercicio(conexion, "Curl", modo_id, 10, 15, 2.268, "lb", 2, "aislado")
 
 
 def test_unidad_invalida_la_rechaza_la_base(conexion, modo_id):
     with pytest.raises(sqlite3.IntegrityError):
-        db.agregar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "libras", 2, "aislado")
+        db.guardar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "libras", 2, "aislado")
 
 
 def test_serie_de_sesion_inexistente_da_error(conexion, banca_id):
@@ -74,7 +74,7 @@ def test_historial_agrupa_por_sesion_y_ordena_por_fecha(conexion, banca_id):
 
 
 def test_historial_solo_trae_el_ejercicio_pedido(conexion, modo_id, banca_id):
-    curl = db.agregar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "lb", 2, "aislado")
+    curl = db.guardar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "lb", 2, "aislado")
     sesion = db.crear_sesion(conexion, "2026-12-26")
     db.registrar_serie(conexion, sesion, banca_id, 60, 10, 2)
     db.registrar_serie(conexion, sesion, curl, 11.34, 12, 2)

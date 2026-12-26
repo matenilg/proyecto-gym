@@ -65,22 +65,35 @@ def crear_tablas(conexion: sqlite3.Connection) -> None:
 
 # ---------- Guardar ----------
 
-def agregar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
+def guardar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
                  descanso_compuesto, descanso_aislado, fuente) -> int:
-    cursor = conexion.execute(
+    """Crea el modo, o lo actualiza si ya existe uno con ese nombre. Devuelve su id."""
+    conexion.execute(
         """INSERT INTO modos (nombre, rep_min, rep_max, rir_min, rir_max,
                               descanso_compuesto, descanso_aislado, fuente)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT (nombre) DO UPDATE SET
+               rep_min = excluded.rep_min, rep_max = excluded.rep_max,
+               rir_min = excluded.rir_min, rir_max = excluded.rir_max,
+               descanso_compuesto = excluded.descanso_compuesto,
+               descanso_aislado = excluded.descanso_aislado,
+               fuente = excluded.fuente""",
         (nombre, rep_min, rep_max, rir_min, rir_max,
          descanso_compuesto, descanso_aislado, fuente),
     )
     conexion.commit()
-    return cursor.lastrowid
+    (modo_id,) = conexion.execute(
+        "SELECT id FROM modos WHERE nombre = ?", (nombre,)
+    ).fetchone()
+    return modo_id
 
 
-def agregar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg,
+def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg,
                       unidad_ingreso, mancuernas, tipo) -> int:
-    """Agrega un ejercicio. Su rango debe quedar dentro del rango del modo."""
+    """Crea el ejercicio, o lo actualiza si ya existe uno con ese nombre. Devuelve su id.
+
+    Su rango debe quedar dentro del rango del modo.
+    """
     fila = conexion.execute(
         "SELECT rep_min, rep_max FROM modos WHERE id = ?", (modo_id,)
     ).fetchone()
@@ -93,15 +106,21 @@ def agregar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
             f"del modo ({modo_min}–{modo_max})."
         )
 
-    cursor = conexion.execute(
+    conexion.execute(
         """INSERT INTO ejercicios (nombre, modo_id, rep_min, rep_max, incremento_kg,
                                    unidad_ingreso, mancuernas, tipo)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT (nombre) DO UPDATE SET
+               modo_id = excluded.modo_id,
+               rep_min = excluded.rep_min, rep_max = excluded.rep_max,
+               incremento_kg = excluded.incremento_kg,
+               unidad_ingreso = excluded.unidad_ingreso,
+               mancuernas = excluded.mancuernas, tipo = excluded.tipo""",
         (nombre, modo_id, rep_min, rep_max, incremento_kg,
          unidad_ingreso, mancuernas, tipo),
     )
     conexion.commit()
-    return cursor.lastrowid
+    return id_de_ejercicio(conexion, nombre)
 
 
 def crear_sesion(conexion, fecha: str) -> int:
@@ -126,6 +145,13 @@ def registrar_serie(conexion, sesion_id, ejercicio_id, peso_kg, repeticiones, ri
 
 
 # ---------- Leer ----------
+
+def id_de_ejercicio(conexion, nombre: str) -> int | None:
+    fila = conexion.execute(
+        "SELECT id FROM ejercicios WHERE nombre = ?", (nombre,)
+    ).fetchone()
+    return fila[0] if fila else None
+
 
 def config_de_ejercicio(conexion, ejercicio_id) -> ConfigEjercicio:
     """La configuración que necesita la regla de progresión."""

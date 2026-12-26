@@ -10,9 +10,14 @@ Hecho con Python, SQLite y Streamlit. En el teléfono corre con [stlite](https:/
 Proyecto-Gym/
 ├── progresion.py          Regla de progresión: lógica pura, sin interfaz ni base de datos.
 ├── db.py                  Base de datos SQLite: tablas, guardar y leer.
+├── unidades.py            Conversión kg <-> lb.
+├── configuracion.py       Configuración REAL: modo hipertrofia y mis ejercicios.
+├── datos_ejemplo.py       Datos INVENTADOS para probar; crea ejemplo.db.
 ├── tests/
-│   ├── test_progresion.py Pruebas de la regla de progresión (pytest).
-│   └── test_db.py         Pruebas de la base de datos (usa una base en memoria).
+│   ├── test_progresion.py   Pruebas de la regla de progresión (pytest).
+│   ├── test_db.py           Pruebas de la base de datos (usa una base en memoria).
+│   ├── test_configuracion.py Pruebas de la configuración y de kg <-> lb.
+│   └── test_datos_ejemplo.py Cada escenario de ejemplo da la sugerencia esperada.
 ├── docs/
 │   └── index.html         Página que publica GitHub Pages (por ahora, la prueba de stlite).
 │
@@ -25,16 +30,18 @@ Proyecto-Gym/
 │
 │   Solo en el PC (no se suben a GitHub):
 ├── Aprendizajes.md        Bitácora personal de lo aprendido.
+├── ejemplo.db             Base con datos inventados (se regenera con datos_ejemplo.py).
 ├── .venv/                 Entorno virtual con Python y las librerías.
 ├── .git/                  Historial de Git.
 ├── __pycache__/           Generada por Python. No se abre ni se edita.
 └── .pytest_cache/         Generada por pytest. No se abre ni se edita.
 ```
 
-Próximamente (Fase 1): `datos_ejemplo.py` y la app de Streamlit.
+Próximamente (Fase 1): la app de Streamlit.
 
-## Cómo correr las pruebas
+## Comandos
 
 ```
-.venv\Scripts\python.exe -m pytest -v
+.venv\Scripts\python.exe -m pytest -v        # correr las pruebas
+.venv\Scripts\python.exe datos_ejemplo.py    # regenerar ejemplo.db y ver sus sugerencias
 ```
