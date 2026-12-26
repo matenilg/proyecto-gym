@@ -1,14 +1,13 @@
 # Fuentes de los parámetros del modo hipertrofia
 
-> **Estado:** Claude encontró cada estudio y resumió lo que dicen sus resúmenes (abstracts)
-> y fichas en PubMed/Springer. **No leyó los textos completos.** Revisa cada uno y marca [x]
-> en "Verificada" cuando estés de acuerdo con el resumen.
+> **Estado:** resúmenes hechos por Claude a partir de los abstracts y fichas en PubMed/Springer.
+> **Revisados y aprobados por el usuario el 26-12-2026.** La cita corta está cargada en `configuracion.py`.
 
 | Parámetro | Valor actual | Fuente | Verificada |
 |---|---|---|---|
-| Rango de repeticiones | 6 a 12 | Schoenfeld et al. 2017 | [ ] |
-| RIR objetivo | 1 a 3 | Zourdos et al. 2016 (la escala) + Refalo et al. 2023 (cuánto acercarse al fallo) | [ ] |
-| Descanso | 2–3 min compuestos, 1–2 min aislados | Schoenfeld et al. 2016 | [ ] |
+| Rango de repeticiones | 6 a 12 | Schoenfeld et al. 2017 | [x] |
+| RIR objetivo | 1 a 3 | Zourdos et al. 2016 (la escala) + Refalo et al. 2023 (cuánto acercarse al fallo) | [x] |
+| Descanso | 2–3 min compuestos, 1–2 min aislados | Schoenfeld et al. 2016 | [x] |
 
 ---
 

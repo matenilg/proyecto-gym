@@ -13,6 +13,7 @@ import db
 import respaldo
 from configuracion import cargar_configuracion
 from datos_ejemplo import cargar_datos_ejemplo
+from importar_notas import RIR_POR_DEFECTO, importar, interpretar
 from progresion import resumen_sesion, sugerir_proxima_sesion
 from unidades import a_kg, desde_kg, formatear_peso
 
@@ -195,5 +196,41 @@ with st.expander("📈 Progreso", expanded=False):
         st.line_chart(tabla[["Repeticiones totales"]], height=180)
         if st.toggle("Ver como tabla", key=f"{base}_tabla_{ejercicio_id}"):
             st.dataframe(tabla, width="stretch")
+
+# ---------- Importar desde notas ----------
+with st.expander("📋 Importar desde notas", expanded=False):
+    st.caption(
+        "Pega el texto de tu nota. Formato: una línea con la fecha (22/12) y debajo "
+        "`Ejercicio peso x reps`, separadas por coma. RIR opcional con @ (60x10@1); "
+        f"si no está, se asume {RIR_POR_DEFECTO}. `x3` al final repite la serie 3 veces."
+    )
+    numero_importacion = st.session_state.get("importaciones", 0)
+    texto = st.text_area("Texto de la nota", height=150, key=f"{base}_notas_{numero_importacion}",
+                         placeholder="22/12\nBanca 60x10, 60x9, 60x8@1\nRemo 60x10x3")
+    if texto.strip():
+        registros, errores = interpretar(texto, list(ejercicios.values()), datetime.date.today())
+        for error in errores:
+            st.error(f"Línea {error.numero_linea}: «{error.texto.strip()}» — {error.mensaje}")
+        if registros:
+            unidades_por_id = {e["id"]: e["unidad_ingreso"] for e in ejercicios.values()}
+            st.dataframe(
+                [{
+                    "Fecha": f"{r.fecha[8:10]}/{r.fecha[5:7]}/{r.fecha[:4]}",
+                    "Ejercicio": r.nombre,
+                    "Series": resumen_sesion(r.series, unidades_por_id[r.ejercicio_id])
+                              + (f" (RIR {RIR_POR_DEFECTO} asumido)" if r.rir_asumido else ""),
+                } for r in registros],
+                hide_index=True, width="stretch",
+            )
+        if errores:
+            st.warning("Corrige las líneas con error para poder importar.")
+        elif registros and st.button(f"Importar {len(registros)} ejercicio(s)", type="primary", width="stretch"):
+            importados, omitidos = importar(conexion, registros)
+            mensaje = f"Importados: {importados} ✅"
+            if omitidos:
+                mensaje += f" · Omitidos (ya estaban ese día): {omitidos}"
+            st.session_state["mensaje"] = mensaje
+            st.session_state["importaciones"] = numero_importacion + 1  # limpia el cuadro de texto
+            st.rerun()
 
 conexion.close()

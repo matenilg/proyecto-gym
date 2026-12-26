@@ -15,7 +15,13 @@ MODO_HIPERTROFIA = {
     "rir_max": 3,
     "descanso_compuesto": "2 a 3 min",
     "descanso_aislado": "1 a 2 min",
-    "fuente": "Pendiente de verificar",
+    # Detalle y links en FUENTES.md (revisado por el usuario el 26-12-2026).
+    "fuente": (
+        "Rango: convención; la hipertrofia es similar en muchos rangos si se entrena cerca "
+        "del fallo (Schoenfeld 2017). RIR: escala de Zourdos 2016; el fallo no es superior "
+        "(Refalo 2023). Descanso: 3 min favorece en compuestos (Schoenfeld 2016); "
+        "en aislados, convención."
+    ),
 }
 
 # mancuernas: 0 = barra, polea, máquina o peso corporal; 2 = dos mancuernas.

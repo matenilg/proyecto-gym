@@ -102,3 +102,14 @@ def test_si_no_sube_las_reps_son_las_de_la_ultima_serie(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
     app.selectbox[0].set_value(2).run()  # Pull over: mantener; última serie 12/11/10 -> 10
     assert app.number_input[1].value == 10
+
+def test_importar_desde_notas_en_pantalla(app):
+    app.text_area[0].set_value("22/12\nBanca 60x10, 60x9\nPeso muerto 120x5").run()
+    assert not app.exception
+    assert len(app.error) == 1  # "Peso muerto" no existe: no deja importar
+    app.text_area[0].set_value("22/12\nBanca 60x10, 60x9").run()
+    assert len(app.error) == 0
+    boton = next(b for b in app.button if b.label.startswith("Importar"))
+    boton.click().run()
+    assert not app.exception
+    assert series_guardadas() == [(60.0, 10, 2), (60.0, 9, 2)]

@@ -15,6 +15,7 @@ Proyecto-Gym/
 ├── configuracion.py       Configuración REAL: modo hipertrofia y mis ejercicios.
 ├── datos_ejemplo.py       Datos INVENTADOS para probar; crea ejemplo.db.
 ├── respaldo.py            Descargar y restaurar una copia de la base.
+├── importar_notas.py      Lee el texto pegado desde la app de notas y lo guarda.
 ├── construir_web.py       Arma docs/index.html (la app para el teléfono) con el código actual.
 ├── tests/
 │   ├── test_progresion.py   Pruebas de la regla de progresión (pytest).
@@ -23,12 +24,13 @@ Proyecto-Gym/
 │   ├── test_datos_ejemplo.py Cada escenario de ejemplo da la sugerencia esperada.
 │   ├── test_app.py          Prueba la pantalla sin navegador (AppTest de Streamlit).
 │   ├── test_respaldo.py     Pruebas del respaldo.
-│   └── test_construir_web.py Pruebas de la página para el teléfono.
+│   ├── test_construir_web.py Pruebas de la página para el teléfono.
+│   └── test_importar_notas.py Pruebas del importador de notas.
 ├── docs/
 │   └── index.html         Página que publica GitHub Pages. GENERADA por construir_web.py.
 │
 ├── PROYECTO.md            Objetivo, fases, reglas, decisiones y pendientes.
-├── FUENTES.md             Fuentes de los parámetros del modo (resumidas, falta revisión).
+├── FUENTES.md             Fuentes de los parámetros del modo (revisadas).
 ├── CLAUDE.md              Instrucciones para trabajar con Claude Code.
 ├── README.md              Este archivo.
 ├── requirements.txt       Librerías del proyecto con versión fija.

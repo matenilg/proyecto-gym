@@ -32,5 +32,5 @@ def test_los_modulos_importados_por_la_app_estan_incluidos():
     importados = set(re.findall(r"^(?:from|import) (\w+)", codigo, re.MULTILINE))
     propios = {nombre.removesuffix(".py") for nombre in ARCHIVOS}
     estandar = {"datetime", "os", "sys", "json", "sqlite3", "shutil", "tempfile", "dataclasses",
-                "pandas", "streamlit"}
+                "re", "unicodedata", "pandas", "streamlit"}
     assert importados - estandar <= propios

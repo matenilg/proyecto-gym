@@ -52,7 +52,7 @@ Se eligen según lo que falte al usar el MVP, no por adelantado.
 - Registro del peso corporal.
 - Link a video de técnica por ejercicio, elegido por mí.
 - Gráfico de 1RM estimado (fórmula de Epley: peso x (1 + repeticiones / 30); poco precisa sobre unas 10 repeticiones).
-- Completar los ~20 ejercicios.
+- Completar los ~20 ejercicios (con un formulario en la app para agregarlos).
 
 ## Regla de progresión (v1)
 
@@ -105,7 +105,6 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 
 - [ ] Cargar la rutina real (ejercicios por sesión, series, repeticiones, cargas de trabajo actuales).
 - [ ] Elegir un video de técnica por ejercicio.
-- [ ] Verificar fuente de cada parámetro del modo hipertrofia.
 - [ ] Registrar entrenamientos en una nota del celular desde ya, para tener datos reales (formato fijo, ej. `Banca 60x10@2, 60x9@2`).
 - [x] Paso 0: Python 3.12 y Git instalados; repositorio git, `.gitignore`, entorno virtual `.venv` y librerías (`requirements.txt`).
 - [x] Paso 0: git configurado como Matenilg (correo noreply de GitHub) y primer commit.
@@ -119,10 +118,12 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Respaldo: botón para descargar la base y para restaurarla desde un archivo (`respaldo.py`). Total: 71 pruebas pasan.
 - [x] Versión para el teléfono armada: `construir_web.py` genera `docs/index.html` con la app completa (bases en /mnt). Total: 75 pruebas pasan.
 - [x] App del teléfono publicada en https://matenilg.github.io/proyecto-gym/ (reemplaza la prueba del contador).
+- [x] Importar desde notas: se pega el texto de la nota en la app (sin archivos). Total: 95 pruebas pasan.
+- [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [x] Paso 5: sugerencia y "última vez" en la pantalla; el motivo sale en la unidad del ejercicio; se muestran descanso y fuente del modo. Total: 63 pruebas pasan.
-- [ ] Verificar las 4 fuentes candidatas de `FUENTES.md` (ya resumidas por Claude; falta tu revisión) y cargar la cita en `configuracion.py` (hoy dice "Pendiente de verificar").
+- [x] Fuentes del modo hipertrofia revisadas por el usuario y cargadas en la app (ver FUENTES.md).
 - [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
@@ -168,6 +169,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Bajar de peso reinicia el conteo de estancamiento (es una decisión, no falta de progreso).
 - En el teléfono no aparece la base "Ejemplo": solo la real.
 - MuscleWiki: el link por ejercicio (Fase 2) puede ser a su página, sin API. La API va en Fase 3 y tiene un problema: en stlite la clave quedaría pública en docs/index.html.
+- Importar notas: formato `peso x reps` con RIR opcional `@N` (si falta se asume 2), una línea de fecha `dd/mm` antes de cada día, `x3` para series repetidas. Hay vista previa; si hay errores no deja importar; no duplica un ejercicio que ya tiene series ese día.
+- Base de ejercicios automática (wger / free-exercise-db / MuscleWiki): queda para Fase 3. En Fase 2, formulario en la app para agregar un ejercicio.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
 - No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.
