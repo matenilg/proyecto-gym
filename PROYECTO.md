@@ -111,7 +111,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Paso 0: Python 3.12 y Git instalados; repositorio git, `.gitignore`, entorno virtual `.venv` y librerías (`requirements.txt`).
 - [x] Paso 0: git configurado como Matenilg (correo noreply de GitHub) y primer commit.
 - [x] Paso 0: repositorio conectado a GitHub (https://github.com/matenilg/proyecto-gym, público).
-- [ ] Prueba de stlite en el Android: guardar un dato, cerrar el navegador y verificar que sigue ahí. Si falla, alternativa: Streamlit Community Cloud + base externa.
+- [x] Prueba de stlite en el Android: el dato se mantiene al cerrar Chrome. App en https://matenilg.github.io/proyecto-gym/
+- [ ] Medir cuánto demora en cargar la app en el teléfono (al abrirla, instala Python cada vez).
 - [ ] Revisar incrementos al cambiarse de gym.
 - [ ] Fase 2: el 1RM estimado de dominadas y fondos debe usar peso corporal + lastre.
 
@@ -128,7 +129,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Solo se registran series efectivas, no el calentamiento.
 - Uso personal, no comercial: no se revisan licencias de bases de ejercicios. Igual no se publica material de Jeff Nippard en un repositorio público.
 - No se usan agentes por rol (entrenador, usuario, etc.): las reglas las decide el usuario. Se piden revisiones puntuales desde un punto de vista cuando haga falta.
-- Teléfono Android. Se programa con Streamlit normal en el PC y se prueba stlite para usarla en el teléfono.
+- Teléfono Android. Se programa con Streamlit normal en el PC y se usa stlite (1.16.0, trae Streamlit 1.69.0, igual que el PC) publicado en GitHub Pages desde `docs/`. Probado: SQLite en `/mnt` persiste al cerrar el navegador.
+- Los datos viven en el navegador de cada dispositivo: el PC y el teléfono no se sincronizan. Por eso hace falta el botón de respaldo.
 - Detección de estancamiento va en Fase 1 (es parte de la regla y de las pruebas).
 - Unidad de ingreso por ejercicio en Fase 1.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
