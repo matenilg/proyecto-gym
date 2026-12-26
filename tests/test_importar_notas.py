@@ -64,7 +64,7 @@ def test_unidad_explicita_manda(ejercicios):
 
 
 def test_nombres_sin_tildes_ni_mayusculas(ejercicios):
-    texto = "22/12\nBULGARA 25x12\nextension 100x11\nPull up 5x8\nlaterales 15x12"
+    texto = "22/12\nBULGARA 25x12\nextension de cuadriceps 100x11\nPull up 5x8\nElevaciones laterales 15x12"
     registros, errores = leer(texto, ejercicios)
     assert errores == []
     assert [r.nombre for r in registros] == [
@@ -95,8 +95,23 @@ def test_nombre_ambiguo_es_error(ejercicios):
     assert "varios" in error.mensaje
 
 
+def test_nombres_cortos_que_calzan_con_varios(ejercicios):
+    # Con 38 ejercicios, "laterales" y "extension" calzan con más de uno.
+    _, errores = leer("22/12\nlaterales 15x12\nextension 100x11", ejercicios)
+    assert len(errores) == 2
+    assert all("varios" in e.mensaje for e in errores)
+
+
+def test_nombre_exacto_gana_aunque_otro_lo_contenga(ejercicios):
+    # "Elevaciones laterales" está dentro de "Elevaciones laterales con mancuernas",
+    # pero como calza exacto con uno, no es ambiguo.
+    registros, errores = leer("22/12\nElevaciones laterales 15x12", ejercicios)
+    assert errores == []
+    assert registros[0].nombre == "Elevaciones laterales"
+
+
 def test_nombre_desconocido_es_error(ejercicios):
-    _, errores = leer("22/12\nPeso muerto 120x5", ejercicios)
+    _, errores = leer("22/12\nPress francés 30x10", ejercicios)
     assert "No reconozco" in errores[0].mensaje
 
 

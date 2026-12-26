@@ -47,7 +47,7 @@ Criterio de "MVP terminado": lo uso en mis entrenamientos durante 2 semanas segu
 Se eligen según lo que falte al usar el MVP, no por adelantado.
 
 - Interruptor kg / lb para mostrar (el ingreso por ejercicio ya está en Fase 1).
-- Tipo de sesión elegido al empezar (Upper, Lower, Auxiliares).
+- Tipo de sesión elegido al empezar (Upper, Lower, Auxiliares) y selector filtrado por grupo: Upper = push + pull, Lower = legs, Auxiliares = todos. Requiere guardar el grupo en la base (migración: agregar columna a `ejercicios`).
 - Hora de inicio y fin de sesión, automática.
 - Registro del peso corporal.
 - Link a video de técnica por ejercicio, elegido por mí.
@@ -119,8 +119,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Versión para el teléfono armada: `construir_web.py` genera `docs/index.html` con la app completa (bases en /mnt). Total: 75 pruebas pasan.
 - [x] App del teléfono publicada en https://matenilg.github.io/proyecto-gym/ (reemplaza la prueba del contador).
 - [x] Importar desde notas: se pega el texto de la nota en la app (sin archivos). Total: 95 pruebas pasan.
-- [x] 30 ejercicios candidatos en `configuracion.py` (`EJERCICIOS_CANDIDATOS`), agrupados en Upper/Lower/Auxiliares. No se cargan.
-- [ ] Revisar los candidatos y mover a `EJERCICIOS` solo los que hago.
+- [x] 38 ejercicios cargados (los 8 iniciales + 30 revisados por el usuario), ordenados por grupo en `configuracion.py`.
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
@@ -173,7 +172,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - MuscleWiki: el link por ejercicio (Fase 2) puede ser a su página, sin API. La API va en Fase 3 y tiene un problema: en stlite la clave quedaría pública en docs/index.html.
 - Importar notas: formato `peso x reps` con RIR opcional `@N` (si falta se asume 2), una línea de fecha `dd/mm` antes de cada día, `x3` para series repetidas. Hay vista previa; si hay errores no deja importar; no duplica un ejercicio que ya tiene series ese día.
 - Base de ejercicios automática (wger / free-exercise-db / MuscleWiki): queda para Fase 3. En Fase 2, formulario en la app para agregar un ejercicio.
-- Ejercicios candidatos: lista aparte que NO se carga; se mueven a mano a `EJERCICIOS`. Motivo: quitar un ejercicio de la configuración no lo borra de la base. El día (Upper/Lower/Aux) por ahora es solo un comentario; usarlo en la pantalla es Fase 2.
+- Clasificación: cada EJERCICIO tiene un grupo fijo (push, pull, legs, core; push/pull = Upper, legs = Lower). El TIPO DE SESIÓN (Upper, Lower, Auxiliares) es del día, no del ejercicio: Auxiliares puede tener cualquier grupo. Por ahora el grupo es un comentario en `configuracion.py`; guardarlo en la base y filtrar el selector es Fase 2.
+- Los 8 ejercicios iniciales van primero y en su orden en `configuracion.py`: sus id (1 a 8) ya existen en bases creadas.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
 - No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.

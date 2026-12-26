@@ -27,8 +27,8 @@ def series_guardadas():
     return filas
 
 
-def test_la_pantalla_carga_con_los_8_ejercicios(app):
-    assert len(app.selectbox[0].options) == 8
+def test_la_pantalla_carga_con_los_38_ejercicios(app):
+    assert len(app.selectbox[0].options) == 38
 
 
 def test_guardar_y_borrar_una_serie(app):
@@ -104,9 +104,9 @@ def test_si_no_sube_las_reps_son_las_de_la_ultima_serie(app):
     assert app.number_input[1].value == 10
 
 def test_importar_desde_notas_en_pantalla(app):
-    app.text_area[0].set_value("22/12\nBanca 60x10, 60x9\nPeso muerto 120x5").run()
+    app.text_area[0].set_value("22/12\nBanca 60x10, 60x9\nPress francés 30x10").run()
     assert not app.exception
-    assert len(app.error) == 1  # "Peso muerto" no existe: no deja importar
+    assert len(app.error) == 1  # "Press francés" no existe: no deja importar
     app.text_area[0].set_value("22/12\nBanca 60x10, 60x9").run()
     assert len(app.error) == 0
     boton = next(b for b in app.button if b.label.startswith("Importar"))

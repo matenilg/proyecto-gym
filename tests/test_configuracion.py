@@ -17,16 +17,16 @@ def contar(conexion, tabla):
     return conexion.execute(f"SELECT COUNT(*) FROM {tabla}").fetchone()[0]
 
 
-def test_carga_el_modo_y_los_8_ejercicios(conexion):
+def test_carga_el_modo_y_los_38_ejercicios(conexion):
     cargar_configuracion(conexion)
     assert contar(conexion, "modos") == 1
-    assert contar(conexion, "ejercicios") == 8
+    assert contar(conexion, "ejercicios") == 38
 
 
 def test_cargar_dos_veces_no_duplica(conexion):
     cargar_configuracion(conexion)
     cargar_configuracion(conexion)
-    assert contar(conexion, "ejercicios") == 8
+    assert contar(conexion, "ejercicios") == 38
 
 
 def test_recargar_actualiza_un_cambio(conexion, monkeypatch):
@@ -75,23 +75,16 @@ def test_a_kg_y_desde_kg_ida_y_vuelta():
     assert desde_kg(a_kg(45, "lb"), "lb") == 45
     assert a_kg(60, "kg") == 60
 
-# ---------- Candidatos (no se cargan) ----------
+# ---------- Lista completa ----------
 
-def test_hay_30_candidatos_con_nombres_unicos():
-    from configuracion import EJERCICIOS_CANDIDATOS
-    nombres = [e["nombre"] for e in EJERCICIOS + EJERCICIOS_CANDIDATOS]
-    assert len(EJERCICIOS_CANDIDATOS) == 30
-    assert len(nombres) == len(set(nombres))  # ningún nombre repetido
+def test_nombres_unicos():
+    nombres = [e["nombre"] for e in EJERCICIOS]
+    assert len(nombres) == len(set(nombres))
 
 
-def test_los_candidatos_no_se_cargan(conexion):
+def test_los_8_iniciales_mantienen_su_id(conexion):
+    # Las bases ya creadas tienen estos ids: cambiar el orden los desordenaría.
     cargar_configuracion(conexion)
-    assert db.id_de_ejercicio(conexion, "Sentadilla con barra") is None
-
-
-def test_cada_candidato_es_valido_si_se_mueve(conexion, monkeypatch):
-    # Simula mover TODOS a EJERCICIOS: la base los acepta (rango dentro del modo, unidad, tipo...).
-    from configuracion import EJERCICIOS_CANDIDATOS
-    monkeypatch.setattr(configuracion, "EJERCICIOS", EJERCICIOS + EJERCICIOS_CANDIDATOS)
-    cargar_configuracion(conexion)
-    assert contar(conexion, "ejercicios") == 38
+    iniciales = ["Press de banca", "Pull over", "Remo", "Pull-up", "Elevaciones laterales",
+                 "Curl bayesiano", "Sentadilla búlgara", "Extensión de cuádriceps"]
+    assert [db.id_de_ejercicio(conexion, n) for n in iniciales] == list(range(1, 9))

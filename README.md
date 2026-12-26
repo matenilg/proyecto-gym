@@ -12,7 +12,7 @@ Proyecto-Gym/
 ├── progresion.py          Regla de progresión: lógica pura, sin interfaz ni base de datos.
 ├── db.py                  Base de datos SQLite: tablas, guardar y leer.
 ├── unidades.py            Conversión kg <-> lb.
-├── configuracion.py       Configuración REAL: modo, mis ejercicios y 30 candidatos (no cargados).
+├── configuracion.py       Configuración REAL: modo y mis 38 ejercicios (por grupo).
 ├── datos_ejemplo.py       Datos INVENTADOS para probar; crea ejemplo.db.
 ├── respaldo.py            Descargar y restaurar una copia de la base.
 ├── importar_notas.py      Lee el texto pegado desde la app de notas y lo guarda.

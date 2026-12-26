@@ -2,6 +2,8 @@
 
 Este archivo es la fuente de verdad. Si algo cambia (ej. otro gym, otros incrementos),
 se edita aquí y se vuelve a ejecutar cargar_configuracion: actualiza sin duplicar.
+
+Ojo: quitar un ejercicio de EJERCICIOS NO lo borra de la base (se conserva su historial).
 """
 
 import db
@@ -24,41 +26,40 @@ MODO_HIPERTROFIA = {
     ),
 }
 
-# mancuernas: 0 = barra, polea, máquina o peso corporal; 2 = dos mancuernas.
-# Pull-up: se registra solo el lastre.
-EJERCICIOS = [
-    {"nombre": "Press de banca", "rep_min": 6, "rep_max": 10, "incremento_kg": 5.0,
-     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
-    {"nombre": "Pull over", "rep_min": 10, "rep_max": 12, "incremento_kg": lb_a_kg(10),
-     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
-    {"nombre": "Remo", "rep_min": 6, "rep_max": 10, "incremento_kg": 5.0,
-     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
-    {"nombre": "Pull-up", "rep_min": 6, "rep_max": 10, "incremento_kg": 2.5,
-     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
-    {"nombre": "Elevaciones laterales", "rep_min": 10, "rep_max": 12, "incremento_kg": lb_a_kg(10),
-     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
-    {"nombre": "Curl bayesiano", "rep_min": 10, "rep_max": 12, "incremento_kg": lb_a_kg(10),
-     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
-    {"nombre": "Sentadilla búlgara", "rep_min": 10, "rep_max": 12, "incremento_kg": lb_a_kg(5),
-     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "compuesto"},
-    {"nombre": "Extensión de cuádriceps", "rep_min": 10, "rep_max": 12, "incremento_kg": lb_a_kg(10),
-     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
-]
-
-
-# ---------------------------------------------------------------------------
-# CANDIDATOS: NO se cargan en la app. Propuestos por Claude para elegir.
-# Para usar uno: córtalo (todo el {...}) y pégalo dentro de EJERCICIOS, arriba.
-# Ojo: un ejercicio que ya se cargó NO se borra de la base al quitarlo de EJERCICIOS.
-# Revisa rango, unidad e incremento según tu gym antes de moverlo.
-# ---------------------------------------------------------------------------
+# Incrementos del gym actual (si cambias de gym, cambia estas líneas).
 INC_BARRA = 5.0           # discos de 5 kg + un par de 2,5 kg -> salto mínimo +5 kg
 INC_MANCUERNA = lb_a_kg(5)
 INC_POLEA_MAQUINA = lb_a_kg(10)
 INC_LASTRE = 2.5
 
-EJERCICIOS_CANDIDATOS = [
-    # ----- Upper -----
+# mancuernas: 0 = barra, polea, máquina o peso corporal; 1 = una mancuerna; 2 = dos.
+# Pull-up y fondos: se registra solo el lastre.
+#
+# Grupo (para la Fase 2): push y pull = Upper; legs = Lower; core = cualquier día.
+# El tipo de sesión (Upper / Lower / Auxiliares) es del DÍA, no del ejercicio:
+# el día de Auxiliares puede tener ejercicios de cualquier grupo.
+#
+# Los 8 primeros van primero y en este orden: sus id (1 a 8) ya existen en bases creadas.
+EJERCICIOS = [
+    # ===== Los 8 iniciales =====
+    {"nombre": "Press de banca", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},                         # push
+    {"nombre": "Pull over", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},                           # pull
+    {"nombre": "Remo", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},                         # pull
+    {"nombre": "Pull-up", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_LASTRE,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},                         # pull
+    {"nombre": "Elevaciones laterales", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},                           # push
+    {"nombre": "Curl bayesiano", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},                           # pull
+    {"nombre": "Sentadilla búlgara", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "compuesto"},                         # legs
+    {"nombre": "Extensión de cuádriceps", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},                           # legs
+
+    # ===== Push (pecho, hombro anterior/lateral, tríceps) =====
     {"nombre": "Press inclinado con mancuernas", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
      "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "compuesto"},
     {"nombre": "Press inclinado con barra", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
@@ -70,7 +71,17 @@ EJERCICIOS_CANDIDATOS = [
     {"nombre": "Press de pecho en máquina", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
     {"nombre": "Fondos en paralelas", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_LASTRE,
-     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},  # se registra solo el lastre
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Aperturas en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Elevaciones laterales con mancuernas", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
+    {"nombre": "Extensión de tríceps en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Extensión de tríceps sobre la cabeza", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+
+    # ===== Pull (espalda, hombro posterior, bíceps) =====
     {"nombre": "Jalón al pecho", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
     {"nombre": "Remo en polea sentado", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
@@ -79,12 +90,18 @@ EJERCICIOS_CANDIDATOS = [
      "unidad_ingreso": "lb", "mancuernas": 1, "tipo": "compuesto"},
     {"nombre": "Remo en máquina con pecho apoyado", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
-    {"nombre": "Aperturas en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
-     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
     {"nombre": "Face pull", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Pájaros en máquina", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Curl con barra", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Curl martillo", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
+    {"nombre": "Curl inclinado con mancuernas", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
 
-    # ----- Lower -----
+    # ===== Legs (piernas y glúteos) =====
     {"nombre": "Sentadilla con barra", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
      "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
     {"nombre": "Peso muerto rumano", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
@@ -106,21 +123,7 @@ EJERCICIOS_CANDIDATOS = [
     {"nombre": "Elevación de talones de pie", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
 
-    # ----- Auxiliares (brazos, hombros, core) -----
-    {"nombre": "Curl con barra", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_BARRA,
-     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "aislado"},
-    {"nombre": "Curl martillo", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
-     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
-    {"nombre": "Curl inclinado con mancuernas", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
-     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
-    {"nombre": "Extensión de tríceps en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
-     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
-    {"nombre": "Extensión de tríceps sobre la cabeza", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
-     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
-    {"nombre": "Elevaciones laterales con mancuernas", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
-     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
-    {"nombre": "Pájaros en máquina", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
-     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    # ===== Core =====
     {"nombre": "Crunch en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
 ]
