@@ -112,7 +112,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Paso 0: git configurado como Matenilg (correo noreply de GitHub) y primer commit.
 - [x] Paso 0: repositorio conectado a GitHub (https://github.com/matenilg/proyecto-gym, público).
 - [x] Prueba de stlite en el Android: el dato se mantiene al cerrar Chrome. App en https://matenilg.github.io/proyecto-gym/
-- [ ] Medir cuánto demora en cargar la app en el teléfono (al abrirla, instala Python cada vez).
+- [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
 - [ ] Fase 2: el 1RM estimado de dominadas y fondos debe usar peso corporal + lastre.
 

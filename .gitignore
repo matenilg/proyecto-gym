@@ -10,5 +10,8 @@
 __pycache__/
 .pytest_cache/
 
+# Bitácora personal de aprendizaje: no se publica
+Aprendizajes.md
+
 # Configuración local de Claude Code
 .claude/settings.local.json
