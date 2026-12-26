@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prueba stlite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css" />
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
+
+    mount(
+      {
+        // /mnt se guarda en el almacenamiento del navegador (IndexedDB):
+        // lo que se escriba ahí sobrevive a cerrar y abrir la página.
+        idbfsMountpoints: ["/mnt"],
+        entrypoint: "app.py",
+        files: {
+          "app.py": `
+import sqlite3
+import streamlit as st
+
+RUTA_DB = "/mnt/prueba.db"
+
+def leer_contador():
+    with sqlite3.connect(RUTA_DB) as conexion:
+        conexion.execute("CREATE TABLE IF NOT EXISTS contador (valor INTEGER)")
+        fila = conexion.execute("SELECT valor FROM contador").fetchone()
+        if fila is None:
+            conexion.execute("INSERT INTO contador (valor) VALUES (0)")
+            return 0
+        return fila[0]
+
+def sumar_uno():
+    with sqlite3.connect(RUTA_DB) as conexion:
+        conexion.execute("UPDATE contador SET valor = valor + 1")
+
+st.title("Prueba de stlite")
+st.write("Aprieta el botón varias veces, cierra el navegador y vuelve a abrir esta página.")
+
+if st.button("Sumar 1"):
+    sumar_uno()
+
+st.metric("Contador guardado en SQLite", leer_contador())
+st.caption("Streamlit " + st.__version__ + " · SQLite " + sqlite3.sqlite_version)
+`,
+        },
+      },
+      document.getElementById("root"),
+    );
+  </script>
+</body>
+</html>
