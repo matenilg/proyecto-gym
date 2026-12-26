@@ -41,6 +41,44 @@ if base == "Ejemplo" and es_nueva:
     cargar_datos_ejemplo(conexion)
 cargar_configuracion(conexion)  # crea tablas y aplica cambios de configuracion.py
 
+
+# ---------- Peso corporal (barra lateral, opcional) ----------
+# Se registra cuando quieras, con su propia fecha: no es parte de la sesión.
+# El 1RM de pull-up y fondos usa el último peso registrado antes de cada sesión.
+with st.sidebar:
+    st.divider()
+    st.subheader("⚖️ Peso corporal (opcional)")
+    historial_pc = db.historial_peso_corporal(conexion)
+    fecha_pc = st.date_input("Fecha del pesaje", value="today", format="DD/MM/YYYY", key=f"{base}_fecha_pc")
+    fecha_pc_iso = fecha_pc.isoformat()
+    peso_del_dia = dict(historial_pc).get(fecha_pc_iso)
+    if historial_pc:
+        ultima_fecha, ultimo_peso = historial_pc[-1]
+        st.caption(f"Último registro: {formatear_peso(ultimo_peso, 'kg')} "
+                   f"({ultima_fecha[8:10]}/{ultima_fecha[5:7]}/{ultima_fecha[:4]})")
+    peso_pc = st.number_input(
+        "Peso corporal (kg)", min_value=20.0, max_value=300.0, step=0.1, format="%.1f",
+        value=peso_del_dia if peso_del_dia is not None else (historial_pc[-1][1] if historial_pc else None),
+        placeholder="ej. 63,8", key=f"{base}_peso_corporal_{fecha_pc_iso}",
+    )
+    if st.button(f"Guardar peso del {fecha_pc:%d/%m}", disabled=peso_pc is None, width="stretch"):
+        db.guardar_peso_corporal(conexion, fecha_pc_iso, round(peso_pc, 1))
+        st.session_state["mensaje"] = "Peso corporal guardado ✅"
+        st.rerun()
+    if peso_del_dia is not None and st.button(f"Borrar el registro del {fecha_pc:%d/%m}", width="stretch"):
+        db.borrar_peso_corporal(conexion, fecha_pc_iso)
+        st.rerun()
+
+    if len(historial_pc) >= 2:
+        tabla_pc = pd.DataFrame({
+            "Fecha": pd.to_datetime([f for f, _ in historial_pc]),
+            "Peso corporal (kg)": [p for _, p in historial_pc],
+        }).set_index("Fecha")
+        st.line_chart(tabla_pc, height=150)
+        (fecha_inicio, peso_inicio), (_, peso_actual) = historial_pc[0], historial_pc[-1]
+        cambio = f"{peso_actual - peso_inicio:+.1f}".replace(".", ",")
+        st.caption(f"{cambio} kg desde el {fecha_inicio[8:10]}/{fecha_inicio[5:7]}/{fecha_inicio[:4]}")
+
 # ---------- Respaldo (barra lateral) ----------
 if "mensaje" in st.session_state:  # aviso que viene de antes de un st.rerun()
     st.toast(st.session_state.pop("mensaje"))
@@ -216,43 +254,10 @@ with st.expander("📈 Progreso", expanded=False):
                 "Es una estimación (poco precisa sobre ~10 reps): sirve para ver la tendencia."
             )
         elif ejercicio["suma_peso_corporal"]:
-            st.info("Registra tu peso corporal (más abajo) para ver el 1RM estimado de este ejercicio.")
+            st.info("Registra tu peso corporal (barra lateral, cuando quieras) para ver el 1RM estimado de este ejercicio.")
 
         if st.toggle("Ver como tabla", key=f"{base}_tabla_{ejercicio_id}"):
             st.dataframe(tabla, width="stretch")
-
-# ---------- Peso corporal ----------
-with st.expander("⚖️ Peso corporal", expanded=False):
-    historial_pc = db.historial_peso_corporal(conexion)
-    peso_del_dia = dict(historial_pc).get(fecha_iso)
-    if peso_del_dia is not None:
-        st.write(f"Registrado el {fecha:%d/%m}: **{formatear_peso(peso_del_dia, 'kg')}**")
-    peso_pc = st.number_input(
-        "Peso corporal (kg)", min_value=20.0, max_value=300.0, step=0.1, format="%.1f",
-        value=peso_del_dia if peso_del_dia is not None else (historial_pc[-1][1] if historial_pc else None),
-        placeholder="ej. 63,8", key=f"{base}_peso_corporal_{fecha_iso}",
-    )
-    columna_guardar, columna_borrar = st.columns(2)
-    with columna_guardar:
-        if st.button(f"Guardar peso del {fecha:%d/%m}", disabled=peso_pc is None, width="stretch"):
-            db.guardar_peso_corporal(conexion, fecha_iso, round(peso_pc, 1))
-            st.session_state["mensaje"] = "Peso corporal guardado ✅"
-            st.rerun()
-    with columna_borrar:
-        if peso_del_dia is not None and st.button("Borrar este registro", width="stretch"):
-            db.borrar_peso_corporal(conexion, fecha_iso)
-            st.rerun()
-
-    if len(historial_pc) >= 2:
-        tabla_pc = pd.DataFrame({
-            "Fecha": pd.to_datetime([f for f, _ in historial_pc]),
-            "Peso corporal (kg)": [p for _, p in historial_pc],
-        }).set_index("Fecha")
-        st.line_chart(tabla_pc, height=180)
-        (fecha_inicio, peso_inicio), (_, peso_actual) = historial_pc[0], historial_pc[-1]
-        cambio = peso_actual - peso_inicio
-        st.caption(f"{cambio:+.1f} kg desde el {fecha_inicio[8:10]}/{fecha_inicio[5:7]}/{fecha_inicio[:4]}"
-                   .replace(".", ","))
 
 # ---------- Importar desde notas ----------
 with st.expander("📋 Importar desde notas", expanded=False):

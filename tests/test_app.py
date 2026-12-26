@@ -163,3 +163,14 @@ def test_1rm_de_pull_up_con_datos_de_ejemplo(app):
     tabla = app.dataframe[0].value
     # Primera sesión: 63,8 kg + 5 kg de lastre, 8 reps + RIR 2 -> 68,8 x (1 + 10/30)
     assert tabla["1RM estimado (kg)"].iloc[0] == pytest.approx(91.73, abs=0.01)
+
+def test_peso_corporal_es_independiente_de_la_fecha_de_la_sesion(app):
+    import datetime
+    sesion = next(d for d in app.date_input if d.label == "Fecha")
+    sesion.set_value(datetime.date(2026, 12, 20)).run()       # sesión de otro día
+    assert any(n.label == "Peso corporal (kg)" for n in app.sidebar.number_input)  # está en la barra lateral
+    next(n for n in app.number_input if n.label == "Peso corporal (kg)").set_value(64.0).run()
+    next(b for b in app.button if b.label.startswith("Guardar peso")).click().run()
+    con = db.conectar("gym.db")
+    assert db.historial_peso_corporal(con) == [(datetime.date.today().isoformat(), 64.0)]  # fecha del pesaje
+    con.close()
