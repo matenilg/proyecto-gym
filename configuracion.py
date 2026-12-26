@@ -133,6 +133,56 @@ EJERCICIOS = [
 ]
 
 
+# ---------- Videos de técnica ----------
+# Uno por ejercicio (nombre exacto -> link). Elegidos por Claude desde búsquedas en YouTube
+# (en español, priorizando "técnica" o "paso a paso"); PENDIENTE de revisión por mí.
+# Para cambiar uno, reemplaza el link; para quitarlo, borra la línea. Se aplica al abrir la app.
+VIDEOS = {
+    # Push
+    "Press de banca": "https://www.youtube.com/watch?v=pLWGR3sMz2c",
+    "Press inclinado con mancuernas": "https://www.youtube.com/watch?v=oTD5g77GgSA",
+    "Press inclinado con barra": "https://www.youtube.com/watch?v=RkveusFgV30",
+    "Press militar con barra": "https://www.youtube.com/watch?v=OHxSwnkSxB8",
+    "Press de hombro con mancuernas": "https://www.youtube.com/watch?v=96xeqjYXkT4",
+    "Press de pecho en máquina": "https://www.youtube.com/watch?v=iBAUNsrwWdI",
+    "Fondos en paralelas": "https://www.youtube.com/watch?v=OgjaUueRiII",
+    "Aperturas en polea": "https://www.youtube.com/watch?v=TmYsga_aOfo",
+    "Elevaciones laterales": "https://www.youtube.com/watch?v=OXLuvI4GF7E",
+    "Elevaciones laterales con mancuernas": "https://www.youtube.com/watch?v=V3LaKO8iZUE",
+    "Extensión de tríceps en polea": "https://www.youtube.com/watch?v=Fv7v6IAHc0I",
+    "Extensión de tríceps sobre la cabeza": "https://www.youtube.com/watch?v=CYQHupoTGj0",
+    # Pull
+    "Pull over": "https://www.youtube.com/watch?v=kYiGU8o_yvk",
+    "Remo": "https://www.youtube.com/watch?v=5Gg2OPlCkuE",
+    "Pull-up": "https://www.youtube.com/watch?v=8mhDd9Ahl1M",
+    "Jalón al pecho": "https://www.youtube.com/watch?v=HeX22vxgnsU",
+    "Remo en polea sentado": "https://www.youtube.com/watch?v=nwdptbhYjTw",
+    "Remo con mancuerna a una mano": "https://www.youtube.com/watch?v=Vvnw0EYAlgc",
+    "Remo en máquina con pecho apoyado": "https://www.youtube.com/watch?v=S9nhkP0A7Fg",
+    "Face pull": "https://www.youtube.com/watch?v=xiyvM5O11Dc",
+    "Pájaros en máquina": "https://www.youtube.com/watch?v=m75WN7wzNMI",  # en inglés
+    "Curl bayesiano": "https://www.youtube.com/watch?v=6EhVR7cItto",
+    "Curl con barra": "https://www.youtube.com/watch?v=z5RwgAMUEQo",
+    "Curl martillo": "https://www.youtube.com/watch?v=mPvlpDWIoDA",
+    "Curl inclinado con mancuernas": "https://www.youtube.com/watch?v=ysEVZPMY0Y8",
+    # Legs
+    "Sentadilla búlgara": "https://www.youtube.com/watch?v=l5c49YVRYjM",
+    "Extensión de cuádriceps": "https://www.youtube.com/watch?v=rf5Nxw0vaOc",
+    "Sentadilla con barra": "https://www.youtube.com/watch?v=9D7zI27gFHM",
+    "Peso muerto rumano": "https://www.youtube.com/watch?v=rjvlSfZ-PQw",
+    "Hip thrust con barra": "https://www.youtube.com/watch?v=2DVaazHpotc",
+    "Prensa de piernas": "https://www.youtube.com/watch?v=ccDlOeZ90hs",
+    "Sentadilla hack": "https://www.youtube.com/watch?v=o-1-iESUb-I",
+    "Zancadas con mancuernas": "https://www.youtube.com/watch?v=Dg9DX9Tv62k",
+    "Curl femoral sentado": "https://www.youtube.com/watch?v=btw83p9ffTU",
+    "Curl femoral acostado": "https://www.youtube.com/watch?v=dgC_vfiXVHg",
+    "Aducción de cadera en máquina": "https://www.youtube.com/watch?v=Bsv-KJqVFCo",
+    "Elevación de talones de pie": "https://www.youtube.com/watch?v=ap12w0XNShg",
+    # Core
+    "Crunch en polea": "https://www.youtube.com/watch?v=Omi_cqR3xzI",
+}
+
+
 # ---------- Filtro por tipo de día ----------
 ORDEN_GRUPOS = ["push", "pull", "legs", "core"]
 GRUPOS_POR_DIA = {  # None = todos los ejercicios
@@ -165,4 +215,4 @@ def cargar_configuracion(conexion) -> None:
     db.crear_tablas(conexion)
     modo_id = db.guardar_modo(conexion, **MODO_HIPERTROFIA)
     for ejercicio in EJERCICIOS:
-        db.guardar_ejercicio(conexion, modo_id=modo_id, **ejercicio)
+        db.guardar_ejercicio(conexion, modo_id=modo_id, video=VIDEOS.get(ejercicio["nombre"]), **ejercicio)

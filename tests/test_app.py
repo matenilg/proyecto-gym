@@ -174,3 +174,10 @@ def test_peso_corporal_es_independiente_de_la_fecha_de_la_sesion(app):
     con = db.conectar("gym.db")
     assert db.historial_peso_corporal(con) == [(datetime.date.today().isoformat(), 64.0)]  # fecha del pesaje
     con.close()
+
+def test_boton_de_video_de_tecnica(app):
+    app.selectbox[0].set_value(1).run()  # Press de banca
+    assert not app.exception
+    botones = [b for b in app.get("link_button") if b.proto.label == "▶️ Ver técnica"]
+    assert len(botones) == 1
+    assert botones[0].proto.url.startswith("https://www.youtube.com/watch?v=")

@@ -251,3 +251,10 @@ def test_migracion_agrega_suma_peso_corporal_y_tabla_peso_corporal():
     assert db.listar_ejercicios(con)[0]["suma_peso_corporal"] == 0  # valor por defecto
     assert db.historial_peso_corporal(con) == []                      # tabla nueva creada
     con.close()
+
+def test_migracion_agrega_columna_video():
+    con = db.conectar(":memory:")
+    con.executescript(ESQUEMA_ANTIGUO)
+    db.crear_tablas(con)
+    assert db.listar_ejercicios(con)[0]["video"] is None
+    con.close()

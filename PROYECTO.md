@@ -50,7 +50,7 @@ Se eligen según lo que falte al usar el MVP, no por adelantado.
 - [x] Filtro por tipo de día (Upper, Lower, Auxiliares, Todos) sobre el selector de ejercicios.
 - Hora de inicio y fin de sesión, automática.
 - [x] Registro del peso corporal.
-- Link a video de técnica por ejercicio, elegido por mí.
+- [x] Link a video de técnica por ejercicio. (38 links propuestos por Claude, pendientes de revisión).
 - [x] Gráfico de 1RM estimado (Epley con reps + RIR, mejor serie de la sesión; poco preciso sobre ~10 reps).
 - Completar los ~20 ejercicios (con un formulario en la app para agregarlos).
 
@@ -82,7 +82,7 @@ Cada parámetro debe citar su fuente en la app. Las reglas las escribe el usuari
 
 - Rutinas de Jeff Nippard: se usan para armar las rutinas propias y los rangos. NO se copian dentro de la app (derechos de autor). Pendiente: ver qué material tiene el usuario.
 - Base de ejercicios: no armarla a mano. Evaluar bases abiertas (free-exercise-db, API de wger). Verificar licencia y traducir nombres antes de usarlas. Solo se cargan los ejercicios que el usuario hace.
-- Videos: elegidos a mano por ejercicio, no buscados automáticamente.
+- Videos: un link fijo por ejercicio, guardado en configuracion.py (Claude propuso la primera lista; yo los reviso). La app no busca videos sola.
 
 ## Pruebas
 
@@ -104,7 +104,6 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 ## Pendientes
 
 - [ ] Cargar la rutina real (ejercicios por sesión, series, repeticiones, cargas de trabajo actuales).
-- [ ] Elegir un video de técnica por ejercicio.
 - [ ] Registrar entrenamientos en una nota del celular desde ya, para tener datos reales (formato fijo, ej. `Banca 60x10@2, 60x9@2`).
 - [x] Paso 0: Python 3.12 y Git instalados; repositorio git, `.gitignore`, entorno virtual `.venv` y librerías (`requirements.txt`).
 - [x] Paso 0: git configurado como Matenilg (correo noreply de GitHub) y primer commit.
@@ -122,6 +121,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] 38 ejercicios cargados (los 8 iniciales + 30 revisados por el usuario), ordenados por grupo en `configuracion.py`.
 - [x] Fase 2: filtro por tipo de día. Grupo guardado en la base (migración automática). Total: 111 pruebas pasan.
 - [x] Fase 2: peso corporal (registro + gráfico) y 1RM estimado por ejercicio. Total: 130 pruebas pasan.
+- [ ] Revisar los 38 videos de técnica en configuracion.py (`VIDEOS`) y cambiar los que no sirvan.
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
@@ -177,6 +177,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Clasificación: cada EJERCICIO tiene un grupo fijo (push, pull, legs, core), guardado en la base. El tipo de día NO se guarda: es solo un filtro de pantalla. Upper = push + pull + core; Lower = legs + core; Auxiliares y Todos = todos. Al abrir, "Todos". Orden: por grupo y luego alfabético.
 - 1RM estimado: Epley con reps + RIR (Epley supone series al fallo), mejor serie de cada sesión. Dos mancuernas: peso total (x2). Pull-up y fondos (`suma_peso_corporal`): peso corporal + lastre, con el último peso corporal registrado antes de esa fecha (si no hay, el primero). Se muestra en la unidad del ejercicio.
 - Peso corporal: OPCIONAL y ocasional (no se pide por sesión). En kg, un registro por día, en la barra lateral con su propia fecha (no la de la sesión); el campo se prellena con el último peso. No se importa desde notas ni se carga un valor inicial: se ingresa desde la app. Confirmado por el usuario junto con las 9 recomendaciones de peso corporal y 1RM.
+- Videos de técnica: diccionario `VIDEOS` en configuracion.py (nombre -> link), aparte de `EJERCICIOS` para editarlo fácil; columna `video` en la base; botón "▶️ Ver técnica" bajo el rango del ejercicio. Los links los eligió Claude desde búsquedas en YouTube (en español; "Pájaros en máquina" en inglés): el usuario los revisa y cambia a mano.
 - Migraciones: `db.migrar` agrega columnas nuevas a bases existentes (`ALTER TABLE`) sin tocar los datos; corre siempre al abrir la app.
 - Los 8 ejercicios iniciales van primero y en su orden en `configuracion.py`: sus id (1 a 8) ya existen en bases creadas.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.

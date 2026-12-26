@@ -2,7 +2,7 @@ import pytest
 
 import configuracion
 import db
-from configuracion import EJERCICIOS, cargar_configuracion, filtrar_ejercicios
+from configuracion import EJERCICIOS, VIDEOS, cargar_configuracion, filtrar_ejercicios
 from unidades import a_kg, desde_kg, formatear_peso, kg_a_lb, lb_a_kg
 
 
@@ -137,3 +137,17 @@ def test_pull_up_y_fondos_suman_peso_corporal(conexion):
     cargar_configuracion(conexion)
     con_pc = {e["nombre"] for e in db.listar_ejercicios(conexion) if e["suma_peso_corporal"]}
     assert con_pc == {"Pull-up", "Fondos en paralelas"}
+
+# ---------- Fase 2: videos de técnica ----------
+
+def test_cada_ejercicio_tiene_video_de_youtube():
+    nombres = {e["nombre"] for e in EJERCICIOS}
+    assert set(VIDEOS) == nombres  # ni faltan ni hay nombres mal escritos
+    for link in VIDEOS.values():
+        assert link.startswith("https://www.youtube.com/watch?v=")
+
+
+def test_el_video_llega_a_la_base(conexion):
+    cargar_configuracion(conexion)
+    banca = next(e for e in db.listar_ejercicios(conexion) if e["nombre"] == "Press de banca")
+    assert banca["video"] == VIDEOS["Press de banca"]

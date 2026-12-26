@@ -34,7 +34,8 @@ CREATE TABLE IF NOT EXISTS ejercicios (
     mancuernas     INTEGER NOT NULL CHECK (mancuernas IN (0, 1, 2)),
     tipo           TEXT NOT NULL CHECK (tipo IN ('compuesto', 'aislado')),
     grupo          TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core')),
-    suma_peso_corporal INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1))
+    suma_peso_corporal INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1)),
+    video          TEXT
 );
 
 CREATE TABLE IF NOT EXISTS peso_corporal (
@@ -95,6 +96,7 @@ def crear_tablas(conexion: sqlite3.Connection) -> None:
 COLUMNAS_NUEVAS_EJERCICIOS = {
     "grupo": "TEXT CHECK (grupo IN ('push', 'pull', 'legs', 'core'))",  # Fase 2: filtro por día
     "suma_peso_corporal": "INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1))",  # Fase 2: 1RM
+    "video": "TEXT",  # Fase 2: link al video de técnica
 }
 
 
@@ -138,7 +140,7 @@ def guardar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
 
 def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg,
                       unidad_ingreso, mancuernas, tipo, grupo=None,
-                      suma_peso_corporal=False) -> int:
+                      suma_peso_corporal=False, video=None) -> int:
     """Crea el ejercicio, o lo actualiza si ya existe uno con ese nombre. Devuelve su id.
 
     Su rango debe quedar dentro del rango del modo.
@@ -158,19 +160,20 @@ def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
     conexion.execute(
         """INSERT INTO ejercicios (nombre, modo_id, rep_min, rep_max, incremento_kg,
                                    unidad_ingreso, mancuernas, tipo, grupo,
-                                   suma_peso_corporal)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                   suma_peso_corporal, video)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT (nombre) DO UPDATE SET
                modo_id = excluded.modo_id,
                rep_min = excluded.rep_min, rep_max = excluded.rep_max,
                incremento_kg = excluded.incremento_kg,
                mancuernas = excluded.mancuernas, tipo = excluded.tipo,
                grupo = excluded.grupo,
-               suma_peso_corporal = excluded.suma_peso_corporal""",
+               suma_peso_corporal = excluded.suma_peso_corporal,
+               video = excluded.video""",
         # unidad_ingreso NO se actualiza: la de configuracion.py es solo la inicial;
         # después manda la que elijas en la app (cambiar_unidad).
         (nombre, modo_id, rep_min, rep_max, incremento_kg,
-         unidad_ingreso, mancuernas, tipo, grupo, int(suma_peso_corporal)),
+         unidad_ingreso, mancuernas, tipo, grupo, int(suma_peso_corporal), video),
     )
     conexion.commit()
     return id_de_ejercicio(conexion, nombre)
@@ -236,11 +239,11 @@ def buscar_sesion(conexion, fecha: str) -> int | None:
 def listar_ejercicios(conexion) -> list[dict]:
     filas = conexion.execute(
         """SELECT id, nombre, rep_min, rep_max, incremento_kg, unidad_ingreso, tipo, grupo,
-                  mancuernas, suma_peso_corporal
+                  mancuernas, suma_peso_corporal, video
            FROM ejercicios ORDER BY id"""
     ).fetchall()
     columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo",
-                "mancuernas", "suma_peso_corporal"]
+                "mancuernas", "suma_peso_corporal", "video"]
     return [dict(zip(columnas, fila)) for fila in filas]
 
 

@@ -164,6 +164,8 @@ st.caption(
     f"Modo {parametros['modo']} · rango {ejercicio['rep_min']}–{ejercicio['rep_max']} · "
     f"descanso {parametros['descanso']} ({parametros['tipo']}) · Fuente: {parametros['fuente']}"
 )
+if ejercicio["video"]:  # se abre en otra pestaña (en el teléfono, en la app de YouTube)
+    st.link_button("▶️ Ver técnica", ejercicio["video"], width="stretch")
 
 # ---------- Formulario ----------
 # Las keys incluyen la base: así los valores de 'Real' y 'Ejemplo' no se mezclan.
