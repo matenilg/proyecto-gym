@@ -94,6 +94,21 @@ def test_una_mejora_reinicia_el_estancamiento():
     assert s.accion == "mantener"
 
 
+def test_bajar_de_peso_reinicia_el_conteo_de_estancamiento():
+    # 3 sesiones iguales con 60, después baja a 55 y repite: antes de la regla nueva
+    # contaba 4 "sin mejora" (incluida la bajada) y marcaba estancado.
+    historial = [sesion(60, [10, 9, 8])] * 3 + [sesion(55, [10, 9, 8])] * 2
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "mantener"
+
+
+def test_despues_de_bajar_puede_volver_a_estancarse():
+    # Desde la bajada (55) hay 4 sesiones seguidas sin mejora: sí es estancamiento.
+    historial = [sesion(60, [10, 9, 8])] + [sesion(55, [10, 9, 8])] * 5
+    s = sugerir_proxima_sesion(historial, CONFIG)
+    assert s.accion == "estancado"
+
+
 def test_incremento_de_mancuerna_en_lb():
     # 5 lb = 2,268 kg; los pesos se guardan en kg.
     config = ConfigEjercicio(rep_min=8, rep_max=12, incremento_kg=2.268)

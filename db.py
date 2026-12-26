@@ -61,6 +61,15 @@ def carpeta_de_datos(plataforma: str = sys.platform) -> str:
     return "/mnt" if plataforma == "emscripten" else "."
 
 
+def rutas_de_bases(plataforma: str = sys.platform) -> dict[str, str]:
+    """Bases que ofrece la app. En el teléfono solo la real: la de ejemplo confundiría en el gym."""
+    carpeta = carpeta_de_datos(plataforma)
+    rutas = {"Real": f"{carpeta}/gym.db"}
+    if plataforma != "emscripten":
+        rutas["Ejemplo"] = f"{carpeta}/ejemplo.db"
+    return rutas
+
+
 def conectar(ruta: str) -> sqlite3.Connection:
     """Abre la base y activa las llaves foráneas (SQLite las trae apagadas)."""
     conexion = sqlite3.connect(ruta)

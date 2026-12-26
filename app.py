@@ -12,12 +12,11 @@ import streamlit as st
 import db
 import respaldo
 from configuracion import cargar_configuracion
-from datos_ejemplo import RUTA_EJEMPLO, cargar_datos_ejemplo
+from datos_ejemplo import cargar_datos_ejemplo
 from progresion import resumen_sesion, sugerir_proxima_sesion
 from unidades import a_kg, desde_kg, formatear_peso
 
-CARPETA = db.carpeta_de_datos()  # "." en el PC, "/mnt" en el teléfono
-RUTAS = {"Real": os.path.join(CARPETA, "gym.db"), "Ejemplo": os.path.join(CARPETA, RUTA_EJEMPLO)}
+RUTAS = db.rutas_de_bases()  # en el teléfono solo "Real" (en /mnt); en el PC también "Ejemplo"
 OPCIONES_RIR = [0, 1, 2, 3, 4]  # 4 significa "4 o más"
 ESTILO_ACCION = {  # cómo se muestra cada sugerencia: (función de Streamlit, ícono)
     "subir": (st.success, "⬆️"),
@@ -29,7 +28,10 @@ ESTILO_ACCION = {  # cómo se muestra cada sugerencia: (función de Streamlit, �
 st.set_page_config(page_title="Gym", page_icon="🏋️", layout="centered")
 
 # ---------- Base de datos ----------
-base = st.sidebar.radio("Base de datos", list(RUTAS), help="Ejemplo = datos inventados para probar.")
+if len(RUTAS) > 1:
+    base = st.sidebar.radio("Base de datos", list(RUTAS), help="Ejemplo = datos inventados para probar.")
+else:
+    base = "Real"
 ruta = RUTAS[base]
 es_nueva = not os.path.exists(ruta)
 conexion = db.conectar(ruta)
@@ -129,7 +131,12 @@ elif sugerencia:
     peso_inicial_kg = sugerencia.peso_kg
 else:
     peso_inicial_kg = ultima.peso_kg if ultima else 0.0
-reps_iniciales = ultima.repeticiones if ultima else ejercicio["rep_min"]
+if hoy:
+    reps_iniciales = hoy[-1][1].repeticiones
+elif ultima and not (sugerencia and sugerencia.accion == "subir"):
+    reps_iniciales = ultima.repeticiones
+else:  # primera vez, o recién se sube de peso: se parte desde el mínimo del rango
+    reps_iniciales = ejercicio["rep_min"]
 rir_inicial = ultima.rir if ultima else 2
 
 col_peso, col_reps = st.columns(2)

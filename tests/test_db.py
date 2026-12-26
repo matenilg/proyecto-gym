@@ -182,3 +182,7 @@ def test_parametros_del_modo_segun_tipo(conexion, modo_id, banca_id):
 def test_carpeta_de_datos():
     assert db.carpeta_de_datos("emscripten") == "/mnt"  # teléfono (stlite)
     assert db.carpeta_de_datos("win32") == "."           # PC
+
+def test_rutas_de_bases_en_pc_y_telefono():
+    assert db.rutas_de_bases("win32") == {"Real": "./gym.db", "Ejemplo": "./ejemplo.db"}
+    assert db.rutas_de_bases("emscripten") == {"Real": "/mnt/gym.db"}  # sin "Ejemplo"

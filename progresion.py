@@ -83,8 +83,20 @@ def hubo_mejora(anterior: Sesion, actual: Sesion) -> bool:
     return False
 
 
+def desde_la_ultima_bajada(historial: list[Sesion]) -> list[Sesion]:
+    """Las sesiones desde la última vez que bajó el peso (incluida esa). Si nunca bajó, todas."""
+    for i in range(len(historial) - 1, 0, -1):
+        if peso_de_sesion(historial[i]) < peso_de_sesion(historial[i - 1]):
+            return historial[i:]
+    return historial
+
+
 def esta_estancado(historial: list[Sesion]) -> bool:
-    """True si las últimas N sesiones no mejoraron respecto a la anterior a cada una."""
+    """True si las últimas N sesiones no mejoraron respecto a la anterior a cada una.
+
+    Bajar de peso reinicia el conteo: es una decisión, no una falta de progreso.
+    """
+    historial = desde_la_ultima_bajada(historial)
     if len(historial) < SESIONES_PARA_ESTANCAMIENTO + 1:
         return False
     ultimas = historial[-(SESIONES_PARA_ESTANCAMIENTO + 1):]

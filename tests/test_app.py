@@ -91,3 +91,14 @@ def test_grafico_con_una_sola_sesion_avisa(app):
 def test_boton_de_respaldo_en_la_barra_lateral(app):
     assert not app.exception
     assert len(app.get("download_button")) == 1  # la lógica del respaldo se prueba en test_respaldo.py
+
+def test_al_subir_de_peso_las_reps_parten_del_minimo(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    # Banca: la sugerencia es subir a 65 kg; el rango es 6-10 -> se prellena con 6.
+    assert app.number_input[1].value == 6
+
+
+def test_si_no_sube_las_reps_son_las_de_la_ultima_serie(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(2).run()  # Pull over: mantener; última serie 12/11/10 -> 10
+    assert app.number_input[1].value == 10
