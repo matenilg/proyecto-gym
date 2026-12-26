@@ -42,11 +42,11 @@ Objetivo: poder usarlo en el gym y que me diga qué hacer la próxima vez.
 
 Criterio de "MVP terminado": lo uso en mis entrenamientos durante 2 semanas seguidas, sin volver a la nota del celular.
 
-### Fase 2: mejoras sobre el MVP (completa en código el 26-12-2026; faltan las confirmaciones del usuario)
+### Fase 2: mejoras sobre el MVP (completa el 26-12-2026; recomendaciones confirmadas por el usuario. Falta probarla en el teléfono antes de pasar a la Fase 3)
 
 Se eligen según lo que falte al usar el MVP, no por adelantado.
 
-- [-] Interruptor kg / lb general: SACADO de la Fase 2 (recomendación de Claude, por confirmar). El selector kg/lb por ejercicio ya cambia cómo se ingresa y cómo se ve.
+- [x] Interruptor kg / lb general, escondido en «⚙️ Opciones» (barra lateral): solo cambia cómo se MUESTRAN los pesos; cada ejercicio se sigue ingresando en su unidad. Dura mientras la app esté abierta.
 - [x] Filtro por tipo de día (Upper, Lower, Auxiliares, Todos) sobre el selector de ejercicios.
 - [x] Hora de inicio y fin de sesión, automática: cada serie guarda su hora; inicio = primera serie del día, fin = última.
 - [x] Registro del peso corporal.
@@ -123,7 +123,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Fase 2: peso corporal (registro + gráfico) y 1RM estimado por ejercicio. Total: 130 pruebas pasan.
 - [ ] Revisar los 38 videos de técnica en configuracion.py (`VIDEOS`) y cambiar los que no sirvan.
 - [x] Fase 2 completa en código: hora de la sesión, agregar ejercicios (provisional + propuesta) y fecha local en el teléfono. Total: 170 pruebas pasan.
-- [ ] Aceptar o rechazar ejercicios propuestos: pedirle a Claude «revisa las propuestas» (lee los issues abiertos de GitHub).
+- [ ] Aceptar o rechazar ejercicios propuestos: pedirle a Claude «revisa las propuestas» (lee los issues abiertos de GitHub). Solo se consideran issues abiertos por Matenilg, y la línea se revisa antes de pegarla (el repositorio es público: cualquiera podría abrir uno).
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
@@ -182,6 +182,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Agregar ejercicios (opción C, elegida por el usuario): desde la app se crean PROVISIONALES (columna `provisional`, marca 🆕) y se usan al tiro. «Proponer» abre un issue de GitHub ya escrito (sin claves en la página). Aceptar = pegar la línea en configuracion.py: como se guarda por nombre, el provisional pasa a oficial y conserva sus series. Rechazar = cerrar el issue y borrarlo en la app (borra también sus series, con confirmación). El incremento sale del equipo elegido (barra, mancuernas, polea/máquina, lastre).
 - Hora de la sesión: cada serie guarda 'HH:MM' local solo si es del día de hoy (no al completar días pasados ni al importar notas). Se muestra «⏱️ Sesión: 18:05 – 19:17 · 1 h 12 min».
 - Fecha y hora local: en el teléfono Python corre con reloj UTC; se usa el desfase del navegador (`st.context.timezone_offset`). Sin esto, después de las 21:00 en Chile la fecha por defecto sería la de mañana.
+- Issues de GitHub públicos: aceptado por el usuario. Riesgo bajo (solo nombres de ejercicios). Resguardo: Claude solo considera issues de Matenilg y nunca pega código de un issue sin revisarlo.
+- Incrementos: siguen en configuracion.py (una línea por equipo), no se editan desde la app.
 - Migraciones: `db.migrar` agrega columnas nuevas a bases existentes (`ALTER TABLE`) sin tocar los datos; corre siempre al abrir la app.
 - Los 8 ejercicios iniciales van primero y en su orden en `configuracion.py`: sus id (1 a 8) ya existen en bases creadas.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.

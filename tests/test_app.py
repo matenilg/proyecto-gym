@@ -244,3 +244,18 @@ def test_serie_de_un_dia_pasado_no_guarda_hora(app):
     con = db.conectar("gym.db")
     assert con.execute("SELECT hora FROM series").fetchone() == (None,)
     con.close()
+
+# ---------- Fase 2: interruptor general kg/lb (solo para mostrar) ----------
+
+def test_mostrar_en_lb_sin_cambiar_la_unidad_de_ingreso(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(1).run()  # Press de banca, se ingresa en kg
+    next(r for r in app.radio if r.label == "Mostrar pesos en").set_value("lb").run()
+    assert not app.exception
+    ultima_vez = next(m.value for m in app.markdown if m.value.startswith("**Última vez"))
+    assert "lb" in ultima_vez and "kg" not in ultima_vez
+    assert any(n.label == "Peso (kg)" for n in app.number_input)  # se sigue ingresando en kg
+    assert any("Mostrando pesos en lb" in c.value for c in app.caption)
+    con = db.conectar("ejemplo.db")
+    assert db.listar_ejercicios(con)[0]["unidad_ingreso"] == "kg"  # no se guardó nada
+    con.close()

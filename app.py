@@ -5,6 +5,7 @@ Uso en el PC:  .venv\\Scripts\\streamlit.exe run app.py
 
 import datetime
 import os
+from dataclasses import replace
 
 import pandas as pd  # viene instalado con Streamlit (no es una librería nueva)
 import streamlit as st
@@ -46,6 +47,15 @@ if base == "Ejemplo" and es_nueva:
     cargar_datos_ejemplo(conexion)
 cargar_configuracion(conexion)  # crea tablas y aplica cambios de configuracion.py
 
+
+# ---------- Opciones (barra lateral, escondidas) ----------
+# Solo cambia cómo se MUESTRAN los pesos. Cada ejercicio sigue ingresándose en su propia unidad.
+with st.sidebar.expander("⚙️ Opciones"):
+    vista_unidad = st.radio(
+        "Mostrar pesos en", ["Según el ejercicio", "kg", "lb"], key="vista_unidad",
+        help="«Según el ejercicio» usa la unidad elegida en cada ejercicio. "
+             "kg o lb fuerza esa unidad en última vez, sugerencia, series y gráficos.",
+    )
 
 # ---------- Peso corporal (barra lateral, opcional) ----------
 # Se registra cuando quieras, con su propia fecha: no es parte de la sesión.
@@ -140,6 +150,9 @@ unidad = st.segmented_control(
 )
 if unidad != ejercicio["unidad_ingreso"]:
     db.cambiar_unidad(conexion, ejercicio_id, unidad)  # se recuerda para la próxima vez
+unidad_vista = unidad if vista_unidad == "Según el ejercicio" else vista_unidad  # solo para mostrar
+if unidad_vista != unidad:
+    st.caption(f"Mostrando pesos en {unidad_vista} (⚙️ Opciones). Este ejercicio se ingresa en {unidad}.")
 
 
 def series_de_hoy():
@@ -152,16 +165,17 @@ anterior = db.ultima_sesion(conexion, ejercicio_id, antes_de=fecha_iso)
 historial = db.historial_de_ejercicio(conexion, ejercicio_id, antes_de=fecha_iso)
 sugerencia = None
 if historial:
-    sugerencia = sugerir_proxima_sesion(historial, db.config_de_ejercicio(conexion, ejercicio_id))
+    sugerencia = sugerir_proxima_sesion(  # el motivo se escribe en la unidad que se muestra
+        historial, replace(db.config_de_ejercicio(conexion, ejercicio_id), unidad=unidad_vista))
 
 if anterior:
     fecha_anterior, series_anteriores = anterior
     dia, mes = fecha_anterior[8:10], fecha_anterior[5:7]
-    st.markdown(f"**Última vez ({dia}/{mes}):** {resumen_sesion(series_anteriores, unidad)}")
+    st.markdown(f"**Última vez ({dia}/{mes}):** {resumen_sesion(series_anteriores, unidad_vista)}")
 if sugerencia:
     mostrar, icono = ESTILO_ACCION[sugerencia.accion]
     mostrar(
-        f"{icono} **{sugerencia.accion.capitalize()}: {formatear_peso(sugerencia.peso_kg, unidad)}**"
+        f"{icono} **{sugerencia.accion.capitalize()}: {formatear_peso(sugerencia.peso_kg, unidad_vista)}**"
         f"  \n{sugerencia.motivo}"
     )
 else:
@@ -230,7 +244,7 @@ if not hoy:
 else:
     for numero, (_, serie) in enumerate(hoy, start=1):
         rir_texto = "4+" if serie.rir >= 4 else serie.rir
-        st.write(f"{numero}. {formatear_peso(serie.peso_kg, unidad)} × {serie.repeticiones} · RIR {rir_texto}")
+        st.write(f"{numero}. {formatear_peso(serie.peso_kg, unidad_vista)} × {serie.repeticiones} · RIR {rir_texto}")
     if st.button("Borrar última serie", width="stretch"):
         ultima_id, _ = hoy[-1]
         db.borrar_serie(conexion, ultima_id)
@@ -243,10 +257,10 @@ with st.expander("📈 Progreso", expanded=False):
     if len(progreso) < 2:
         st.write("Se necesitan al menos 2 sesiones para ver una tendencia.")
     else:
-        columna_peso = f"Peso ({unidad})"
+        columna_peso = f"Peso ({unidad_vista})"
         tabla = pd.DataFrame({
             "Fecha": pd.to_datetime([fila["fecha"] for fila in progreso]),
-            columna_peso: [desde_kg(fila["peso_kg"], unidad) for fila in progreso],
+            columna_peso: [desde_kg(fila["peso_kg"], unidad_vista) for fila in progreso],
             "Repeticiones totales": [fila["reps_total"] for fila in progreso],
         }).set_index("Fecha")
         st.markdown(f"**{columna_peso}**")
@@ -257,9 +271,9 @@ with st.expander("📈 Progreso", expanded=False):
         # 1RM estimado (Epley, ajustado por RIR). Tercer gráfico, misma escala que el peso.
         historial_pc = db.historial_peso_corporal(conexion)
         puntos_1rm = progreso_1rm(db.sesiones_de_ejercicio(conexion, ejercicio_id), ejercicio, historial_pc)
-        columna_1rm = f"1RM estimado ({unidad})"
+        columna_1rm = f"1RM estimado ({unidad_vista})"
         if puntos_1rm:
-            tabla[columna_1rm] = [desde_kg(p["e1rm_kg"], unidad) for p in puntos_1rm]
+            tabla[columna_1rm] = [desde_kg(p["e1rm_kg"], unidad_vista) for p in puntos_1rm]
             st.markdown(f"**{columna_1rm}**")
             st.line_chart(tabla[[columna_1rm]], height=180)
             detalle = "peso corporal + lastre" if ejercicio["suma_peso_corporal"] else (
