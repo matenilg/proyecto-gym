@@ -74,3 +74,24 @@ def test_formatear_peso(kg, unidad, texto):
 def test_a_kg_y_desde_kg_ida_y_vuelta():
     assert desde_kg(a_kg(45, "lb"), "lb") == 45
     assert a_kg(60, "kg") == 60
+
+# ---------- Candidatos (no se cargan) ----------
+
+def test_hay_30_candidatos_con_nombres_unicos():
+    from configuracion import EJERCICIOS_CANDIDATOS
+    nombres = [e["nombre"] for e in EJERCICIOS + EJERCICIOS_CANDIDATOS]
+    assert len(EJERCICIOS_CANDIDATOS) == 30
+    assert len(nombres) == len(set(nombres))  # ningún nombre repetido
+
+
+def test_los_candidatos_no_se_cargan(conexion):
+    cargar_configuracion(conexion)
+    assert db.id_de_ejercicio(conexion, "Sentadilla con barra") is None
+
+
+def test_cada_candidato_es_valido_si_se_mueve(conexion, monkeypatch):
+    # Simula mover TODOS a EJERCICIOS: la base los acepta (rango dentro del modo, unidad, tipo...).
+    from configuracion import EJERCICIOS_CANDIDATOS
+    monkeypatch.setattr(configuracion, "EJERCICIOS", EJERCICIOS + EJERCICIOS_CANDIDATOS)
+    cargar_configuracion(conexion)
+    assert contar(conexion, "ejercicios") == 38

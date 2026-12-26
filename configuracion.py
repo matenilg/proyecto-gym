@@ -46,6 +46,86 @@ EJERCICIOS = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# CANDIDATOS: NO se cargan en la app. Propuestos por Claude para elegir.
+# Para usar uno: córtalo (todo el {...}) y pégalo dentro de EJERCICIOS, arriba.
+# Ojo: un ejercicio que ya se cargó NO se borra de la base al quitarlo de EJERCICIOS.
+# Revisa rango, unidad e incremento según tu gym antes de moverlo.
+# ---------------------------------------------------------------------------
+INC_BARRA = 5.0           # discos de 5 kg + un par de 2,5 kg -> salto mínimo +5 kg
+INC_MANCUERNA = lb_a_kg(5)
+INC_POLEA_MAQUINA = lb_a_kg(10)
+INC_LASTRE = 2.5
+
+EJERCICIOS_CANDIDATOS = [
+    # ----- Upper -----
+    {"nombre": "Press inclinado con mancuernas", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "compuesto"},
+    {"nombre": "Press inclinado con barra", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Press militar con barra", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Press de hombro con mancuernas", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "compuesto"},
+    {"nombre": "Press de pecho en máquina", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Fondos en paralelas", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_LASTRE,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},  # se registra solo el lastre
+    {"nombre": "Jalón al pecho", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Remo en polea sentado", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Remo con mancuerna a una mano", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 1, "tipo": "compuesto"},
+    {"nombre": "Remo en máquina con pecho apoyado", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Aperturas en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Face pull", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+
+    # ----- Lower -----
+    {"nombre": "Sentadilla con barra", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Peso muerto rumano", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Hip thrust con barra", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Prensa de piernas", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Sentadilla hack", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto"},
+    {"nombre": "Zancadas con mancuernas", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "compuesto"},
+    {"nombre": "Curl femoral sentado", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Curl femoral acostado", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Aducción de cadera en máquina", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Elevación de talones de pie", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+
+    # ----- Auxiliares (brazos, hombros, core) -----
+    {"nombre": "Curl con barra", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_BARRA,
+     "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Curl martillo", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
+    {"nombre": "Curl inclinado con mancuernas", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
+    {"nombre": "Extensión de tríceps en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Extensión de tríceps sobre la cabeza", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Elevaciones laterales con mancuernas", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
+     "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "aislado"},
+    {"nombre": "Pájaros en máquina", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+    {"nombre": "Crunch en polea", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+     "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado"},
+]
+
+
 def cargar_configuracion(conexion) -> None:
     """Crea las tablas y carga (o actualiza) el modo y los ejercicios."""
     db.crear_tablas(conexion)
