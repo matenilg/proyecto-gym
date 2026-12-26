@@ -5,7 +5,8 @@
 1. Lee `PROYECTO.md`: tiene el objetivo, el alcance de la v1, las decisiones y los pendientes.
 2. Si algo del código contradice `PROYECTO.md`, avísame antes de cambiar nada.
 3. Al terminar una tarea, actualiza los pendientes y las decisiones de `PROYECTO.md`.
-4. Al terminar una tarea, agrega una entrada en `Aprendizajes.md` (qué se hizo, el concepto detrás y cómo hacerlo yo). Ese archivo no se sube a GitHub.
+4. Si se crea, mueve o borra un archivo o carpeta, actualiza el mapa de carpetas en `README.md`.
+5. Al terminar una tarea, agrega una entrada en `Aprendizajes.md` (qué se hizo, el concepto detrás y cómo hacerlo yo). Ese archivo no se sube a GitHub.
 
 ## Sobre mí
 
