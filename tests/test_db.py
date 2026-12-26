@@ -97,3 +97,39 @@ def test_de_la_base_a_la_sugerencia(conexion, banca_id):
     sugerencia = sugerir_proxima_sesion(historial, config)
     assert sugerencia.accion == "subir"
     assert sugerencia.peso_kg == 65
+
+
+# ---------- Paso 4: funciones para la pantalla ----------
+
+def test_sesion_de_fecha_crea_una_sola_vez(conexion):
+    primera = db.sesion_de_fecha(conexion, "2026-12-26")
+    segunda = db.sesion_de_fecha(conexion, "2026-12-26")
+    assert primera == segunda
+    assert db.buscar_sesion(conexion, "2026-12-27") is None
+
+
+def test_series_de_sesion_y_borrar_la_ultima(conexion, banca_id):
+    sesion = db.sesion_de_fecha(conexion, "2026-12-26")
+    db.registrar_serie(conexion, sesion, banca_id, 60, 10, 2)
+    db.registrar_serie(conexion, sesion, banca_id, 60, 9, 1)
+
+    series = db.series_de_sesion(conexion, sesion, banca_id)
+    assert [s for _, s in series] == [Serie(60, 10, 2), Serie(60, 9, 1)]
+
+    ultima_id, _ = series[-1]
+    db.borrar_serie(conexion, ultima_id)
+    assert [s for _, s in db.series_de_sesion(conexion, sesion, banca_id)] == [Serie(60, 10, 2)]
+
+
+def test_ultima_serie(conexion, banca_id):
+    assert db.ultima_serie(conexion, banca_id) is None
+    sesion = db.sesion_de_fecha(conexion, "2026-12-26")
+    db.registrar_serie(conexion, sesion, banca_id, 60, 10, 2)
+    db.registrar_serie(conexion, sesion, banca_id, 60, 8, 1)
+    assert db.ultima_serie(conexion, banca_id) == Serie(60, 8, 1)
+
+
+def test_listar_ejercicios(conexion, banca_id):
+    (ejercicio,) = db.listar_ejercicios(conexion)
+    assert ejercicio["nombre"] == "Press banca"
+    assert ejercicio["unidad_ingreso"] == "kg"

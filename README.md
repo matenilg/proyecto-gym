@@ -8,6 +8,7 @@ Hecho con Python, SQLite y Streamlit. En el teléfono corre con [stlite](https:/
 
 ```
 Proyecto-Gym/
+├── app.py                 La pantalla (Streamlit). Solo interfaz: llama a db.py y unidades.py.
 ├── progresion.py          Regla de progresión: lógica pura, sin interfaz ni base de datos.
 ├── db.py                  Base de datos SQLite: tablas, guardar y leer.
 ├── unidades.py            Conversión kg <-> lb.
@@ -17,7 +18,8 @@ Proyecto-Gym/
 │   ├── test_progresion.py   Pruebas de la regla de progresión (pytest).
 │   ├── test_db.py           Pruebas de la base de datos (usa una base en memoria).
 │   ├── test_configuracion.py Pruebas de la configuración y de kg <-> lb.
-│   └── test_datos_ejemplo.py Cada escenario de ejemplo da la sugerencia esperada.
+│   ├── test_datos_ejemplo.py Cada escenario de ejemplo da la sugerencia esperada.
+│   └── test_app.py          Prueba la pantalla sin navegador (AppTest de Streamlit).
 ├── docs/
 │   └── index.html         Página que publica GitHub Pages (por ahora, la prueba de stlite).
 │
@@ -30,6 +32,7 @@ Proyecto-Gym/
 │
 │   Solo en el PC (no se suben a GitHub):
 ├── Aprendizajes.md        Bitácora personal de lo aprendido.
+├── gym.db                 TUS DATOS REALES (se crea al usar la app con la base "Real").
 ├── ejemplo.db             Base con datos inventados (se regenera con datos_ejemplo.py).
 ├── .venv/                 Entorno virtual con Python y las librerías.
 ├── .git/                  Historial de Git.
@@ -37,11 +40,12 @@ Proyecto-Gym/
 └── .pytest_cache/         Generada por pytest. No se abre ni se edita.
 ```
 
-Próximamente (Fase 1): la app de Streamlit.
+Próximamente (Fase 1): sugerencia en pantalla, gráfico y versión para el teléfono.
 
 ## Comandos
 
 ```
+.venv\Scripts\streamlit.exe run app.py       # abrir la app en el PC (http://localhost:8501)
 .venv\Scripts\python.exe -m pytest -v        # correr las pruebas
 .venv\Scripts\python.exe datos_ejemplo.py    # regenerar ejemplo.db y ver sus sugerencias
 ```

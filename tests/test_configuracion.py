@@ -3,7 +3,7 @@ import pytest
 import configuracion
 import db
 from configuracion import EJERCICIOS, cargar_configuracion
-from unidades import kg_a_lb, lb_a_kg
+from unidades import a_kg, desde_kg, formatear_peso, kg_a_lb, lb_a_kg
 
 
 @pytest.fixture
@@ -48,3 +48,29 @@ def test_10_lb_en_kg():
 
 def test_ida_y_vuelta_lb_kg():
     assert kg_a_lb(lb_a_kg(25)) == pytest.approx(25)
+
+
+def test_recargar_no_pisa_la_unidad_elegida_en_la_app(conexion):
+    cargar_configuracion(conexion)
+    banca = db.id_de_ejercicio(conexion, "Press de banca")
+    db.cambiar_unidad(conexion, banca, "lb")  # p. ej. gym nuevo con discos en lb
+    cargar_configuracion(conexion)
+    (unidad,) = conexion.execute(
+        "SELECT unidad_ingreso FROM ejercicios WHERE id = ?", (banca,)
+    ).fetchone()
+    assert unidad == "lb"
+
+
+@pytest.mark.parametrize("kg, unidad, texto", [
+    (60.0, "kg", "60 kg"),
+    (62.5, "kg", "62,5 kg"),
+    (lb_a_kg(15), "lb", "15 lb"),
+    (lb_a_kg(27.5), "lb", "27,5 lb"),
+])
+def test_formatear_peso(kg, unidad, texto):
+    assert formatear_peso(kg, unidad) == texto
+
+
+def test_a_kg_y_desde_kg_ida_y_vuelta():
+    assert desde_kg(a_kg(45, "lb"), "lb") == 45
+    assert a_kg(60, "kg") == 60

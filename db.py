@@ -114,8 +114,9 @@ def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
                modo_id = excluded.modo_id,
                rep_min = excluded.rep_min, rep_max = excluded.rep_max,
                incremento_kg = excluded.incremento_kg,
-               unidad_ingreso = excluded.unidad_ingreso,
                mancuernas = excluded.mancuernas, tipo = excluded.tipo""",
+        # unidad_ingreso NO se actualiza: la de configuracion.py es solo la inicial;
+        # después manda la que elijas en la app (cambiar_unidad).
         (nombre, modo_id, rep_min, rep_max, incremento_kg,
          unidad_ingreso, mancuernas, tipo),
     )
@@ -127,6 +128,26 @@ def crear_sesion(conexion, fecha: str) -> int:
     cursor = conexion.execute("INSERT INTO sesiones (fecha) VALUES (?)", (fecha,))
     conexion.commit()
     return cursor.lastrowid
+
+
+def sesion_de_fecha(conexion, fecha: str) -> int:
+    """La sesión de ese día; si no existe, la crea."""
+    sesion_id = buscar_sesion(conexion, fecha)
+    if sesion_id is None:
+        sesion_id = crear_sesion(conexion, fecha)
+    return sesion_id
+
+
+def cambiar_unidad(conexion, ejercicio_id, unidad: str) -> None:
+    conexion.execute(
+        "UPDATE ejercicios SET unidad_ingreso = ? WHERE id = ?", (unidad, ejercicio_id)
+    )
+    conexion.commit()
+
+
+def borrar_serie(conexion, serie_id) -> None:
+    conexion.execute("DELETE FROM series WHERE id = ?", (serie_id,))
+    conexion.commit()
 
 
 def registrar_serie(conexion, sesion_id, ejercicio_id, peso_kg, repeticiones, rir) -> int:
@@ -151,6 +172,39 @@ def id_de_ejercicio(conexion, nombre: str) -> int | None:
         "SELECT id FROM ejercicios WHERE nombre = ?", (nombre,)
     ).fetchone()
     return fila[0] if fila else None
+
+
+def buscar_sesion(conexion, fecha: str) -> int | None:
+    fila = conexion.execute(
+        "SELECT id FROM sesiones WHERE fecha = ? ORDER BY id LIMIT 1", (fecha,)
+    ).fetchone()
+    return fila[0] if fila else None
+
+
+def listar_ejercicios(conexion) -> list[dict]:
+    filas = conexion.execute(
+        """SELECT id, nombre, rep_min, rep_max, incremento_kg, unidad_ingreso
+           FROM ejercicios ORDER BY id"""
+    ).fetchall()
+    columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso"]
+    return [dict(zip(columnas, fila)) for fila in filas]
+
+
+def series_de_sesion(conexion, sesion_id, ejercicio_id) -> list[tuple[int, Serie]]:
+    """Series de un ejercicio en una sesión, en orden. Cada una con su id (para poder borrarla)."""
+    filas = conexion.execute(
+        """SELECT id, peso_kg, repeticiones, rir FROM series
+           WHERE sesion_id = ? AND ejercicio_id = ?
+           ORDER BY orden""",
+        (sesion_id, ejercicio_id),
+    ).fetchall()
+    return [(serie_id, Serie(peso, reps, rir)) for serie_id, peso, reps, rir in filas]
+
+
+def ultima_serie(conexion, ejercicio_id) -> Serie | None:
+    """La serie más reciente del ejercicio (para prellenar el formulario)."""
+    historial = historial_de_ejercicio(conexion, ejercicio_id)
+    return historial[-1][-1] if historial else None
 
 
 def config_de_ejercicio(conexion, ejercicio_id) -> ConfigEjercicio:

@@ -114,7 +114,9 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Paso 1: función de progresión (`progresion.py`) con 14 pruebas que pasan (`tests/test_progresion.py`).
 - [x] Paso 2: base de datos (`db.py`) con tablas modos, ejercicios, sesiones y series; 10 pruebas (`tests/test_db.py`). Total: 24 pruebas pasan.
 - [x] Paso 3: `configuracion.py` (modo + 8 ejercicios reales), `datos_ejemplo.py` (escenarios inventados en `ejemplo.db`) y `unidades.py`. Total: 40 pruebas pasan.
-- [ ] Paso 4: pantalla de Streamlit para registrar series.
+- [x] Paso 4: pantalla de Streamlit para registrar series (`app.py`), con selector kg/lb por ejercicio. Total: 53 pruebas pasan.
+- [ ] Probar el paso 4 en el PC y ajustar lo incómodo.
+- [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [ ] Paso 5: el motivo de la sugerencia sale en kg aunque el ejercicio se ingrese en lb (ej. "Mantén 6,8 kg" = 15 lb). Debe mostrarse en la unidad del ejercicio.
 - [ ] Cargar la fuente real del modo hipertrofia (hoy dice "Pendiente de verificar").
 - [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
@@ -150,6 +152,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - El rango de un ejercicio debe quedar dentro del rango de su modo (se valida al agregarlo).
 - `mancuernas` por ejercicio: 0 (barra/máquina/peso corporal), 1 o 2.
 - La configuración real (modo y ejercicios) vive en `configuracion.py`, separada de los datos de ejemplo. Recargarla actualiza sin duplicar (`guardar_modo` / `guardar_ejercicio` usan `ON CONFLICT ... DO UPDATE`), así cambiar de gym es editar ese archivo.
+- Pantalla de registro: la sesión se crea sola al guardar la primera serie del día; el formulario se prellena con la última serie del ejercicio; RIR con botones 0 a 4+ (4+ se guarda como 4); botón para borrar la última serie; en la barra lateral se elige base "Real" (`gym.db`) o "Ejemplo" (`ejemplo.db`).
+- Selector kg/lb por ejercicio en la pantalla (para cambiar de gym fácil): lo elegido se recuerda en la base. La unidad de `configuracion.py` es solo la inicial; recargar la configuración no la pisa. El incremento no cambia con el selector.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
 - No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.
