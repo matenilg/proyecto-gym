@@ -109,7 +109,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [ ] Verificar fuente de cada parámetro del modo hipertrofia.
 - [ ] Registrar entrenamientos en una nota del celular desde ya, para tener datos reales (formato fijo, ej. `Banca 60x10@2, 60x9@2`).
 - [x] Paso 0: Python 3.12 y Git instalados; repositorio git, `.gitignore`, entorno virtual `.venv` y librerías (`requirements.txt`).
-- [ ] Paso 0: configurar nombre y correo en git y hacer el primer commit.
+- [x] Paso 0: git configurado como Matenilg (correo noreply de GitHub) y primer commit.
 - [ ] Paso 0: conectar el repositorio a GitHub (el usuario tiene cuenta, nunca la ha usado).
 - [ ] Prueba de stlite en el Android: guardar un dato, cerrar el navegador y verificar que sigue ahí. Si falla, alternativa: Streamlit Community Cloud + base externa.
 - [ ] Revisar incrementos al cambiarse de gym.
