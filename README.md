@@ -14,12 +14,14 @@ Proyecto-Gym/
 ├── unidades.py            Conversión kg <-> lb.
 ├── configuracion.py       Configuración REAL: modo hipertrofia y mis ejercicios.
 ├── datos_ejemplo.py       Datos INVENTADOS para probar; crea ejemplo.db.
+├── respaldo.py            Descargar y restaurar una copia de la base.
 ├── tests/
 │   ├── test_progresion.py   Pruebas de la regla de progresión (pytest).
 │   ├── test_db.py           Pruebas de la base de datos (usa una base en memoria).
 │   ├── test_configuracion.py Pruebas de la configuración y de kg <-> lb.
 │   ├── test_datos_ejemplo.py Cada escenario de ejemplo da la sugerencia esperada.
-│   └── test_app.py          Prueba la pantalla sin navegador (AppTest de Streamlit).
+│   ├── test_app.py          Prueba la pantalla sin navegador (AppTest de Streamlit).
+│   └── test_respaldo.py     Pruebas del respaldo.
 ├── docs/
 │   └── index.html         Página que publica GitHub Pages (por ahora, la prueba de stlite).
 │
@@ -34,13 +36,14 @@ Proyecto-Gym/
 ├── Aprendizajes.md        Bitácora personal de lo aprendido.
 ├── gym.db                 TUS DATOS REALES (se crea al usar la app con la base "Real").
 ├── ejemplo.db             Base con datos inventados (se regenera con datos_ejemplo.py).
+├── *.antes_de_restaurar   Copia automática de la base antes de restaurar un respaldo.
 ├── .venv/                 Entorno virtual con Python y las librerías.
 ├── .git/                  Historial de Git.
 ├── __pycache__/           Generada por Python. No se abre ni se edita.
 └── .pytest_cache/         Generada por pytest. No se abre ni se edita.
 ```
 
-Próximamente (Fase 1): sugerencia en pantalla, gráfico y versión para el teléfono.
+Próximamente (Fase 1): versión para el teléfono.
 
 ## Comandos
 

@@ -87,3 +87,7 @@ def test_grafico_con_una_sola_sesion_avisa(app):
     app.selectbox[0].set_value(8).run()  # Extensión de cuádriceps: 1 sesión
     assert not app.exception
     assert any("al menos 2 sesiones" in m.value for m in app.markdown)
+
+def test_boton_de_respaldo_en_la_barra_lateral(app):
+    assert not app.exception
+    assert len(app.get("download_button")) == 1  # la lógica del respaldo se prueba en test_respaldo.py

@@ -3,12 +3,14 @@
 Uso en el PC:  .venv\\Scripts\\streamlit.exe run app.py
 """
 
+import datetime
 import os
 
 import pandas as pd  # viene instalado con Streamlit (no es una librería nueva)
 import streamlit as st
 
 import db
+import respaldo
 from configuracion import cargar_configuracion
 from datos_ejemplo import RUTA_EJEMPLO, cargar_datos_ejemplo
 from progresion import resumen_sesion, sugerir_proxima_sesion
@@ -33,6 +35,35 @@ conexion = db.conectar(ruta)
 if base == "Ejemplo" and es_nueva:
     cargar_datos_ejemplo(conexion)
 cargar_configuracion(conexion)  # crea tablas y aplica cambios de configuracion.py
+
+# ---------- Respaldo (barra lateral) ----------
+if "mensaje" in st.session_state:  # aviso que viene de antes de un st.rerun()
+    st.toast(st.session_state.pop("mensaje"))
+
+with st.sidebar:
+    st.divider()
+    st.subheader("Respaldo")
+    st.download_button(
+        "⬇️ Descargar respaldo", data=respaldo.exportar(ruta),
+        file_name=respaldo.nombre_archivo(datetime.date.today().isoformat()),
+        mime="application/octet-stream", width="stretch",
+        help="Guarda una copia de esta base. Hazlo seguido: en el teléfono los datos viven solo en el navegador.",
+    )
+    # Sin filtro de extensión: en Android el selector a veces no reconoce .db. Se valida el contenido.
+    numero_subida = st.session_state.get("restauraciones", 0)
+    archivo = st.file_uploader("Restaurar desde un respaldo", key=f"subida_{numero_subida}")
+    if archivo is not None:
+        datos = archivo.getvalue()
+        if not respaldo.es_respaldo_valido(datos):
+            st.error("Ese archivo no es un respaldo de esta app.")
+        else:
+            confirmar = st.checkbox(f"Entiendo que reemplaza los datos actuales de la base {base}")
+            if st.button("Restaurar", disabled=not confirmar, width="stretch"):
+                conexion.close()  # la base debe estar cerrada antes de reemplazarla
+                respaldo.restaurar(ruta, datos)
+                st.session_state["restauraciones"] = numero_subida + 1  # limpia el selector
+                st.session_state["mensaje"] = "Respaldo restaurado ✅"
+                st.rerun()
 
 # ---------- Fecha y ejercicio ----------
 st.title("Registrar")

@@ -5,6 +5,7 @@
 *.db
 *.sqlite
 *.sqlite3
+*.antes_de_restaurar
 
 # Archivos generados por Python y pytest
 __pycache__/
