@@ -5,6 +5,7 @@ Uso en el PC:  .venv\\Scripts\\streamlit.exe run app.py
 
 import os
 
+import pandas as pd  # viene instalado con Streamlit (no es una librería nueva)
 import streamlit as st
 
 import db
@@ -135,5 +136,25 @@ else:
         ultima_id, _ = hoy[-1]
         db.borrar_serie(conexion, ultima_id)
         st.rerun()
+
+# ---------- Progreso (gráfico) ----------
+# Dos gráficos separados (no uno con dos ejes): peso y repeticiones tienen escalas distintas.
+with st.expander("📈 Progreso", expanded=False):
+    progreso = db.progreso_de_ejercicio(conexion, ejercicio_id)
+    if len(progreso) < 2:
+        st.write("Se necesitan al menos 2 sesiones para ver una tendencia.")
+    else:
+        columna_peso = f"Peso ({unidad})"
+        tabla = pd.DataFrame({
+            "Fecha": pd.to_datetime([fila["fecha"] for fila in progreso]),
+            columna_peso: [desde_kg(fila["peso_kg"], unidad) for fila in progreso],
+            "Repeticiones totales": [fila["reps_total"] for fila in progreso],
+        }).set_index("Fecha")
+        st.markdown(f"**{columna_peso}**")
+        st.line_chart(tabla[[columna_peso]], height=180)
+        st.markdown("**Repeticiones totales por sesión**")
+        st.line_chart(tabla[["Repeticiones totales"]], height=180)
+        if st.toggle("Ver como tabla", key=f"{base}_tabla_{ejercicio_id}"):
+            st.dataframe(tabla, width="stretch")
 
 conexion.close()

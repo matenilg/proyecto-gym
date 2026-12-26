@@ -115,7 +115,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Paso 2: base de datos (`db.py`) con tablas modos, ejercicios, sesiones y series; 10 pruebas (`tests/test_db.py`). Total: 24 pruebas pasan.
 - [x] Paso 3: `configuracion.py` (modo + 8 ejercicios reales), `datos_ejemplo.py` (escenarios inventados en `ejemplo.db`) y `unidades.py`. Total: 40 pruebas pasan.
 - [x] Paso 4: pantalla de Streamlit para registrar series (`app.py`), con selector kg/lb por ejercicio. Total: 53 pruebas pasan.
-- [ ] Probar el paso 4 en el PC y ajustar lo incómodo.
+- [x] Paso 6: gráfico de progreso por ejercicio (peso y repeticiones totales, dos gráficos separados) con opción de ver como tabla. Total: 65 pruebas pasan.
+- [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [x] Paso 5: sugerencia y "última vez" en la pantalla; el motivo sale en la unidad del ejercicio; se muestran descanso y fuente del modo. Total: 63 pruebas pasan.
 - [ ] Cargar la fuente real del modo hipertrofia (hoy dice "Pendiente de verificar").
@@ -157,6 +158,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - La sugerencia de un día se calcula con las sesiones ANTERIORES a esa fecha (las series que ya hiciste hoy no la cambian a mitad de entrenamiento).
 - El peso del formulario se prellena: con la última serie de hoy si ya hay; si no, con el peso sugerido.
 - Las keys de los widgets incluyen la base (Real/Ejemplo) para que sus valores no se mezclen.
+- Gráfico: dos gráficos separados (peso en la unidad del ejercicio; repeticiones totales por sesión), nunca uno con dos ejes. Aparece desde 2 sesiones. Dentro de un desplegable para no alargar la pantalla en el gym.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
 - No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.

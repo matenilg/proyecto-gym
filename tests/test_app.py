@@ -71,3 +71,19 @@ def test_sugerencia_en_libras(app):
 def test_el_peso_se_prellena_con_la_sugerencia(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
     assert app.number_input[0].value == 65  # banca: sugerencia subir a 65 kg
+
+def test_grafico_de_progreso_y_tabla(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.toggle[0].set_value(True).run()  # "Ver como tabla"
+    assert not app.exception
+    tabla = app.dataframe[0].value
+    assert len(tabla) == 5  # banca tiene 5 sesiones de ejemplo
+    assert list(tabla.columns) == ["Peso (kg)", "Repeticiones totales"]
+    assert list(tabla["Peso (kg)"]) == [60, 60, 60, 60, 60]
+
+
+def test_grafico_con_una_sola_sesion_avisa(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(8).run()  # Extensión de cuádriceps: 1 sesión
+    assert not app.exception
+    assert any("al menos 2 sesiones" in m.value for m in app.markdown)
