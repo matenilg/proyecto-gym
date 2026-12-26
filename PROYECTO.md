@@ -110,7 +110,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [ ] Registrar entrenamientos en una nota del celular desde ya, para tener datos reales (formato fijo, ej. `Banca 60x10@2, 60x9@2`).
 - [x] Paso 0: Python 3.12 y Git instalados; repositorio git, `.gitignore`, entorno virtual `.venv` y librerías (`requirements.txt`).
 - [x] Paso 0: git configurado como Matenilg (correo noreply de GitHub) y primer commit.
-- [ ] Paso 0: conectar el repositorio a GitHub (el usuario tiene cuenta, nunca la ha usado).
+- [x] Paso 0: repositorio conectado a GitHub (https://github.com/matenilg/proyecto-gym, público).
 - [ ] Prueba de stlite en el Android: guardar un dato, cerrar el navegador y verificar que sigue ahí. Si falla, alternativa: Streamlit Community Cloud + base externa.
 - [ ] Revisar incrementos al cambiarse de gym.
 - [ ] Fase 2: el 1RM estimado de dominadas y fondos debe usar peso corporal + lastre.
