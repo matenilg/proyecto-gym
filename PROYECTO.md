@@ -122,7 +122,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
 - [ ] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [x] Paso 5: sugerencia y "última vez" en la pantalla; el motivo sale en la unidad del ejercicio; se muestran descanso y fuente del modo. Total: 63 pruebas pasan.
-- [ ] Verificar las 4 fuentes candidatas de `FUENTES.md` (borrador) y cargar la cita en `configuracion.py` (hoy dice "Pendiente de verificar").
+- [ ] Verificar las 4 fuentes candidatas de `FUENTES.md` (ya resumidas por Claude; falta tu revisión) y cargar la cita en `configuracion.py` (hoy dice "Pendiente de verificar").
 - [ ] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
@@ -167,6 +167,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Al subir de peso, las repeticiones del formulario parten del mínimo del rango; si no, de la última serie.
 - Bajar de peso reinicia el conteo de estancamiento (es una decisión, no falta de progreso).
 - En el teléfono no aparece la base "Ejemplo": solo la real.
+- MuscleWiki: el link por ejercicio (Fase 2) puede ser a su página, sin API. La API va en Fase 3 y tiene un problema: en stlite la clave quedaría pública en docs/index.html.
 - Ejercicios iniciales (8): Press de banca 6–10 barra +5 kg; Remo 6–10 barra +5 kg; Pull-up 6–10 lastre +2,5 kg; Sentadilla búlgara 10–12 2 mancuernas +5 lb; Pull over, Elevaciones laterales y Curl bayesiano 10–12 polea +10 lb; Extensión de cuádriceps 10–12 máquina +10 lb. Poleas y máquinas en lb.
 - Librerías: `streamlit` (interfaz) y `pytest` (pruebas), con versión fija en `requirements.txt` para que el PC y el teléfono usen las mismas.
 - No se escriben archivos de investigación por ejercicio: los datos de cada ejercicio son configuración. Solo un `FUENTES.md` con la fuente de cada parámetro del modo.
