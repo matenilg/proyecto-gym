@@ -3,7 +3,6 @@
 Uso en el PC:  .venv\\Scripts\\streamlit.exe run app.py
 """
 
-import datetime
 import os
 
 import streamlit as st
@@ -11,10 +10,17 @@ import streamlit as st
 import db
 from configuracion import cargar_configuracion
 from datos_ejemplo import RUTA_EJEMPLO, cargar_datos_ejemplo
+from progresion import resumen_sesion, sugerir_proxima_sesion
 from unidades import a_kg, desde_kg, formatear_peso
 
 RUTAS = {"Real": "gym.db", "Ejemplo": RUTA_EJEMPLO}
 OPCIONES_RIR = [0, 1, 2, 3, 4]  # 4 significa "4 o más"
+ESTILO_ACCION = {  # cómo se muestra cada sugerencia: (función de Streamlit, ícono)
+    "subir": (st.success, "⬆️"),
+    "mantener": (st.info, "➡️"),
+    "bajar": (st.warning, "⬇️"),
+    "estancado": (st.warning, "⚠️"),
+}
 
 st.set_page_config(page_title="Gym", page_icon="🏋️", layout="centered")
 
@@ -27,12 +33,13 @@ if base == "Ejemplo" and es_nueva:
     cargar_datos_ejemplo(conexion)
 cargar_configuracion(conexion)  # crea tablas y aplica cambios de configuracion.py
 
-# ---------- Formulario ----------
+# ---------- Fecha y ejercicio ----------
 st.title("Registrar")
 if base == "Ejemplo":
     st.caption("⚠️ Estás en la base de EJEMPLO.")
 
 fecha = st.date_input("Fecha", value="today", format="DD/MM/YYYY")
+fecha_iso = fecha.isoformat()
 ejercicios = {e["id"]: e for e in db.listar_ejercicios(conexion)}
 ejercicio_id = st.selectbox(
     "Ejercicio", list(ejercicios), format_func=lambda i: ejercicios[i]["nombre"]
@@ -41,52 +48,91 @@ ejercicio = ejercicios[ejercicio_id]
 
 unidad = st.segmented_control(
     "Unidad", ["kg", "lb"], default=ejercicio["unidad_ingreso"],
-    required=True, key=f"unidad_{ejercicio_id}",
+    required=True, key=f"{base}_unidad_{ejercicio_id}",
 )
 if unidad != ejercicio["unidad_ingreso"]:
     db.cambiar_unidad(conexion, ejercicio_id, unidad)  # se recuerda para la próxima vez
 
-# Valores iniciales: los de la última serie de este ejercicio.
+
+def series_de_hoy():
+    sesion_id = db.buscar_sesion(conexion, fecha_iso)
+    return db.series_de_sesion(conexion, sesion_id, ejercicio_id) if sesion_id else []
+
+
+# ---------- Última vez y sugerencia (con sesiones ANTERIORES a esta fecha) ----------
+anterior = db.ultima_sesion(conexion, ejercicio_id, antes_de=fecha_iso)
+historial = db.historial_de_ejercicio(conexion, ejercicio_id, antes_de=fecha_iso)
+sugerencia = None
+if historial:
+    sugerencia = sugerir_proxima_sesion(historial, db.config_de_ejercicio(conexion, ejercicio_id))
+
+if anterior:
+    fecha_anterior, series_anteriores = anterior
+    dia, mes = fecha_anterior[8:10], fecha_anterior[5:7]
+    st.markdown(f"**Última vez ({dia}/{mes}):** {resumen_sesion(series_anteriores, unidad)}")
+if sugerencia:
+    mostrar, icono = ESTILO_ACCION[sugerencia.accion]
+    mostrar(
+        f"{icono} **{sugerencia.accion.capitalize()}: {formatear_peso(sugerencia.peso_kg, unidad)}**"
+        f"  \n{sugerencia.motivo}"
+    )
+else:
+    st.info("Primera vez con este ejercicio: registra tus series y desde la próxima sesión habrá sugerencia.")
+
+parametros = db.parametros_del_modo(conexion, ejercicio_id)
+st.caption(
+    f"Modo {parametros['modo']} · rango {ejercicio['rep_min']}–{ejercicio['rep_max']} · "
+    f"descanso {parametros['descanso']} ({parametros['tipo']}) · Fuente: {parametros['fuente']}"
+)
+
+# ---------- Formulario ----------
+# Las keys incluyen la base: así los valores de 'Real' y 'Ejemplo' no se mezclan.
+# Valores iniciales: si ya hay series hoy, la última de hoy; si no, el peso sugerido.
+hoy = series_de_hoy()
 ultima = db.ultima_serie(conexion, ejercicio_id)
-peso_inicial = desde_kg(ultima.peso_kg, unidad) if ultima else 0.0
+if hoy:
+    peso_inicial_kg = hoy[-1][1].peso_kg
+elif sugerencia:
+    peso_inicial_kg = sugerencia.peso_kg
+else:
+    peso_inicial_kg = ultima.peso_kg if ultima else 0.0
 reps_iniciales = ultima.repeticiones if ultima else ejercicio["rep_min"]
 rir_inicial = ultima.rir if ultima else 2
 
 col_peso, col_reps = st.columns(2)
 with col_peso:
     peso = st.number_input(
-        f"Peso ({unidad})", min_value=0.0, value=float(peso_inicial),
+        f"Peso ({unidad})", min_value=0.0, value=float(desde_kg(peso_inicial_kg, unidad)),
         step=desde_kg(ejercicio["incremento_kg"], unidad), format="%g",
-        key=f"peso_{ejercicio_id}_{unidad}",
+        key=f"{base}_peso_{ejercicio_id}_{unidad}",
     )
 with col_reps:
     repeticiones = st.number_input(
         "Repeticiones", min_value=1, max_value=50, value=reps_iniciales, step=1,
-        key=f"reps_{ejercicio_id}",
+        key=f"{base}_reps_{ejercicio_id}",
     )
 rir = st.segmented_control(
     "RIR (repeticiones en reserva)", OPCIONES_RIR, default=rir_inicial, required=True,
-    format_func=lambda x: "4+" if x == 4 else str(x), key=f"rir_{ejercicio_id}",
+    format_func=lambda x: "4+" if x == 4 else str(x), key=f"{base}_rir_{ejercicio_id}",
 )
 
 if st.button("Guardar serie", type="primary", width="stretch"):
-    sesion_id = db.sesion_de_fecha(conexion, fecha.isoformat())
+    sesion_id = db.sesion_de_fecha(conexion, fecha_iso)
     db.registrar_serie(conexion, sesion_id, ejercicio_id, a_kg(peso, unidad), repeticiones, rir)
     st.toast("Serie guardada ✅")
 
 # ---------- Series de hoy ----------
 st.subheader(f"{fecha:%d/%m} · {ejercicio['nombre']}")
-sesion_id = db.buscar_sesion(conexion, fecha.isoformat())
-series = db.series_de_sesion(conexion, sesion_id, ejercicio_id) if sesion_id else []
+hoy = series_de_hoy()  # se vuelve a leer: puede haber una serie recién guardada
 
-if not series:
+if not hoy:
     st.write("Aún no hay series de este ejercicio en esta fecha.")
 else:
-    for numero, (_, serie) in enumerate(series, start=1):
+    for numero, (_, serie) in enumerate(hoy, start=1):
         rir_texto = "4+" if serie.rir >= 4 else serie.rir
         st.write(f"{numero}. {formatear_peso(serie.peso_kg, unidad)} × {serie.repeticiones} · RIR {rir_texto}")
     if st.button("Borrar última serie", width="stretch"):
-        ultima_id, _ = series[-1]
+        ultima_id, _ = hoy[-1]
         db.borrar_serie(conexion, ultima_id)
         st.rerun()
 

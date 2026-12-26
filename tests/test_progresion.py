@@ -1,6 +1,7 @@
 import pytest
 
-from progresion import ConfigEjercicio, Serie, sugerir_proxima_sesion
+from progresion import ConfigEjercicio, Serie, resumen_sesion, sugerir_proxima_sesion
+from unidades import lb_a_kg
 
 # Ejercicio de ejemplo: rango 8–12, sube de 2,5 en 2,5 kg.
 CONFIG = ConfigEjercicio(rep_min=8, rep_max=12, incremento_kg=2.5)
@@ -98,6 +99,23 @@ def test_incremento_de_mancuerna_en_lb():
     config = ConfigEjercicio(rep_min=8, rep_max=12, incremento_kg=2.268)
     s = sugerir_proxima_sesion([sesion(11.34, [12, 12, 12])], config)
     assert s.peso_kg == pytest.approx(13.61, abs=0.01)
+
+
+def test_motivo_en_la_unidad_del_ejercicio():
+    # Polea en lb: 15 lb guardadas en kg, incremento de 10 lb.
+    config = ConfigEjercicio(rep_min=10, rep_max=12, incremento_kg=lb_a_kg(10), unidad="lb")
+    s = sugerir_proxima_sesion([sesion(lb_a_kg(15), [12, 12, 12])], config)
+    assert s.accion == "subir"
+    assert "Sube 10 lb" in s.motivo
+    assert "kg" not in s.motivo
+    assert s.peso_kg == pytest.approx(lb_a_kg(25), abs=0.01)  # se sigue guardando en kg
+
+
+def test_resumen_sesion():
+    ultima = [Serie(60, 10, 2), Serie(60, 9, 2), Serie(60, 8, 4)]
+    assert resumen_sesion(ultima) == "60 kg × 10/9/8 · RIR 2/2/4+"
+    assert resumen_sesion(sesion(lb_a_kg(15), [12, 11])) == "6,8 kg × 12/11 · RIR 2/2"
+    assert resumen_sesion(sesion(lb_a_kg(15), [12, 11]), "lb") == "15 lb × 12/11 · RIR 2/2"
 
 
 def test_sin_historial_da_error():

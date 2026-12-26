@@ -133,3 +133,48 @@ def test_listar_ejercicios(conexion, banca_id):
     (ejercicio,) = db.listar_ejercicios(conexion)
     assert ejercicio["nombre"] == "Press banca"
     assert ejercicio["unidad_ingreso"] == "kg"
+
+# ---------- Paso 5 y 6: sugerencia, última vez y progreso ----------
+
+def _dos_sesiones(conexion, banca_id):
+    vieja = db.crear_sesion(conexion, "2026-12-22")
+    db.registrar_serie(conexion, vieja, banca_id, 60, 12, 2)
+    db.registrar_serie(conexion, vieja, banca_id, 60, 11, 2)
+    hoy = db.crear_sesion(conexion, "2026-12-26")
+    db.registrar_serie(conexion, hoy, banca_id, 65, 8, 2)
+
+
+def test_historial_antes_de_una_fecha_excluye_esa_fecha(conexion, banca_id):
+    _dos_sesiones(conexion, banca_id)
+    assert db.historial_de_ejercicio(conexion, banca_id, antes_de="2026-12-26") == [
+        [Serie(60, 12, 2), Serie(60, 11, 2)]
+    ]
+    assert len(db.historial_de_ejercicio(conexion, banca_id)) == 2
+
+
+def test_ultima_sesion_con_fecha(conexion, banca_id):
+    assert db.ultima_sesion(conexion, banca_id) is None
+    _dos_sesiones(conexion, banca_id)
+    assert db.ultima_sesion(conexion, banca_id) == ("2026-12-26", [Serie(65, 8, 2)])
+    fecha, _ = db.ultima_sesion(conexion, banca_id, antes_de="2026-12-26")
+    assert fecha == "2026-12-22"
+
+
+def test_progreso_una_fila_por_sesion(conexion, banca_id):
+    _dos_sesiones(conexion, banca_id)
+    assert db.progreso_de_ejercicio(conexion, banca_id) == [
+        {"fecha": "2026-12-22", "peso_kg": 60, "reps_total": 23, "reps_max": 12},
+        {"fecha": "2026-12-26", "peso_kg": 65, "reps_total": 8, "reps_max": 8},
+    ]
+
+
+def test_config_trae_la_unidad(conexion, modo_id):
+    curl = db.guardar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "lb", 2, "aislado")
+    assert db.config_de_ejercicio(conexion, curl).unidad == "lb"
+
+
+def test_parametros_del_modo_segun_tipo(conexion, modo_id, banca_id):
+    curl = db.guardar_ejercicio(conexion, "Curl", modo_id, 8, 12, 2.268, "lb", 2, "aislado")
+    assert db.parametros_del_modo(conexion, banca_id)["descanso"] == "2 a 3 min"
+    assert db.parametros_del_modo(conexion, curl)["descanso"] == "1 a 2 min"
+    assert db.parametros_del_modo(conexion, curl)["fuente"] == "Pendiente de verificar"

@@ -6,6 +6,8 @@ Todos los pesos están en kg.
 
 from dataclasses import dataclass
 
+from unidades import formatear_peso
+
 SESIONES_PARA_ESTANCAMIENTO = 4
 
 
@@ -22,6 +24,7 @@ class ConfigEjercicio:
     rep_max: int
     incremento_kg: float
     rir_min: int = 1  # RIR mínimo para subir de peso (RIR 4+ también sube: peso liviano)
+    unidad: str = "kg"  # solo para escribir el motivo; los cálculos son siempre en kg
 
 
 @dataclass
@@ -37,10 +40,6 @@ Sesion = list[Serie]
 
 # ---------- Funciones de apoyo ----------
 
-def formatear_kg(peso: float) -> str:
-    """2.5 -> '2,5 kg'; 60.0 -> '60 kg'."""
-    return f"{round(peso, 2):g}".replace(".", ",") + " kg"
-
 
 def peso_de_sesion(sesion: Sesion) -> float:
     # Se asume el mismo peso en todas las series; si no, manda el más alto.
@@ -50,6 +49,13 @@ def peso_de_sesion(sesion: Sesion) -> float:
 def repeticiones_texto(sesion: Sesion) -> str:
     """[12, 11, 10] -> '12/11/10'."""
     return "/".join(str(serie.repeticiones) for serie in sesion)
+
+
+def resumen_sesion(sesion: Sesion, unidad: str = "kg") -> str:
+    """'60 kg × 10/9/8 · RIR 2/2/1' (el RIR 4 se muestra como 4+)."""
+    rirs = "/".join("4+" if serie.rir >= 4 else str(serie.rir) for serie in sesion)
+    peso = formatear_peso(peso_de_sesion(sesion), unidad)
+    return f"{peso} × {repeticiones_texto(sesion)} · RIR {rirs}"
 
 
 def total_repeticiones(sesion: Sesion) -> int:
@@ -111,13 +117,16 @@ def sugerir_proxima_sesion(historial: list[Sesion],
     reps = repeticiones_texto(ultima)
     rango = f"rango {config.rep_min}–{config.rep_max}"
 
+    def fmt(peso_kg: float) -> str:  # peso en la unidad del ejercicio, para el motivo
+        return formatear_peso(peso_kg, config.unidad)
+
     # Regla 1: tope del rango en todas las series, sin llegar al fallo -> subir.
     if todas_en_el_tope(ultima, config):
         if all(serie.rir >= config.rir_min for serie in ultima):
             nuevo_peso = round(peso + config.incremento_kg, 2)
             return Sugerencia(
                 "subir", nuevo_peso,
-                f"Sube {formatear_kg(config.incremento_kg)}: hiciste {reps} "
+                f"Sube {fmt(config.incremento_kg)}: hiciste {reps} "
                 f"con al menos {config.rir_min} RIR en cada serie ({rango}).",
             )
 
@@ -130,12 +139,12 @@ def sugerir_proxima_sesion(historial: list[Sesion],
             peso_bajo = peso_previo_menor(historial, peso, config)
             return Sugerencia(
                 "bajar", peso_bajo,
-                f"Vuelve a {formatear_kg(peso_bajo)}: dos sesiones seguidas "
-                f"bajo el mínimo con {formatear_kg(peso)} (última: {reps}, {rango}).",
+                f"Vuelve a {fmt(peso_bajo)}: dos sesiones seguidas "
+                f"bajo el mínimo con {fmt(peso)} (última: {reps}, {rango}).",
             )
         return Sugerencia(
             "mantener", peso,
-            f"Mantén {formatear_kg(peso)} una sesión más: hiciste {reps}, "
+            f"Mantén {fmt(peso)} una sesión más: hiciste {reps}, "
             f"la primera serie quedó bajo el mínimo del {rango}. Si se repite, toca bajar.",
         )
 
@@ -151,13 +160,13 @@ def sugerir_proxima_sesion(historial: list[Sesion],
     if todas_en_el_tope(ultima, config):
         return Sugerencia(
             "mantener", peso,
-            f"Mantén {formatear_kg(peso)}: llegaste al tope ({reps}) pero al fallo. "
+            f"Mantén {fmt(peso)}: llegaste al tope ({reps}) pero al fallo. "
             f"Sube cuando lo logres con al menos {config.rir_min} RIR.",
         )
 
     # Regla 2: dentro del rango -> mantener y sumar repeticiones.
     return Sugerencia(
         "mantener", peso,
-        f"Mantén {formatear_kg(peso)} e intenta sumar repeticiones: "
+        f"Mantén {fmt(peso)} e intenta sumar repeticiones: "
         f"hiciste {reps} ({rango}).",
     )

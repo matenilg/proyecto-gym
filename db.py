@@ -210,7 +210,7 @@ def ultima_serie(conexion, ejercicio_id) -> Serie | None:
 def config_de_ejercicio(conexion, ejercicio_id) -> ConfigEjercicio:
     """La configuración que necesita la regla de progresión."""
     fila = conexion.execute(
-        """SELECT e.rep_min, e.rep_max, e.incremento_kg, m.rir_min
+        """SELECT e.rep_min, e.rep_max, e.incremento_kg, m.rir_min, e.unidad_ingreso
            FROM ejercicios AS e
            JOIN modos AS m ON m.id = e.modo_id
            WHERE e.id = ?""",
@@ -218,30 +218,73 @@ def config_de_ejercicio(conexion, ejercicio_id) -> ConfigEjercicio:
     ).fetchone()
     if fila is None:
         raise ValueError(f"No existe el ejercicio con id {ejercicio_id}.")
-    rep_min, rep_max, incremento_kg, rir_min = fila
-    return ConfigEjercicio(rep_min, rep_max, incremento_kg, rir_min)
+    rep_min, rep_max, incremento_kg, rir_min, unidad = fila
+    return ConfigEjercicio(rep_min, rep_max, incremento_kg, rir_min, unidad)
 
 
-def historial_de_ejercicio(conexion, ejercicio_id) -> list[Sesion]:
+def parametros_del_modo(conexion, ejercicio_id) -> dict:
+    """Descanso sugerido (según compuesto/aislado) y fuente del modo del ejercicio."""
+    fila = conexion.execute(
+        """SELECT m.nombre, e.tipo, m.descanso_compuesto, m.descanso_aislado, m.fuente
+           FROM ejercicios AS e
+           JOIN modos AS m ON m.id = e.modo_id
+           WHERE e.id = ?""",
+        (ejercicio_id,),
+    ).fetchone()
+    modo, tipo, descanso_compuesto, descanso_aislado, fuente = fila
+    descanso = descanso_compuesto if tipo == "compuesto" else descanso_aislado
+    return {"modo": modo, "tipo": tipo, "descanso": descanso, "fuente": fuente}
+
+
+def _sesiones_con_fecha(conexion, ejercicio_id, antes_de: str | None) -> list[tuple[str, Sesion]]:
+    """Base común: [(fecha, [Serie, ...]), ...] de la más antigua a la más reciente.
+
+    antes_de='AAAA-MM-DD' deja fuera esa fecha y las posteriores.
+    """
+    consulta = """SELECT s.sesion_id, se.fecha, s.peso_kg, s.repeticiones, s.rir
+                  FROM series AS s
+                  JOIN sesiones AS se ON se.id = s.sesion_id
+                  WHERE s.ejercicio_id = ?"""
+    parametros = [ejercicio_id]
+    if antes_de is not None:
+        consulta += " AND se.fecha < ?"
+        parametros.append(antes_de)
+    consulta += " ORDER BY se.fecha, se.id, s.orden"
+
+    resultado: list[tuple[str, Sesion]] = []
+    sesion_actual = None
+    for sesion_id, fecha, peso_kg, repeticiones, rir in conexion.execute(consulta, parametros):
+        if sesion_id != sesion_actual:  # empieza una sesión nueva
+            resultado.append((fecha, []))
+            sesion_actual = sesion_id
+        resultado[-1][1].append(Serie(peso_kg, repeticiones, rir))
+    return resultado
+
+
+def historial_de_ejercicio(conexion, ejercicio_id, antes_de: str | None = None) -> list[Sesion]:
     """Sesiones de un ejercicio, de la más antigua a la más reciente.
 
     Devuelve el formato que recibe sugerir_proxima_sesion: una lista de sesiones,
-    y cada sesión es una lista de Serie.
+    y cada sesión es una lista de Serie. Con antes_de, solo las anteriores a esa fecha
+    (para sugerir lo de hoy sin contar las series que ya hiciste hoy).
     """
-    filas = conexion.execute(
-        """SELECT s.sesion_id, s.peso_kg, s.repeticiones, s.rir
-           FROM series AS s
-           JOIN sesiones AS se ON se.id = s.sesion_id
-           WHERE s.ejercicio_id = ?
-           ORDER BY se.fecha, se.id, s.orden""",
-        (ejercicio_id,),
-    ).fetchall()
+    return [series for _, series in _sesiones_con_fecha(conexion, ejercicio_id, antes_de)]
 
-    historial: list[Sesion] = []
-    sesion_actual = None
-    for sesion_id, peso_kg, repeticiones, rir in filas:
-        if sesion_id != sesion_actual:  # empieza una sesión nueva
-            historial.append([])
-            sesion_actual = sesion_id
-        historial[-1].append(Serie(peso_kg, repeticiones, rir))
-    return historial
+
+def ultima_sesion(conexion, ejercicio_id, antes_de: str | None = None) -> tuple[str, Sesion] | None:
+    """(fecha, series) de la sesión más reciente del ejercicio, o None si no hay."""
+    sesiones = _sesiones_con_fecha(conexion, ejercicio_id, antes_de)
+    return sesiones[-1] if sesiones else None
+
+
+def progreso_de_ejercicio(conexion, ejercicio_id) -> list[dict]:
+    """Una fila por sesión, para el gráfico: fecha, peso (kg) y repeticiones de la sesión."""
+    return [
+        {
+            "fecha": fecha,
+            "peso_kg": max(serie.peso_kg for serie in series),
+            "reps_total": sum(serie.repeticiones for serie in series),
+            "reps_max": max(serie.repeticiones for serie in series),
+        }
+        for fecha, series in _sesiones_con_fecha(conexion, ejercicio_id, None)
+    ]

@@ -50,3 +50,24 @@ def test_un_ejercicio_en_lb_se_guarda_en_kg(app):
     assert not app.exception
     (peso_kg, _, _), = series_guardadas()
     assert peso_kg == pytest.approx(18.14, abs=0.01)  # 40 lb
+
+
+def test_sugerencia_en_pantalla_con_datos_de_ejemplo(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    assert not app.exception
+    # Press de banca (id 1): el escenario termina en 10/10/10 con RIR 2 -> subir a 65 kg.
+    assert "Subir: 65 kg" in app.success[0].value
+    assert "Última vez" in app.markdown[0].value
+
+
+def test_sugerencia_en_libras(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(5).run()  # Elevaciones laterales (polea, lb): tope al fallo
+    assert not app.exception
+    assert "Mantener: 15 lb" in app.info[0].value
+    assert "kg" not in app.info[0].value
+
+
+def test_el_peso_se_prellena_con_la_sugerencia(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    assert app.number_input[0].value == 65  # banca: sugerencia subir a 65 kg
