@@ -100,6 +100,7 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - Asistente con IA que responda con las fuentes del usuario.
 - Más de un usuario.
 - Sugerir el peso de las series de calentamiento.
+- App instalable en el teléfono (opción A, elegida por el usuario el 26-12-2026): manifiesto (nombre, ícono, colores) para «Instalar app» con pantalla completa, y guardado de la app en el teléfono para abrirla sin internet. Sin APK ni app nativa (B y C descartadas: mucho trabajo para casi lo mismo; la carga de ~15 s no cambia). Diseño elegido (26-12-2026), inspirado en Ornn, el dios de la forja: ícono B, martillo sobre yunque con chispas, en bronce sobre fondo de brasa (diseño propio, no arte oficial). Paleta: carbón #1C1410 (fondos), bronce #C8843E (detalles), lava #E8590C (botones y selecciones), brasa #FFD27A (brillos). Nombre: «Fornnido» (fornido + Ornn), elegido el 26-12-2026; cabe completo bajo el ícono.
 
 ## Pendientes
 

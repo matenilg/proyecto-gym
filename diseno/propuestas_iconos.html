@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Íconos: la forja</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #e9e6e2; color: #1c1410; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 28px 0 8px; }
+  p.nota { margin: 0 0 20px; color: #5a4f48; font-size: 14px; }
+  .pantallas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .telefono { border-radius: 22px; padding: 22px 14px 18px; background: linear-gradient(160deg, #3b4a6b, #1d2333); }
+  .telefono.claro { background: linear-gradient(160deg, #cfd8e6, #f3f5f9); }
+  .fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; justify-items: center; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 64px; }
+  .app span { font-size: 11px; color: #fff; text-align: center; line-height: 1.2; }
+  .claro .app span { color: #1b1b1f; }
+  .icono { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; display: block; }
+  .relleno { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .claro .relleno { background: rgba(0,0,0,.10); }
+  .opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .tarjeta { background: #fff; border-radius: 12px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+  .tarjeta svg { width: 84px; height: 84px; border-radius: 20px; flex: none; }
+  .tarjeta b { display: block; margin-bottom: 2px; }
+  .tarjeta small { color: #5a4f48; }
+  .paleta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .color { width: 120px; border-radius: 10px; overflow: hidden; background: #fff; font-size: 12px; }
+  .color div { height: 48px; }
+  .color p { margin: 6px 8px; }
+  .mock { background: #fff; border-radius: 14px; padding: 16px; max-width: 340px; }
+  .mock .ok { background: #fff1e6; border-left: 4px solid #e8590c; padding: 8px 10px; border-radius: 6px; font-size: 13px; margin-bottom: 10px; }
+  .mock button { width: 100%; border: 0; border-radius: 8px; padding: 10px; font-size: 15px; color: #fff; background: #e8590c; }
+  .mock .seg { display: flex; gap: 4px; margin-bottom: 10px; }
+  .mock .seg span { flex: 1; text-align: center; padding: 6px 0; border: 1px solid #d6cfc9; border-radius: 6px; font-size: 13px; }
+  .mock .seg span.on { border-color: #e8590c; color: #e8590c; background: #fff1e6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>La forja: íconos candidatos</h1>
+  <p class="nota">Diseños propios inspirados en el dios de la forja: cuernos de carnero, martillo, yunque y lava. Android recorta el ícono en círculo.</p>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <radialGradient id="brasa" cx="50%" cy="78%" r="70%">
+        <stop offset="0" stop-color="#7a2e0e"/><stop offset=".55" stop-color="#2a1a14"/><stop offset="1" stop-color="#140d0a"/>
+      </radialGradient>
+      <linearGradient id="bronce" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f2c27b"/><stop offset=".5" stop-color="#c8843e"/><stop offset="1" stop-color="#8a5226"/>
+      </linearGradient>
+      <linearGradient id="lava" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#ff4d00"/><stop offset=".6" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffd27a"/>
+      </linearGradient>
+
+      <!-- A: cuernos de carnero + flecha de lava (cabra + progresión) -->
+      <symbol id="a" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="url(#brasa)"/>
+        <g fill="none" stroke="url(#bronce)" stroke-width="9" stroke-linecap="round">
+          <path d="M43 40 C36 20, 12 20, 12 42 C12 60, 32 64, 34 50 C35 42, 25 40, 24 47"/>
+          <path d="M57 40 C64 20, 88 20, 88 42 C88 60, 68 64, 66 50 C65 42, 75 40, 76 47"/>
+        </g>
+        <path d="M50 82 V44 M37 57 L50 44 L63 57" fill="none" stroke="url(#lava)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <!-- B: martillo sobre yunque con chispas -->
+      <symbol id="b" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="url(#brasa)"/>
+        <path d="M18 62 H78 C78 68, 70 70, 62 70 L60 78 H70 V84 H30 V78 H40 L38 70 C28 70, 20 68, 18 62 Z" fill="url(#bronce)"/>
+        <path d="M18 62 H78" stroke="#ffd27a" stroke-width="2"/>
+        <g transform="rotate(-35 52 40)">
+          <rect x="49" y="26" width="6" height="40" rx="2" fill="#8a5226"/>
+          <rect x="38" y="18" width="28" height="14" rx="3" fill="url(#bronce)"/>
+        </g>
+        <g stroke="url(#lava)" stroke-width="3.5" stroke-linecap="round">
+          <path d="M66 54 L76 46"/><path d="M68 59 L82 56"/><path d="M62 51 L66 40"/>
+        </g>
+        <circle cx="80" cy="42" r="2.5" fill="#ffd27a"/><circle cx="72" cy="36" r="2" fill="#ff8a1f"/>
+      </symbol>
+
+      <!-- C: cabeza de carnero geométrica -->
+      <symbol id="c" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="url(#brasa)"/>
+        <g fill="none" stroke="url(#bronce)" stroke-width="8" stroke-linecap="round">
+          <path d="M40 34 C30 14, 8 22, 12 42 C15 56, 32 54, 30 44 C29 38, 22 39, 22 44"/>
+          <path d="M60 34 C70 14, 92 22, 88 42 C85 56, 68 54, 70 44 C71 38, 78 39, 78 44"/>
+        </g>
+        <path d="M36 36 H64 L60 64 L50 84 L40 64 Z" fill="url(#bronce)"/>
+        <path d="M43 50 L47 53 M57 50 L53 53" stroke="#ff6a00" stroke-width="4" stroke-linecap="round"/>
+        <path d="M44 72 H56" stroke="#5a3418" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="pantallas">
+    <div class="telefono">
+      <div class="fila">
+        <div class="app"><div class="relleno"></div><span>Fotos</span></div>
+        <div class="app"><svg class="icono"><use href="#a"/></svg><span>Fragua</span></div>
+        <div class="app"><svg class="icono"><use href="#b"/></svg><span>Yunque</span></div>
+        <div class="app"><svg class="icono"><use href="#c"/></svg><span>Hornn</span></div>
+        <div class="app"><div class="relleno"></div><span>Reloj</span></div>
+        <div class="app"><div class="relleno"></div><span>Notas</span></div>
+        <div class="app"><div class="relleno"></div><span>Chrome</span></div>
+        <div class="app"><div class="relleno"></div><span>LoL</span></div>
+      </div>
+    </div>
+    <div class="telefono claro">
+      <div class="fila">
+        <div class="app"><div class="relleno"></div><span>Fotos</span></div>
+        <div class="app"><svg class="icono"><use href="#a"/></svg><span>Fragua</span></div>
+        <div class="app"><svg class="icono"><use href="#b"/></svg><span>Yunque</span></div>
+        <div class="app"><svg class="icono"><use href="#c"/></svg><span>Hornn</span></div>
+        <div class="app"><div class="relleno"></div><span>Reloj</span></div>
+        <div class="app"><div class="relleno"></div><span>Notas</span></div>
+        <div class="app"><div class="relleno"></div><span>Chrome</span></div>
+        <div class="app"><div class="relleno"></div><span>LoL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Íconos</h2>
+  <div class="opciones">
+    <div class="tarjeta"><svg viewBox="0 0 100 100"><use href="#a"/></svg>
+      <div><b>A · Cuernos + flecha de lava</b><small>La cabra (G.O.A.T.) y la progresión en un solo símbolo.</small></div></div>
+    <div class="tarjeta"><svg viewBox="0 0 100 100"><use href="#b"/></svg>
+      <div><b>B · Martillo y yunque</b><small>La forja pura: cada sesión, un golpe más.</small></div></div>
+    <div class="tarjeta"><svg viewBox="0 0 100 100"><use href="#c"/></svg>
+      <div><b>C · Cabeza de carnero</b><small>El más «personaje». Ojos de brasa.</small></div></div>
+  </div>
+
+  <h2>Paleta para la app</h2>
+  <div class="paleta">
+    <div class="color"><div style="background:#1c1410"></div><p><b>Carbón</b><br>#1C1410 · fondos oscuros</p></div>
+    <div class="color"><div style="background:#c8843e"></div><p><b>Bronce</b><br>#C8843E · detalles</p></div>
+    <div class="color"><div style="background:#e8590c"></div><p><b>Lava</b><br>#E8590C · botones</p></div>
+    <div class="color"><div style="background:#ffd27a"></div><p><b>Brasa</b><br>#FFD27A · brillos</p></div>
+  </div>
+
+  <h2>Cómo se vería la app (aproximado)</h2>
+  <div class="mock">
+    <div class="ok">⬆️ <b>Subir: 65 kg</b><br>Todas las series en el tope del rango.</div>
+    <div class="seg"><span>0</span><span>1</span><span class="on">2</span><span>3</span><span>4+</span></div>
+    <button>Guardar serie</button>
+  </div>
+</main>
+</body>
+</html>

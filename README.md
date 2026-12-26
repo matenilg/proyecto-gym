@@ -30,6 +30,8 @@ Proyecto-Gym/
 │   ├── test_importar_notas.py Pruebas del importador de notas.
 │   ├── test_metricas.py     Pruebas del 1RM estimado y la hora de la sesión.
 │   └── test_nuevo_ejercicio.py Pruebas de agregar ejercicios.
+├── diseno/
+│   └── propuestas_iconos.html  Propuestas de ícono y paleta (elegido: B, martillo y yunque). Se abre en el navegador.
 ├── docs/
 │   └── index.html         Página que publica GitHub Pages. GENERADA por construir_web.py.
 │
