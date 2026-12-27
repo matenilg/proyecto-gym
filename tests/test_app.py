@@ -337,3 +337,21 @@ def test_guardar_serie_inicia_el_temporizador_con_el_descanso_del_modo(app):
     primer_token = app.session_state["descanso"]["token"]
     app.button[0].click().run()  # otra serie: cuenta nueva
     assert app.session_state["descanso"]["token"] != primer_token
+
+
+def test_abre_en_el_ultimo_ejercicio_que_usaste(app, tmp_path):
+    app.selectbox[0].set_value(5).run()  # cualquiera que no sea el primero de la lista
+    assert not app.exception
+    otra = AppTest.from_file(APP, default_timeout=30)  # «volver a abrir la app» (misma carpeta, mismo gym.db)
+    otra.run()
+    assert otra.selectbox[0].value == 5
+
+
+def test_si_el_filtro_esconde_el_ultimo_parte_en_el_primero(app):
+    con = db.conectar("gym.db")
+    banca = db.id_de_ejercicio(con, "Press de banca")
+    con.close()
+    app.selectbox[0].set_value(banca).run()
+    app.get("button_group")[0].set_value("Lower").run()  # la banca no está en Lower
+    assert not app.exception
+    assert app.selectbox[0].index == 0  # el primero de Lower

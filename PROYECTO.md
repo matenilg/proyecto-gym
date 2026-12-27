@@ -144,7 +144,7 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
 - [ ] Fase 3, revisar traducciones de la base grande si alguna suena rara. Se corrigen en `herramientas/generar_base_ejercicios.py` y se vuelve a generar.
 - [ ] Idea (otra fase): avisar con una notificación aunque la app esté en segundo plano (necesita permisos de notificación y el service worker).
 - [ ] Detalle: al guardar la primera serie, los botones del calentamiento siguen visibles hasta la siguiente acción.
-- [ ] Propuesta: con el orden alfabético la app abre en «Abdominal 3/4». Podría abrir en el último ejercicio que usaste (por decidir).
+- [x] La app abre en el último ejercicio que usaste (guardado en `ajustes`; si el filtro del día lo esconde, parte en el primero).
 - [ ] Revisar: los ejercicios de la base con peso corporal (abdominales, planchas) suman el peso corporal al 1RM, igual que dominadas y fondos. No afecta la progresión, solo ese gráfico.
 - [x] Revisión del 27-12-2026, corregido (aprobado por el usuario):
   - Error: el nombre del archivo de respaldo usaba la fecha en UTC (en el teléfono, después de las 21:00 salía la de mañana). Ahora usa la fecha local.

@@ -147,10 +147,20 @@ tipo_dia = st.segmented_control(
     "Día", list(GRUPOS_POR_DIA), default="Todos", required=True, key=f"{base}_tipo_dia",
 )
 visibles = filtrar_ejercicios(list(ejercicios.values()), tipo_dia)
+# Abre en el último ejercicio que usaste (se guarda en la base, como «Mostrar pesos en»).
+ids_visibles = [e["id"] for e in visibles]
+clave_selector = f"{base}_ejercicio"
+ultimo = db.leer_ajuste(conexion, "ultimo_ejercicio", "")
+if clave_selector not in st.session_state and ultimo.isdigit() and int(ultimo) in ids_visibles:
+    st.session_state[clave_selector] = int(ultimo)  # solo al abrir; después manda lo que elijas
+if st.session_state.get(clave_selector) not in ids_visibles:
+    st.session_state.pop(clave_selector, None)  # el filtro del día lo escondió: parte en el primero
 ejercicio_id = st.selectbox(
-    "Ejercicio", [e["id"] for e in visibles],
+    "Ejercicio", ids_visibles, key=clave_selector,
     format_func=lambda i: ("🆕 " if ejercicios[i]["provisional"] else "") + ejercicios[i]["nombre"],
 )
+if str(ejercicio_id) != ultimo:
+    db.guardar_ajuste(conexion, "ultimo_ejercicio", str(ejercicio_id))
 ejercicio = ejercicios[ejercicio_id]
 if ejercicio["provisional"]:
     st.caption("🆕 Provisional: lo agregaste a mano y falta aceptarlo (ver ⚙️ Opciones → Agregar ejercicio).")
