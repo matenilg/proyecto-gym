@@ -165,3 +165,13 @@ def test_nombres_raros_no_rompen_la_linea(nombre):
     assert resultado["nombre"] == nombre
     video = "https://www.youtube.com/watch?v=pLWGR3sMz2c"
     assert eval("{" + linea_video(nombre, video).strip().rstrip(",") + "}") == {nombre: video}
+
+
+def test_link_de_busqueda_de_youtube_se_acepta():
+    link = "https://m.youtube.com/results?search_query=remo+t%C3%A9cnica"
+    assert normalizar_video(link) == "https://www.youtube.com/results?search_query=remo+t%C3%A9cnica"
+
+
+def test_otra_pagina_de_youtube_no_se_acepta():
+    with pytest.raises(ValueError):
+        normalizar_video("https://www.youtube.com/feed/trending")

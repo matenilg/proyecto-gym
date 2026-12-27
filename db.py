@@ -20,7 +20,9 @@ CREATE TABLE IF NOT EXISTS modos (
     rir_max            INTEGER NOT NULL,
     descanso_compuesto TEXT NOT NULL,
     descanso_aislado   TEXT NOT NULL,
-    fuente             TEXT NOT NULL
+    fuente             TEXT NOT NULL,
+    descanso_compuesto_seg INTEGER,  -- con cuánto parte el temporizador de descanso
+    descanso_aislado_seg   INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS ejercicios (
@@ -37,7 +39,8 @@ CREATE TABLE IF NOT EXISTS ejercicios (
     suma_peso_corporal INTEGER NOT NULL DEFAULT 0 CHECK (suma_peso_corporal IN (0, 1)),
     video          TEXT,
     provisional    INTEGER NOT NULL DEFAULT 0 CHECK (provisional IN (0, 1)),  -- agregado desde la app
-    incremento_propio REAL CHECK (incremento_propio IS NULL OR incremento_propio > 0)  -- ajustado en la app
+    incremento_propio REAL CHECK (incremento_propio IS NULL OR incremento_propio > 0),  -- ajustado en la app
+    modo_propio_id INTEGER REFERENCES modos(id)  -- elegido en la app (ej. fuerza); manda sobre modo_id
 );
 
 CREATE TABLE IF NOT EXISTS ajustes (  -- preferencias de la app (ej. unidad para mostrar)
@@ -109,6 +112,11 @@ COLUMNAS_NUEVAS = {
         "provisional": "INTEGER NOT NULL DEFAULT 0 CHECK (provisional IN (0, 1))",  # agregado en la app
         # Salto ajustado en la app: tiene prioridad sobre incremento_kg (que viene de configuracion.py).
         "incremento_propio": "REAL CHECK (incremento_propio IS NULL OR incremento_propio > 0)",
+        "modo_propio_id": "INTEGER REFERENCES modos(id)",  # Fase 3: modo fuerza por ejercicio
+    },
+    "modos": {
+        "descanso_compuesto_seg": "INTEGER",  # Fase 3: temporizador de descanso
+        "descanso_aislado_seg": "INTEGER",
     },
     "series": {
         "hora": "TEXT",  # Fase 2: hora de inicio y fin de la sesión
@@ -133,20 +141,24 @@ def migrar(conexion: sqlite3.Connection) -> None:
 # ---------- Guardar ----------
 
 def guardar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
-                 descanso_compuesto, descanso_aislado, fuente) -> int:
+                 descanso_compuesto, descanso_aislado, fuente,
+                 descanso_compuesto_seg=None, descanso_aislado_seg=None) -> int:
     """Crea el modo, o lo actualiza si ya existe uno con ese nombre. Devuelve su id."""
     conexion.execute(
         """INSERT INTO modos (nombre, rep_min, rep_max, rir_min, rir_max,
-                              descanso_compuesto, descanso_aislado, fuente)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                              descanso_compuesto, descanso_aislado, fuente,
+                              descanso_compuesto_seg, descanso_aislado_seg)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT (nombre) DO UPDATE SET
                rep_min = excluded.rep_min, rep_max = excluded.rep_max,
                rir_min = excluded.rir_min, rir_max = excluded.rir_max,
                descanso_compuesto = excluded.descanso_compuesto,
                descanso_aislado = excluded.descanso_aislado,
-               fuente = excluded.fuente""",
+               fuente = excluded.fuente,
+               descanso_compuesto_seg = excluded.descanso_compuesto_seg,
+               descanso_aislado_seg = excluded.descanso_aislado_seg""",
         (nombre, rep_min, rep_max, rir_min, rir_max,
-         descanso_compuesto, descanso_aislado, fuente),
+         descanso_compuesto, descanso_aislado, fuente, descanso_compuesto_seg, descanso_aislado_seg),
     )
     conexion.commit()
     (modo_id,) = conexion.execute(
@@ -259,16 +271,24 @@ def buscar_sesion(conexion, fecha: str) -> int | None:
     return fila[0] if fila else None
 
 
+# El modo que manda: el elegido en la app (modo_propio_id) o, si no hay, el de configuracion.py.
+# Con un modo elegido en la app, el rango de reps es el de ESE modo (el del ejercicio es de hipertrofia).
+_MODO_EFECTIVO = "JOIN modos AS m ON m.id = COALESCE(e.modo_propio_id, e.modo_id)"
+_REP_MIN = "CASE WHEN e.modo_propio_id IS NULL THEN e.rep_min ELSE m.rep_min END"
+_REP_MAX = "CASE WHEN e.modo_propio_id IS NULL THEN e.rep_max ELSE m.rep_max END"
+
+
 def listar_ejercicios(conexion) -> list[dict]:
     filas = conexion.execute(
-        """SELECT id, nombre, rep_min, rep_max, COALESCE(incremento_propio, incremento_kg),
-                  unidad_ingreso, tipo, grupo, mancuernas, suma_peso_corporal, video, provisional,
-                  incremento_propio, incremento_kg
-           FROM ejercicios ORDER BY id"""
+        f"""SELECT e.id, e.nombre, {_REP_MIN}, {_REP_MAX}, COALESCE(e.incremento_propio, e.incremento_kg),
+                  e.unidad_ingreso, e.tipo, e.grupo, e.mancuernas, e.suma_peso_corporal, e.video, e.provisional,
+                  e.incremento_propio, e.incremento_kg, m.nombre, e.modo_propio_id
+           FROM ejercicios AS e {_MODO_EFECTIVO} ORDER BY e.id"""
     ).fetchall()
     columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo",
                 "mancuernas", "suma_peso_corporal", "video", "provisional",
-                "incremento_propio", "incremento_config"]  # incremento_kg = el que se usa
+                "incremento_propio", "incremento_config",  # incremento_kg = el que se usa
+                "modo", "modo_propio_id"]  # rep_min/rep_max = los del modo que manda
     return [dict(zip(columnas, fila)) for fila in filas]
 
 
@@ -292,9 +312,9 @@ def ultima_serie(conexion, ejercicio_id) -> Serie | None:
 def config_de_ejercicio(conexion, ejercicio_id) -> ConfigEjercicio:
     """La configuración que necesita la regla de progresión."""
     fila = conexion.execute(
-        """SELECT e.rep_min, e.rep_max, COALESCE(e.incremento_propio, e.incremento_kg), m.rir_min, e.unidad_ingreso
-           FROM ejercicios AS e
-           JOIN modos AS m ON m.id = e.modo_id
+        f"""SELECT {_REP_MIN}, {_REP_MAX}, COALESCE(e.incremento_propio, e.incremento_kg), m.rir_min,
+                   e.unidad_ingreso
+           FROM ejercicios AS e {_MODO_EFECTIVO}
            WHERE e.id = ?""",
         (ejercicio_id,),
     ).fetchone()
@@ -305,17 +325,19 @@ def config_de_ejercicio(conexion, ejercicio_id) -> ConfigEjercicio:
 
 
 def parametros_del_modo(conexion, ejercicio_id) -> dict:
-    """Descanso sugerido (según compuesto/aislado) y fuente del modo del ejercicio."""
+    """Descanso sugerido (según compuesto/aislado) y fuente del modo que manda en el ejercicio."""
     fila = conexion.execute(
-        """SELECT m.nombre, e.tipo, m.descanso_compuesto, m.descanso_aislado, m.fuente
-           FROM ejercicios AS e
-           JOIN modos AS m ON m.id = e.modo_id
+        f"""SELECT m.nombre, e.tipo, m.descanso_compuesto, m.descanso_aislado, m.fuente,
+                   m.descanso_compuesto_seg, m.descanso_aislado_seg
+           FROM ejercicios AS e {_MODO_EFECTIVO}
            WHERE e.id = ?""",
         (ejercicio_id,),
     ).fetchone()
-    modo, tipo, descanso_compuesto, descanso_aislado, fuente = fila
-    descanso = descanso_compuesto if tipo == "compuesto" else descanso_aislado
-    return {"modo": modo, "tipo": tipo, "descanso": descanso, "fuente": fuente}
+    modo, tipo, descanso_compuesto, descanso_aislado, fuente, seg_compuesto, seg_aislado = fila
+    compuesto = tipo == "compuesto"
+    return {"modo": modo, "tipo": tipo, "fuente": fuente,
+            "descanso": descanso_compuesto if compuesto else descanso_aislado,
+            "descanso_seg": seg_compuesto if compuesto else seg_aislado}  # None si el modo no lo trae
 
 
 def _sesiones_con_fecha(conexion, ejercicio_id, antes_de: str | None) -> list[tuple[str, Sesion]]:
@@ -448,4 +470,19 @@ def guardar_ajuste(conexion, clave: str, valor: str) -> None:
         "INSERT INTO ajustes (clave, valor) VALUES (?, ?) ON CONFLICT (clave) DO UPDATE SET valor = excluded.valor",
         (clave, valor),
     )
+    conexion.commit()
+
+
+def listar_modos(conexion) -> list[str]:
+    return [nombre for (nombre,) in conexion.execute("SELECT nombre FROM modos ORDER BY id")]
+
+
+def cambiar_modo(conexion, ejercicio_id, nombre_modo: str | None) -> None:
+    """Elige el modo del ejercicio desde la app. None (o el mismo de configuracion.py) = volver al original."""
+    modo_id = id_del_modo(conexion, nombre_modo) if nombre_modo else None
+    if nombre_modo and modo_id is None:
+        raise ValueError(f"No existe el modo «{nombre_modo}».")
+    (original,) = conexion.execute("SELECT modo_id FROM ejercicios WHERE id = ?", (ejercicio_id,)).fetchone()
+    conexion.execute("UPDATE ejercicios SET modo_propio_id = ? WHERE id = ?",
+                     (None if modo_id == original else modo_id, ejercicio_id))
     conexion.commit()

@@ -298,3 +298,14 @@ def test_ajustes_se_guardan(conexion):
     db.guardar_ajuste(conexion, "vista_unidad", "lb")
     db.guardar_ajuste(conexion, "vista_unidad", "kg")
     assert db.leer_ajuste(conexion, "vista_unidad", "x") == "kg"
+
+# ---------- Fase 3: modo por ejercicio y descanso en segundos ----------
+
+def test_migracion_agrega_modo_propio_y_descanso_en_segundos():
+    con = db.conectar(":memory:")
+    con.executescript(ESQUEMA_ANTIGUO)
+    db.crear_tablas(con)
+    fila = db.listar_ejercicios(con)[0]
+    assert fila["modo_propio_id"] is None and fila["modo"]  # sigue en su modo de siempre
+    assert db.parametros_del_modo(con, fila["id"])["descanso_seg"] is None  # hasta que se recargue el modo
+    con.close()

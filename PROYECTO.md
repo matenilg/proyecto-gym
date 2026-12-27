@@ -92,16 +92,16 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - 10, 9, 8 repeticiones en un rango de 8 a 12: debe mantener el peso.
 - 3 a 4 sesiones sin mejora: debe marcar estancamiento.
 
-### Fase 3: más adelante
+### Fase 3 (hecha en código el 27-12-2026; falta probarla en el teléfono y responder las dudas)
 
-Plan propuesto (orden, diseño y decisiones pendientes): ver `PLAN_FASE3.md`.
+Plan y diseño: ver `PLAN_FASE3.md`.
 
 Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y más de un usuario. Si se retoman, el análisis está en `PLAN_FASE3.md`.
 
-- Modo fuerza.
-- Temporizador de descanso.
-- Base de ejercicios grande.
-- Sugerir el peso de las series de calentamiento.
+- [x] Temporizador de descanso (`temporizador.py`): parte solo al guardar una serie con el mínimo del descanso del modo; −30 s / +30 s / Saltar; vibra y suena al terminar; mantiene la pantalla encendida.
+- [x] Calentamiento sugerido (`calentamiento.py`): antes de la primera serie de un compuesto, 2 series al 40 % y 80 % del peso de trabajo.
+- [x] Base de ejercicios grande (`base_ejercicios.py`): 423 ejercicios de free-exercise-db (dominio público) traducidos. Se buscan en «➕ Agregar ejercicio» y llenan el formulario, con el video (búsqueda en YouTube) incluido.
+- [x] Modo fuerza (`configuracion.py`, `MODO_FUERZA`): 3–6 reps, RIR 1–3, descanso 3–5 min. Se elige por ejercicio en ⚙️ Opciones.
 
 ## Pendientes
 
@@ -136,6 +136,14 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
 - [x] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
+- [ ] Fase 3, por probar en el teléfono:
+  - El temporizador vibra y suena al llegar a 0 (con y sin modo silencio).
+  - La pantalla no se apaga durante el descanso.
+  - Qué pasa si bloqueas el teléfono a mitad del descanso.
+- [ ] Fase 3, por revisar: fuentes 5 a 8 de `FUENTES.md` (modo fuerza y calentamiento), marcar ✔.
+- [ ] Fase 3, revisar traducciones de la base grande si alguna suena rara. Se corrigen en `herramientas/generar_base_ejercicios.py` y se vuelve a generar.
+- [ ] Idea (otra fase): avisar con una notificación aunque la app esté en segundo plano (necesita permisos de notificación y el service worker).
+- [ ] Detalle: al guardar la primera serie, el texto del calentamiento sigue visible hasta la siguiente acción.
 - [x] Revisión del 27-12-2026, corregido (aprobado por el usuario):
   - Error: el nombre del archivo de respaldo usaba la fecha en UTC (en el teléfono, después de las 21:00 salía la de mañana). Ahora usa la fecha local.
   - Error: un nombre con comillas (ej. Press "Arnold") rompía la línea de la propuesta. Ahora el texto se escapa con `json.dumps`.
@@ -151,6 +159,12 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
   - El respaldo se arma en cada ejecución de la app: se volverá lento cuando la base crezca.
 
 ## Decisiones tomadas
+
+- **Fase 3 (27-12-2026):**
+  - Temporizador en JavaScript (componente v2 de Streamlit, sin iframe), con la hora de término guardada en el teléfono. Parte en el **mínimo** del descanso del modo. Se probó en el PC y en la versión stlite.
+  - Modo por ejercicio: `modo_propio_id` elegido en la app manda sobre configuracion.py, igual que el salto. Al elegir otro modo, el rango de reps es el de ese modo.
+  - Base grande: solo equipo de gimnasio. Traducción hecha a mano, en una lista que se puede revisar. El video es un **link de búsqueda** en YouTube, no un video puntual: no se inventan links que nadie revisó.
+  - Calentamiento: solo en compuestos; la barra olímpica pesa 20 kg (supuesto).
 
 - Primer proyecto: app de gym (descartados por ahora: buscador de colegios y recomendador de builds de LoL).
 - Todo el cálculo vive dentro de la app, en Python.

@@ -1,7 +1,7 @@
 # Plan de la Fase 3 (propuesta, sin código)
 
 Borrador preparado por Claude el 27-12-2026 para revisarlo antes de empezar la Fase 3.
-**Nada de esto está implementado.** Cada punto termina con las decisiones que necesito de ti.
+**Actualización 27-12-2026: los puntos 1 a 4 ya están implementados** (ver PROYECTO.md); las decisiones de cada punto se tomaron con un supuesto razonable y quedan como dudas para el usuario. Cada punto termina con las decisiones que necesito de ti.
 La Fase 3 empieza solo cuando tú lo digas.
 
 Ya adelantado: **app instalable (Fornnido)**, hecha el 26-12-2026.

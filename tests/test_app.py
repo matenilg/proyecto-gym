@@ -7,6 +7,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import db
+from base_ejercicios import buscar
 
 APP = str(Path(__file__).parent.parent / "app.py")
 
@@ -279,3 +280,63 @@ def test_ajustar_el_salto_y_volver_al_de_configuracion(app):
     next(b for b in app.button if b.label == "Volver al de configuracion.py").click().run()
     assert db.config_de_ejercicio(con, 1).incremento_kg == 5.0
     con.close()
+
+# ---------- Fase 3 ----------
+
+def _widget_por_key(app, tipo, contiene):
+    return next(w for w in app.get(tipo) if w.key and contiene in w.key)
+
+
+def test_cambiar_a_modo_fuerza_desde_opciones(app):
+    app.selectbox[0].set_value(1).run()  # Press de banca (hipertrofia 6–10)
+    _widget_por_key(app, "button_group", "_modo_").set_value("fuerza").run()
+    assert not app.exception
+    assert any(c.value.startswith("Modo fuerza · rango 3–6 · descanso 3 a 5 min") for c in app.caption)
+    con = db.conectar("gym.db")
+    assert db.parametros_del_modo(con, 1)["modo"] == "fuerza"
+    con.close()
+
+
+def test_calentamiento_antes_de_la_primera_serie(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(1).run()  # Banca de ejemplo: sugiere subir a 65 kg
+    # 40 % de 65 = 26 -> 25 kg; 80 % = 52 -> 50 kg (múltiplos de 5 que no se pasan)
+    assert "🔥 Calentamiento: 25 kg × 6 · 50 kg × 6" in [c.value for c in app.caption]
+
+
+def test_aislados_no_muestran_calentamiento(app):
+    app.sidebar.radio[0].set_value("Ejemplo").run()
+    app.selectbox[0].set_value(2).run()  # Pull over (aislado)
+    assert not any("Calentamiento" in c.value for c in app.caption)
+
+
+def test_guardar_serie_inicia_el_temporizador_con_el_descanso_del_modo(app):
+    app.selectbox[0].set_value(1).run()  # Press de banca: compuesto, hipertrofia -> 120 s
+    assert "descanso" not in app.session_state
+    app.number_input[0].set_value(60.0)
+    app.button[0].click().run()  # Guardar serie
+    assert not app.exception
+    assert app.session_state["descanso"]["segundos"] == 120
+    primer_token = app.session_state["descanso"]["token"]
+    app.button[0].click().run()  # otra serie: cuenta nueva
+    assert app.session_state["descanso"]["token"] != primer_token
+
+
+def test_buscar_en_la_base_llena_el_formulario_con_video(app):
+    caja = _expander_agregar(app)
+    next(t for t in caja.text_input if t.label.startswith("🔎 Buscar")).input("martillo cuerda").run()
+    caja = _expander_agregar(app)
+    resultados = next(s for s in caja.selectbox if s.label.endswith("resultados"))
+    assert "Curl martillo en polea con cuerda" in resultados.options[0]  # AppTest muestra el texto
+    resultados.set_value(buscar("martillo cuerda")[0]).run()  # pero el valor es el dict del ejercicio
+    caja = _expander_agregar(app)
+    assert next(t for t in caja.text_input if t.label == "Nombre").value == "Curl martillo en polea con cuerda"
+    next(b for b in caja.button if b.label == "Agregar").click().run()
+    assert not app.exception
+    con = db.conectar("gym.db")
+    nuevo = next(e for e in db.listar_ejercicios(con) if e["nombre"] == "Curl martillo en polea con cuerda")
+    con.close()
+    assert nuevo["provisional"] == 1 and nuevo["tipo"] == "aislado" and nuevo["grupo"] == "pull"
+    assert (nuevo["rep_min"], nuevo["rep_max"]) == (10, 12) and nuevo["unidad_ingreso"] == "lb"
+    assert nuevo["video"].startswith("https://www.youtube.com/results?search_query=Curl+martillo")
+

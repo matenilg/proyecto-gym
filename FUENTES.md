@@ -52,3 +52,38 @@
 Cuando verifiques, cambiar `"fuente"` en `MODO_HIPERTROFIA` (`configuracion.py`) por algo como:
 
 > Rango: convención; la hipertrofia es similar en muchos rangos si se entrena cerca del fallo (Schoenfeld 2017). RIR: escala de Zourdos 2016; el fallo no es superior (Refalo 2023). Descanso: 3 min favorece en compuestos (Schoenfeld 2016); aislados, convención.
+
+---
+
+# Fuentes de la Fase 3 (modo fuerza y calentamiento) — PENDIENTE de tu ✔
+
+Buscadas y resumidas por Claude el 27-12-2026. Ya están cargadas en la app; revísalas igual que las de hipertrofia y marca ✔ o pide cambios.
+
+## 5. Modo fuerza: rango — Schoenfeld, Grgic, Ogborn y Krieger (2017) ☐
+- Link: https://pubmed.ncbi.nlm.nih.gov/28834797/
+- **Qué hizo:** metaanálisis de 21 estudios (al menos 6 semanas), con cargas bajas (≤60 % 1RM) vs. altas (>60 % 1RM), todas las series al fallo.
+- **Qué encontró:** con cargas altas, **más fuerza máxima (1RM)**. La hipertrofia fue similar con ambas cargas.
+- **Qué significa para la app:** respalda entrenar pesado para fuerza. El rango **3–6 reps es convención**: el estudio no fija un número.
+
+## 6. Modo fuerza: cuánto acercarse al fallo — Robinson et al. (2024) ☐
+- Link: https://rke.abertay.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/ (publicado en Sports Medicine)
+- **Qué encontró:** la cercanía al fallo **casi no cambia la ganancia de fuerza**. En cambio, sí importa para la hipertrofia.
+- **Ojo:** el RIR de los estudios fue **estimado** por los autores, y es un análisis exploratorio.
+- **Qué significa para la app:** RIR 1–3 en fuerza. No hace falta llegar al fallo.
+
+## 7. Modo fuerza: descanso — de Salles et al. (2009) ☐
+- Link: https://pubmed.ncbi.nlm.nih.gov/19691365/
+- **Qué es:** revisión sobre el descanso entre series en entrenamiento de fuerza.
+- **Qué concluye:** para fuerza máxima, **3–5 min** en ejercicios con varias articulaciones.
+- **Ojo:** un metaanálisis más reciente (Frontiers in Sports and Active Living, 2024: https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full) no encontró evidencia clara de que descansar más dé más fuerza. Por eso la app parte el temporizador en el mínimo (3 min) y deja sumar 30 s.
+- **En aislados:** "2 a 3 min" es convención.
+
+## 8. Calentamiento — Ribeiro et al. (2020) ☐
+- Link: https://pubmed.ncbi.nlm.nih.gov/32971729/
+- **Qué hizo:** 40 hombres entrenados hicieron 3 × 6 al 80 % de su máximo en sentadilla y banca, después de distintos calentamientos. Uno de ellos fue **progresivo: 6 reps al 40 % y 6 al 80 % de la carga de trabajo**.
+- **Qué encontró:** calentar con **pocas reps y poco peso no alcanza**. El calentamiento específico mejoró el rendimiento.
+- **Ojo:** una revisión de 2021 de los mismos autores dice que la carga óptima de calentamiento **todavía no está clara**.
+- **Qué significa para la app:** 2 series, al 40 % (6 reps) y al 80 % (6 reps, o el mínimo del rango si es menor, ej. 3 en fuerza). Se redondea hacia abajo a pesos que existen, y la barra sola es el mínimo.
+- **Convenciones (sin estudio detrás):**
+  - Solo en compuestos.
+  - En dominadas o fondos con lastre: una serie sin lastre × 3.

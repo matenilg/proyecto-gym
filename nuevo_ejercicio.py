@@ -53,11 +53,15 @@ def clave(nombre: str) -> str:
 def normalizar_video(texto: str) -> str | None:
     """Cualquier link de YouTube (normal, youtu.be del botón Compartir, Shorts) -> formato estándar.
 
+    Un link de búsqueda de YouTube (los de la base grande) se acepta tal cual.
+
     '' -> None (el video es opcional). Lanza ValueError si no es un link de YouTube.
     """
     texto = texto.strip()
     if not texto:
         return None
+    if re.match(r"https://(www\.|m\.)?youtube\.com/results\?search_query=\S+$", texto):
+        return texto.replace("://m.", "://www.").replace("://youtube.", "://www.youtube.")  # búsqueda (base grande)
     for forma in _FORMAS_YOUTUBE:
         coincidencia = re.search(forma, texto)
         if coincidencia:

@@ -17,9 +17,9 @@ def contar(conexion, tabla):
     return conexion.execute(f"SELECT COUNT(*) FROM {tabla}").fetchone()[0]
 
 
-def test_carga_el_modo_y_los_38_ejercicios(conexion):
+def test_carga_los_dos_modos_y_los_38_ejercicios(conexion):
     cargar_configuracion(conexion)
-    assert contar(conexion, "modos") == 1
+    assert db.listar_modos(conexion) == ["hipertrofia", "fuerza"]
     assert contar(conexion, "ejercicios") == 38
 
 
@@ -158,3 +158,53 @@ def test_salto_ajustado_en_la_app_no_lo_pisa_configuracion(conexion):
     db.cambiar_incremento(conexion, banca, 2.5)
     cargar_configuracion(conexion)  # se ejecuta cada vez que se abre la app
     assert db.config_de_ejercicio(conexion, banca).incremento_kg == 2.5
+
+# ---------- Modo fuerza (Fase 3) ----------
+
+def _banca(conexion):
+    cargar_configuracion(conexion)
+    return db.id_de_ejercicio(conexion, "Press de banca")
+
+
+def test_los_ejercicios_parten_en_hipertrofia(conexion):
+    banca = _banca(conexion)
+    assert db.parametros_del_modo(conexion, banca)["modo"] == "hipertrofia"
+    assert db.config_de_ejercicio(conexion, banca).rep_max == 10  # su rango de configuracion.py (6–10)
+
+
+def test_cambiar_a_fuerza_usa_el_rango_y_descanso_de_fuerza(conexion):
+    banca = _banca(conexion)
+    db.cambiar_modo(conexion, banca, "fuerza")
+    config = db.config_de_ejercicio(conexion, banca)
+    assert (config.rep_min, config.rep_max) == (3, 6)
+    parametros = db.parametros_del_modo(conexion, banca)
+    assert parametros["modo"] == "fuerza" and parametros["descanso_seg"] == 180
+    fila = next(e for e in db.listar_ejercicios(conexion) if e["id"] == banca)
+    assert (fila["rep_min"], fila["rep_max"], fila["modo"]) == (3, 6, "fuerza")
+
+
+def test_volver_a_hipertrofia_recupera_el_rango_propio(conexion):
+    banca = _banca(conexion)
+    db.cambiar_modo(conexion, banca, "fuerza")
+    db.cambiar_modo(conexion, banca, "hipertrofia")  # el original: se guarda como «sin elegir»
+    fila = next(e for e in db.listar_ejercicios(conexion) if e["id"] == banca)
+    assert fila["modo_propio_id"] is None and (fila["rep_min"], fila["rep_max"]) == (6, 10)
+
+
+def test_recargar_configuracion_no_pisa_el_modo_elegido(conexion):
+    banca = _banca(conexion)
+    db.cambiar_modo(conexion, banca, "fuerza")
+    cargar_configuracion(conexion)  # pasa cada vez que se abre la app
+    assert db.parametros_del_modo(conexion, banca)["modo"] == "fuerza"
+
+
+def test_modo_inexistente_da_error(conexion):
+    with pytest.raises(ValueError):
+        db.cambiar_modo(conexion, _banca(conexion), "potencia")
+
+
+def test_descanso_en_segundos_de_hipertrofia(conexion):
+    banca = _banca(conexion)
+    curl = db.id_de_ejercicio(conexion, "Curl bayesiano")
+    assert db.parametros_del_modo(conexion, banca)["descanso_seg"] == 120
+    assert db.parametros_del_modo(conexion, curl)["descanso_seg"] == 60

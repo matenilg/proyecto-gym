@@ -19,6 +19,9 @@ MODO_HIPERTROFIA = {
     "rir_max": 3,
     "descanso_compuesto": "2 a 3 min",
     "descanso_aislado": "1 a 2 min",
+    # El temporizador parte en el mínimo del rango (se ajusta con ±30 s en la pantalla).
+    "descanso_compuesto_seg": 120,
+    "descanso_aislado_seg": 60,
     # Detalle y links en FUENTES.md (revisado por el usuario el 26-12-2026).
     "fuente": (
         "Rango: convención; la hipertrofia es similar en muchos rangos si se entrena cerca "
@@ -27,6 +30,28 @@ MODO_HIPERTROFIA = {
         "en aislados, convención."
     ),
 }
+
+# Fase 3. Se elige por ejercicio en la app (⚙️ Opciones). Detalle y links en FUENTES.md
+# (PENDIENTE de revisión del usuario, igual que se hizo con hipertrofia).
+MODO_FUERZA = {
+    "nombre": "fuerza",
+    "rep_min": 3,
+    "rep_max": 6,
+    "rir_min": 1,
+    "rir_max": 3,
+    "descanso_compuesto": "3 a 5 min",
+    "descanso_aislado": "2 a 3 min",
+    "descanso_compuesto_seg": 180,
+    "descanso_aislado_seg": 120,
+    "fuente": (
+        "Rango: cargas altas (>60 % 1RM) dan más fuerza máxima que las livianas (Schoenfeld 2017); "
+        "3–6 reps es convención. RIR: entrenar más cerca del fallo casi no cambia la fuerza "
+        "(Robinson 2024), así que no hace falta llegar al fallo. Descanso: 3–5 min en compuestos "
+        "(de Salles 2009); la evidencia reciente es menos clara. En aislados, convención."
+    ),
+}
+
+MODOS = [MODO_HIPERTROFIA, MODO_FUERZA]
 
 # Incrementos del gym actual (si cambias de gym, cambia estas líneas).
 INC_BARRA = 5.0           # discos de 5 kg + un par de 2,5 kg -> salto mínimo +5 kg
@@ -213,6 +238,8 @@ def filtrar_ejercicios(ejercicios: list[dict], tipo_dia: str) -> list[dict]:
 def cargar_configuracion(conexion) -> None:
     """Crea las tablas y carga (o actualiza) el modo y los ejercicios."""
     db.crear_tablas(conexion)
-    modo_id = db.guardar_modo(conexion, **MODO_HIPERTROFIA)
+    for modo in MODOS:
+        db.guardar_modo(conexion, **modo)
+    modo_id = db.id_del_modo(conexion, MODO_HIPERTROFIA["nombre"])  # los ejercicios parten en hipertrofia
     for ejercicio in EJERCICIOS:
         db.guardar_ejercicio(conexion, modo_id=modo_id, video=VIDEOS.get(ejercicio["nombre"]), **ejercicio)

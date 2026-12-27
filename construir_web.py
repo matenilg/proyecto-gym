@@ -35,6 +35,10 @@ ARCHIVOS = [
     "metricas.py",
     "nuevo_ejercicio.py",
     "graficos.py",
+    "calentamiento.py",
+    "temporizador.py",
+    "base_ejercicios.py",
+    "base_ejercicios_datos.py",
 ]
 
 ICONOS = [  # (archivo en docs/iconos, tamaño, propósito)
