@@ -123,7 +123,11 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Probado de ida y vuelta: un respaldo hecho con la v1 entra a la v2, sobrevive a recargar, y el que descarga la v2 lo abre la v1 sin errores (5 series, peso corporal, integridad ok).
   - La página de la v2 muestra el estado de la base y los botones de respaldo. No escribe datos de prueba, porque en el teléfono serían tus datos reales.
   - Pendiente (lo hace el usuario): probar la v2 en el teléfono cuando esté publicada (paso 6).
-- [ ] 5. Pantallas. Incluye, de la lógica: `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
+- [ ] 5. Pantallas (boceto aprobado el 27-12-2026: pestañas Registrar / Progreso / Más, buscador de ejercicios, botones −/+, fechas con año).
+  - [x] Registrar con la sugerencia: filtro del día (se recuerda), buscador sin tildes, último ejercicio usado, sugerencia con «Última vez» y año, formulario −/+ (salta según el equipo), unidad kg/lb por ejercicio, RIR 0–4+, series del día, borrar la última, hora de la sesión, aviso de día atrasado. Más: «Mostrar pesos en» y respaldo.
+  - [ ] Calentamiento y temporizador de descanso.
+  - [ ] Progreso (gráficos), peso corporal, importar desde notas, ⚙️ opciones del ejercicio (salto, modo, agregar ejercicio).
+  Incluye, de la lógica: `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
 - [ ] 6. Uso sin internet y publicación en `/v2`.
 - [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
 
@@ -204,6 +208,9 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Toda la base corre dentro de un worker (OPFS solo existe ahí). `bd.ts` tiene las funciones sincrónicas, como `db.py`. La pantalla las llama con `await base.listarEjercicios()` a través de `cliente.ts`. Las pruebas usan las mismas funciones con una base en memoria en Node.
   - La app pide al navegador almacenamiento persistente para que no borre los datos si falta espacio. El respaldo sigue siendo el seguro.
   - El respaldo se llama igual que en la v1 (`gym_respaldo_AAAA-MM-DD.db`). Antes de restaurar se guarda una copia de lo que había (`fornnido.antes_de_restaurar.db`, dentro del navegador).
+  - Fechas: se guardan siempre completas (`2026-12-27`), así que nada se sobrescribe de un año a otro. Desde la v2 se muestran con año (27/12/2026) en la cabecera, en «Última vez» y en el aviso de día atrasado (pedido del usuario).
+  - Registrar: el formulario solo aparece cuando los datos son del ejercicio elegido. Así, al cambiar de ejercicio, nunca se guarda una serie en el anterior (error real que encontraron las pruebas en navegador).
+  - El filtro del día se recuerda (ajuste `tipo_dia`); en la v1 no se recordaba. Los ajustes `ultimo_ejercicio` y `vista_unidad` usan los mismos nombres y textos que la v1.
   - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
   - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.
 

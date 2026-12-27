@@ -54,11 +54,15 @@ Proyecto-Gym/
 │   │   ├── respaldo.ts    Validar un respaldo .db antes de restaurarlo.
 │   │   ├── trabajador.ts  El worker: abre la base en el almacenamiento del navegador (OPFS) y atiende pedidos.
 │   │   ├── cliente.ts     Lo que usan las pantallas: await base.listarEjercicios(), etc.
+│   │   ├── consultas.ts   Lo que necesita cada pantalla en un solo viaje al worker (datosParaRegistrar).
 │   │   └── enMemoria.ts   Base en memoria para las pruebas (nunca toca datos reales).
-│   ├── src/App.svelte     Pantalla principal (en construcción).
+│   ├── src/App.svelte     Estructura: cabecera con la fecha, pestañas abajo (Registrar, Progreso, Más).
+│   ├── src/estilos.css    Paleta y estilos comunes (carbón, bronce, lava, brasa).
+│   ├── src/pantallas/     Una pestaña por archivo: Registrar.svelte, Mas.svelte.
+│   ├── src/componentes/   Piezas reutilizables: Contador (− número +), SelectorEjercicio (lista con buscador).
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
 │   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.
-│   ├── e2e/               Pruebas en navegador (Playwright). e2e/datos/respaldo_v1.db: respaldo de prueba (datos inventados).
+│   ├── e2e/               Pruebas en navegador (Playwright); ayuda.ts: pasos comunes. datos/respaldo_v1.db: respaldo de prueba.
 │   ├── public/iconos/     Íconos de Fornnido (copia de docs/iconos).
 │   ├── index.html         Página de la v2.
 │   ├── package.json       Librerías y comandos (npm run ...). package-lock.json fija las versiones exactas.

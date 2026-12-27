@@ -1,102 +1,99 @@
-<!-- Pantalla principal de la v2. Por ahora (paso 4): estado de la base de datos y respaldo.
-     Las pantallas de registro llegan en el paso 5. No escribe datos de prueba: aquí pueden estar tus datos reales. -->
+<!-- Estructura de Fornnido v2: cabecera con la fecha, la pestaña elegida y las pestañas abajo. -->
 <script lang="ts">
 import { useRegisterSW } from "virtual:pwa-register/svelte";
 import { abrirBase, type BaseAbierta, pedirAlmacenamientoPersistente } from "./bd/cliente";
-import { nombreArchivo } from "./bd/respaldo";
-import { fechaYHoraLocal } from "./logica/metricas";
+import { fechaParaMostrar, hoy } from "./logica/fechas";
+import Mas from "./pantallas/Mas.svelte";
+import Registrar from "./pantallas/Registrar.svelte";
 
 const { needRefresh: hayVersionNueva, updateServiceWorker } = useRegisterSW();
+
+type Pestana = "registrar" | "progreso" | "mas";
+const PESTANAS: { id: Pestana; texto: string }[] = [
+  { id: "registrar", texto: "🏋️ Registrar" },
+  { id: "progreso", texto: "📈 Progreso" },
+  { id: "mas", texto: "☰ Más" },
+];
 
 // $state.raw: la conexión se guarda tal cual ($state la envolvería y escondería las funciones del worker).
 let abierta: BaseAbierta | null = $state.raw(null);
 let error = $state("");
 let persistente: boolean | null = $state(null);
-let resumen = $state({ ejercicios: 0, series: 0 });
-let mensaje = $state("");
-
-async function actualizarResumen() {
-  if (!abierta) return;
-  const [ejercicios, series] = await Promise.all([abierta.base.listarEjercicios(), abierta.base.contarSeries()]);
-  resumen = { ejercicios: ejercicios.length, series };
-}
+let pestana: Pestana = $state("registrar");
+let fecha = $state(hoy());
+let version = $state(0); // sube cuando cambian los datos desde Más (ej. restaurar): Registrar se vuelve a crear
 
 async function iniciar() {
   try {
     persistente = await pedirAlmacenamientoPersistente();
     abierta = await abrirBase();
-    await actualizarResumen();
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
 }
-
-async function descargar() {
-  if (!abierta) return;
-  const datos = await abierta.base.exportarRespaldo();
-  const enlace = document.createElement("a");
-  enlace.href = URL.createObjectURL(new Blob([datos as BlobPart], { type: "application/x-sqlite3" }));
-  enlace.download = nombreArchivo(fechaYHoraLocal(new Date()).fecha);
-  enlace.click();
-  URL.revokeObjectURL(enlace.href);
-}
-
-async function restaurar(evento: Event) {
-  const archivo = (evento.currentTarget as HTMLInputElement).files?.[0];
-  if (!abierta || !archivo) return;
-  try {
-    await abierta.base.restaurarRespaldo(new Uint8Array(await archivo.arrayBuffer()));
-    await actualizarResumen();
-    mensaje = "✅ Respaldo restaurado.";
-  } catch (e) {
-    mensaje = `❌ ${e instanceof Error ? e.message : String(e)}`;
-  }
-}
-
 iniciar();
 </script>
 
+<header>
+  <h1>🔨 Fornnido</h1>
+  <label class="fecha">
+    <span>{fecha === hoy() ? "Hoy " : ""}{fechaParaMostrar(fecha)}</span>
+    <input type="date" aria-label="Fecha" max={hoy()} value={fecha} onchange={(e) => (fecha = e.currentTarget.value || hoy())} />
+  </label>
+</header>
+
+{#if fecha !== hoy()}
+  <div class="atrasada" role="note">
+    Registrando el {fechaParaMostrar(fecha)}
+    <button type="button" class="boton-secundario" onclick={() => (fecha = hoy())}>Volver a hoy</button>
+  </div>
+{/if}
+
 <main>
-  <h1>🔨 Fornnido v2</h1>
-  <p>En construcción (Fase 4). Las pantallas para registrar llegan en el paso 5.</p>
-
   {#if error}
-    <p class="aviso" role="alert">{error}</p>
+    <p class="tarjeta error" role="alert">{error}</p>
   {:else if !abierta}
-    <p>Abriendo la base de datos…</p>
+    <p class="tenue">Abriendo…</p>
+  {:else if pestana === "registrar"}
+    {#key version}<Registrar base={abierta.base} {fecha} />{/key}
+  {:else if pestana === "progreso"}
+    <p class="tenue">📈 Los gráficos de progreso llegan en el siguiente paso.</p>
   {:else}
-    <section aria-label="Base de datos">
-      <h2>Base de datos</h2>
-      <p data-testid="resumen">{resumen.ejercicios} ejercicios · {resumen.series} series guardadas</p>
-      <p class="detalle">
-        SQLite {abierta.estado.versionSqlite} ·
-        {persistente ? "almacenamiento persistente" : "el navegador podría borrar los datos si falta espacio"}
-      </p>
-    </section>
-
-    <section aria-label="Respaldo">
-      <h2>Respaldo</h2>
-      <button onclick={descargar}>⬇️ Descargar respaldo</button>
-      <label class="boton">
-        ⬆️ Restaurar respaldo
-        <input type="file" accept=".db,application/x-sqlite3,application/octet-stream" onchange={restaurar} hidden />
-      </label>
-      {#if mensaje}<p role="status">{mensaje}</p>{/if}
-    </section>
+    <Mas {abierta} {persistente} alCambiar={() => version++} />
   {/if}
 
   {#if $hayVersionNueva}
-    <button onclick={() => updateServiceWorker(true)}>Hay una versión nueva: toca para actualizar</button>
+    <button type="button" class="boton-principal" onclick={() => updateServiceWorker(true)}>
+      Hay una versión nueva: toca para actualizar
+    </button>
   {/if}
 </main>
 
+<nav aria-label="Secciones">
+  {#each PESTANAS as p}
+    <button type="button" aria-current={pestana === p.id ? "page" : undefined} onclick={() => (pestana = p.id)}>{p.texto}</button>
+  {/each}
+</nav>
+
 <style>
-  main { max-width: 40rem; margin: 0 auto; }
-  section { background: #2a1d17; border-radius: 0.5rem; padding: 0.25rem 1rem 1rem; margin-bottom: 1rem; }
-  .detalle { font-size: 0.85rem; opacity: 0.75; }
-  .aviso { background: #5c1f12; border-radius: 0.5rem; padding: 0.75rem 1rem; }
-  button, .boton {
-    display: block; box-sizing: border-box; width: 100%; padding: 0.75rem; margin-top: 0.5rem; border: 0;
-    border-radius: 0.5rem; background: #e8590c; color: #fff; font: inherit; text-align: center; cursor: pointer;
+  header {
+    position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 1rem; background: var(--carbon); border-bottom: 1px solid var(--tarjeta);
   }
+  h1 { font-size: 1.15rem; color: var(--brasa); }
+  .fecha { position: relative; padding: 0.35rem 0.75rem; border: 1px solid var(--borde); border-radius: 999px; }
+  /* El selector de fecha queda invisible encima del texto: al tocar, se abre el calendario del teléfono. */
+  .fecha input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+  .atrasada {
+    display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+    background: #6b3a12; color: var(--brasa); font-weight: 700;
+  }
+  main { max-width: 40rem; margin: 0 auto; padding: 1rem 1rem 6rem; }
+  .error { background: #5c1f12; }
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; background: var(--tarjeta);
+    border-top: 1px solid var(--borde); padding-bottom: env(safe-area-inset-bottom);
+  }
+  nav button { flex: 1; padding: 0.85rem 0.25rem; border: 0; background: none; color: var(--tenue); }
+  nav button[aria-current="page"] { color: var(--brasa); font-weight: 700; }
 </style>

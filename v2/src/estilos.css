@@ -1,0 +1,83 @@
+/* Paleta de Fornnido (la misma de la v1): carbón, bronce, lava y brasa. */
+:root {
+  --carbon: #1c1410;
+  --tarjeta: #2a1d17;
+  --borde: #4a3428;
+  --bronce: #c8843e;
+  --lava: #e8590c;
+  --brasa: #ffd27a;
+  --texto: #f3e7db;
+  --tenue: #bfae9f;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--carbon);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+input {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+.tenue {
+  color: var(--tenue);
+  font-size: 0.875rem;
+}
+.boton-principal {
+  width: 100%;
+  padding: 0.9rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--lava);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.boton-secundario {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.6rem;
+  background: transparent;
+}
+.chips {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.chip {
+  flex: 1;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: transparent;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+  background: var(--bronce);
+  border-color: var(--bronce);
+  color: var(--carbon);
+  font-weight: 700;
+}

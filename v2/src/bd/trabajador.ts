@@ -7,6 +7,7 @@
 import sqlite3InitModule, { type OpfsSAHPoolDatabase, type SAHPoolUtil } from "@sqlite.org/sqlite-wasm";
 import * as bd from "./bd";
 import * as carga from "./carga";
+import * as consultas from "./consultas";
 import { esRespaldoValido } from "./respaldo";
 
 const ARCHIVO = "/fornnido.db";
@@ -44,6 +45,7 @@ const conBase = {
   guardarEjercicio: bd.guardarEjercicio,
   borrarEjercicioProvisional: bd.borrarEjercicioProvisional,
   importarNotas: carga.importar,
+  datosParaRegistrar: consultas.datosParaRegistrar,
   contarSeries: (base: bd.BD) => Number(base.selectValue("SELECT COUNT(*) FROM series")),
 };
 
