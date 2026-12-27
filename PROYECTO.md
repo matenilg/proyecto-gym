@@ -114,8 +114,8 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
 - [ ] 3. Traducir la lógica con sus pruebas:
   - [x] `unidades`
   - [x] `progresion` (los 22 casos de la v1, más el redondeo igual a Python)
-  - [ ] `metricas`
-  - [ ] `calentamiento`
+  - [x] `metricas` (1RM, peso corporal de referencia, hora y duración)
+  - [x] `calentamiento` (más `equipo.ts`: tipos de equipo y saltos de peso)
   - [ ] `importar_notas`
   - [ ] base de ejercicios
 - [ ] 4. Capa de datos (mismo esquema SQLite; importar el respaldo `.db` de la v1).
@@ -191,6 +191,8 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Playwright usa el Edge instalado en el PC (no descarga otro navegador); en GitHub Actions usa Chromium.
   - Capacitor: identificador de la app `io.github.matenilg.fornnido`. Una vez publicado en Android no se cambia.
   - GitHub Actions solo prueba (v1 y v2). Cómo publicar la v2 se decide en el paso 6.
+  - `equipo.ts`: los nombres de equipo ("Barra", "Mancuernas", ...) y de tipo ("compuesto", "aislado") son tipos cerrados: un nombre mal escrito es error al revisar tipos, no un bug silencioso.
+  - `horaLocal` de la v1 pasa a ser `fechaYHoraLocal`: en JavaScript el navegador ya sabe la zona horaria, así que por defecto la usa. El desfase manual queda solo para las pruebas.
   - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
   - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.
 
