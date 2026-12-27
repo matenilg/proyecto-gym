@@ -94,9 +94,9 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 
 ### Fase 3 (hecha en código el 27-12-2026; falta probarla en el teléfono y responder las dudas)
 
-Plan y diseño: ver `PLAN_FASE3.md`.
+Plan y diseño: ver `documentacion/planes/PLAN_FASE3.md`.
 
-Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y más de un usuario. Si se retoman, el análisis está en `PLAN_FASE3.md`.
+Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y más de un usuario. Si se retoman, el análisis está en `documentacion/planes/PLAN_FASE3.md`.
 
 - [x] Temporizador de descanso (`temporizador.py`): parte solo al guardar una serie (3 min en compuestos y 2 min en aislados); −30 s / +30 s / Saltar; **solo vibra** al terminar (sin sonido); queda **fijo abajo** de la pantalla y la mantiene encendida.
 - [x] Calentamiento sugerido (`calentamiento.py`): antes de la primera serie de un compuesto, 2 series al 40 % y 80 % del peso de trabajo. Cada una es un botón: al tocarlo queda ✅ y parte un descanso de 1 min entre ellas y de 1,5 min antes de la serie de trabajo.
@@ -105,11 +105,12 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
 
 ### Fase 4: Fornnido v2, que abra al instante (iniciada el 27-12-2026)
 
-Plan completo: `PLAN_FASE4.md`. Elegida la opción A (TypeScript, app web instalable): el usuario partió el plan sin elegir otra opción. Motivo: la v1 demora 10 a 15 s en abrir porque arranca Python en el navegador. La v1 sigue siendo la oficial hasta que la v2 la iguale.
+Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, app web instalable): el usuario partió el plan sin elegir otra opción. Motivo: la v1 demora 10 a 15 s en abrir porque arranca Python en el navegador. La v1 sigue siendo la oficial hasta que la v2 la iguale.
 
 - [ ] 1. Medir cuánto demora en abrir la v1 en el teléfono (línea base). Lo hace el usuario.
 - [x] 2. Proyecto `v2/` con Vite, TypeScript y Vitest (avisados antes de instalar). La app armada pesa 3 KB y en el PC carga en ~0,15 s.
 - [x] 2b. Las 6 herramientas aprobadas por el usuario quedaron configuradas: Svelte, vite-plugin-pwa, Playwright, Capacitor (sin APK aún), Biome y GitHub Actions. `npm run todo` pasa completo.
+- [x] Orden del proyecto (27-12-2026): la v1 pasó a `v1/`, los documentos a `documentacion/`; raíz limpia.
 - [ ] 3. Traducir la lógica con sus pruebas:
   - [x] `unidades`
   - [x] `progresion` (los 22 casos de la v1, más el redondeo igual a Python)
@@ -159,7 +160,7 @@ Plan completo: `PLAN_FASE4.md`. Elegida la opción A (TypeScript, app web instal
   - El temporizador vibra al llegar a 0 y se ve fijo abajo.
   - La pantalla no se apaga durante el descanso.
   - Qué pasa si bloqueas el teléfono a mitad del descanso.
-- [ ] Fase 3, por revisar: fuentes 5 a 8 de `FUENTES.md` (modo fuerza y calentamiento), marcar ✔.
+- [ ] Fase 3, por revisar: fuentes 5 a 8 de `documentacion/FUENTES.md` (modo fuerza y calentamiento), marcar ✔.
 - [ ] Fase 3, revisar traducciones de la base grande si alguna suena rara. Se corrigen en `herramientas/generar_base_ejercicios.py` y se vuelve a generar.
 - [ ] Idea (otra fase): avisar con una notificación aunque la app esté en segundo plano (necesita permisos de notificación y el service worker).
 - [ ] Detalle: al guardar la primera serie, los botones del calentamiento siguen visibles hasta la siguiente acción.
@@ -190,6 +191,8 @@ Plan completo: `PLAN_FASE4.md`. Elegida la opción A (TypeScript, app web instal
   - Playwright usa el Edge instalado en el PC (no descarga otro navegador); en GitHub Actions usa Chromium.
   - Capacitor: identificador de la app `io.github.matenilg.fornnido`. Una vez publicado en Android no se cambia.
   - GitHub Actions solo prueba (v1 y v2). Cómo publicar la v2 se decide en el paso 6.
+  - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
+  - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.
 
 - **Fase 3 (27-12-2026):**
   - Temporizador en JavaScript (componente v2 de Streamlit, sin iframe), con la hora de término guardada en el teléfono. Parte en el **mínimo** del descanso del modo. Se probó en el PC y en la versión stlite.

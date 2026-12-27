@@ -2,7 +2,7 @@
 
 Esquema: 2 series de aproximación, al 40 % y al 80 % del peso de trabajo de hoy.
 Ribeiro 2020: ese calentamiento progresivo (6 reps al 40 % y al 80 % de la carga de trabajo) rindió mejor
-que uno con pocas reps y poco peso. Detalle en FUENTES.md (PENDIENTE de revisión del usuario).
+que uno con pocas reps y poco peso. Detalle en documentacion/FUENTES.md (PENDIENTE de revisión del usuario).
 
 Solo se muestra: no se registra ni cuenta para la progresión.
 """

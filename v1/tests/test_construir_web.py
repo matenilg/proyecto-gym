@@ -40,7 +40,7 @@ def test_los_modulos_importados_por_la_app_estan_incluidos():
 
 from pathlib import Path
 
-from construir_web import (CARPETA, COLOR_FONDO, ICONOS, NOMBRE, SERVICE_WORKER, construir_manifiesto,
+from construir_web import (DOCS, COLOR_FONDO, ICONOS, NOMBRE, SERVICE_WORKER, construir_manifiesto,
                            leer_tema)
 
 
@@ -75,7 +75,7 @@ def test_manifiesto_instalable():
 
 def test_los_iconos_existen():
     for archivo, tamano, _ in ICONOS:
-        ruta = CARPETA / "docs" / "iconos" / archivo
+        ruta = DOCS / "iconos" / archivo
         assert ruta.exists(), f"Falta {ruta}: ejecuta diseno/generar_iconos.py"
         cabecera = ruta.read_bytes()[:24]
         assert cabecera[:8] == b"\x89PNG\r\n\x1a\n"

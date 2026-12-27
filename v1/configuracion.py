@@ -23,7 +23,7 @@ MODO_HIPERTROFIA = {
     # el máximo de cada rango. Se ajusta con ±30 s en la pantalla.
     "descanso_compuesto_seg": 180,
     "descanso_aislado_seg": 120,
-    # Detalle y links en FUENTES.md (revisado por el usuario el 26-12-2026).
+    # Detalle y links en documentacion/FUENTES.md (revisado por el usuario el 26-12-2026).
     "fuente": (
         "Rango: convención; la hipertrofia es similar en muchos rangos si se entrena cerca "
         "del fallo (Schoenfeld 2017). RIR: escala de Zourdos 2016; el fallo no es superior "
@@ -32,7 +32,7 @@ MODO_HIPERTROFIA = {
     ),
 }
 
-# Fase 3. Se elige por ejercicio en la app (⚙️ Opciones). Detalle y links en FUENTES.md
+# Fase 3. Se elige por ejercicio en la app (⚙️ Opciones). Detalle y links en documentacion/FUENTES.md
 # (PENDIENTE de revisión del usuario, igual que se hizo con hipertrofia).
 MODO_FUERZA = {
     "nombre": "fuerza",

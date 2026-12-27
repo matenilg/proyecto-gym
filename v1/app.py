@@ -272,7 +272,7 @@ if not hoy:
     if calentamiento:
         st.caption("🔥 Calentamiento: toca cada serie al terminarla para descansar",
                    help="Series de aproximación antes de la primera serie (no se registran). "
-                        "Fuente: Ribeiro 2020 (2 series al 40 % y 80 % del peso de trabajo). Ver FUENTES.md. "
+                        "Fuente: Ribeiro 2020 (2 series al 40 % y 80 % del peso de trabajo). Ver documentacion/FUENTES.md. "
                         "Descanso: 1 min entre ellas y 1,5 min antes de la serie de trabajo (convención).")
         hechas = st.session_state.setdefault("calentamiento_hecho", set())
         columnas = st.columns(len(calentamiento))

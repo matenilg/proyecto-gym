@@ -7,7 +7,7 @@
 Hay que volver a ejecutarlo cada vez que cambie el código, y después hacer commit + push de docs/.
 Los íconos (docs/iconos/) se generan aparte con diseno/generar_iconos.py.
 
-Uso:  .venv\\Scripts\\python.exe construir_web.py
+Uso (desde v1/):  ..\\.venv\\Scripts\\python.exe construir_web.py
 """
 
 import json
@@ -15,7 +15,7 @@ import tomllib
 from pathlib import Path
 
 CARPETA = Path(__file__).parent
-DOCS = CARPETA / "docs"
+DOCS = CARPETA.parent / "docs"  # en la raíz del proyecto: GitHub Pages la exige ahí
 DESTINO = DOCS / "index.html"
 VERSION_STLITE = "1.16.0"  # trae Streamlit 1.69.0, igual que requirements.txt
 

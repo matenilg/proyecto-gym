@@ -4,7 +4,7 @@ Usa Edge (viene con Windows) en modo "sin ventana" para sacar una captura del SV
 así no hace falta instalar ninguna librería de imágenes.
 Solo hay que ejecutarlo de nuevo si cambia el ícono.
 
-Uso:  .venv\\Scripts\\python.exe diseno\\generar_iconos.py
+Uso (desde v1/):  ..\\.venv\\Scripts\\python.exe diseno\\generar_iconos.py
 """
 
 import subprocess
@@ -13,7 +13,7 @@ from pathlib import Path
 
 CARPETA = Path(__file__).parent
 SVG = CARPETA / "icono.svg"
-DESTINO = CARPETA.parent / "docs" / "iconos"
+DESTINO = CARPETA.parent.parent / "docs" / "iconos"  # diseno/ está en v1/; docs/ en la raíz
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 
 # nombre -> (tamaño en px, escala del dibujo).
