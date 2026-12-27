@@ -19,8 +19,8 @@ Proyecto-Gym/
 ├── graficos.py            Gráficos de línea con la paleta (Altair): eje ajustado, fechas dd/mm.
 ├── temporizador.py        Temporizador de descanso (JavaScript dentro de la página).
 ├── calentamiento.py       Series de calentamiento sugeridas (lógica pura).
-├── base_ejercicios.py     Buscar en la base grande de ejercicios y armar el link del video.
-├── base_ejercicios_datos.py  Los 423 ejercicios traducidos. GENERADO: no editar a mano.
+├── base_ejercicios.py     Carga la base grande en la app (una vez por versión) y arma el link del video.
+├── base_ejercicios_datos.py  Los 400 ejercicios traducidos. GENERADO: no editar a mano.
 ├── nuevo_ejercicio.py     Agregar ejercicios desde la app: validar y armar la propuesta.
 ├── importar_notas.py      Lee el texto pegado desde la app de notas y lo guarda.
 ├── construir_web.py       Arma docs/ (la app Fornnido para el teléfono): página, manifiesto y service worker.

@@ -111,7 +111,7 @@ def test_nombre_exacto_gana_aunque_otro_lo_contenga(ejercicios):
 
 
 def test_nombre_desconocido_es_error(ejercicios):
-    _, errores = leer("22/12\nPress francés 30x10", ejercicios)
+    _, errores = leer("22/12\nEjercicio inventado 30x10", ejercicios)
     assert "No reconozco" in errores[0].mensaje
 
 
@@ -138,3 +138,22 @@ def test_importar_guarda_y_no_duplica(conexion, ejercicios):
     # Pegar la misma nota otra vez no duplica.
     assert importar(conexion, registros) == (0, 2)
     assert len(db.historial_de_ejercicio(conexion, banca)[0]) == 2
+
+
+# ---------- Fase 3: con la base grande cargada ----------
+
+def test_nombre_corto_prefiere_tu_ejercicio_sobre_los_de_la_base():
+    from importar_notas import buscar_ejercicio
+    ejercicios = [
+        {"id": 1, "nombre": "Press de banca", "de_base": 0},
+        {"id": 2, "nombre": "Press de banca con barra agarre medio", "de_base": 1},
+        {"id": 3, "nombre": "Press de banca agarre cerrado", "de_base": 1},
+    ]
+    assert buscar_ejercicio("banca", ejercicios) == (ejercicios[0], "")
+
+
+def test_si_solo_calzan_los_de_la_base_pide_mas_nombre():
+    from importar_notas import buscar_ejercicio
+    ejercicios = [{"id": 2, "nombre": "Curl araña", "de_base": 1}, {"id": 3, "nombre": "Curl Zottman", "de_base": 1}]
+    encontrado, mensaje = buscar_ejercicio("curl", ejercicios)
+    assert encontrado is None and "varios" in mensaje

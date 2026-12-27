@@ -5,7 +5,8 @@ si Python tuviera que redibujar la pantalla cada segundo, la app se pondría len
 
 - La hora de término se guarda en el teléfono (localStorage): recargar la pantalla no reinicia la cuenta.
 - Mientras corre, la pantalla no se apaga (Wake Lock): si se apagara, Android pausaría el aviso.
-- Al llegar a 0: vibra y suena 3 pitidos (si el teléfono no está en silencio).
+- Al llegar a 0: vibra (sin sonido).
+- Fijo abajo de la pantalla mientras está visible: no se pierde al bajar por la página.
 - Botones: −30 s, +30 s y Saltar.
 """
 
@@ -28,8 +29,11 @@ HTML = """
 
 # Colores de la paleta de Fornnido (.streamlit/config.toml).
 CSS = """
-.descanso { border: 1px solid #4A3426; border-radius: 0.5rem; padding: 0.6rem 0.8rem;
-            background: #2A1D17; color: #F3E7DB; font-family: inherit; }
+.descanso { position: fixed; z-index: 999990; bottom: 0.75rem; left: 50%; transform: translateX(-50%);
+            width: min(40rem, calc(100vw - 1.5rem)); box-sizing: border-box;
+            border: 1px solid #4A3426; border-radius: 0.75rem; padding: 0.6rem 0.8rem;
+            background: #2A1D17; color: #F3E7DB; font-family: inherit;
+            box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.55); }
 .descanso.listo { border-color: #E8590C; background: #3A2014; }
 .fila { display: flex; justify-content: space-between; align-items: baseline; }
 .titulo { font-size: 0.95rem; }
@@ -46,21 +50,6 @@ JS = """
 const CLAVE = "fornnido_descanso";
 const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; } };
 const guardar = (estado) => localStorage.setItem(CLAVE, JSON.stringify(estado));
-
-function pitidos() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [0, 0.35, 0.7].forEach((t) => {
-      const osc = ctx.createOscillator(), vol = ctx.createGain();
-      osc.frequency.value = 880;
-      osc.connect(vol); vol.connect(ctx.destination);
-      vol.gain.setValueAtTime(0.3, ctx.currentTime + t);
-      vol.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.3);
-      osc.start(ctx.currentTime + t); osc.stop(ctx.currentTime + t + 0.3);
-    });
-    setTimeout(() => ctx.close(), 1500);
-  } catch (e) { /* sin sonido: queda la vibración */ }
-}
 
 export default function (component) {
   const { parentElement, data } = component;
@@ -90,11 +79,16 @@ export default function (component) {
   };
   const soltarPantalla = () => { if (pantalla) { pantalla.release(); pantalla = null; } };
 
+  // Mientras se ve, la página deja espacio abajo para que el temporizador no tape lo último.
+  const pagina = document.querySelector('[data-testid="stMainBlockContainer"]');
+  const espacio = (visible) => { if (pagina) pagina.style.paddingBottom = visible ? "9rem" : ""; };
+
   const pintar = () => {
     const guardado = leer();  // lo guardado manda (una sola fuente de verdad, aunque haya dos montajes)
     if (guardado.token === estado.token) estado = guardado;
-    if (estado.saltado) { caja.hidden = true; soltarPantalla(); return; }
+    if (estado.saltado) { caja.hidden = true; espacio(false); soltarPantalla(); return; }
     caja.hidden = false;
+    espacio(true);
     const restante = Math.max(0, Math.ceil((estado.fin - Date.now()) / 1000));
     reloj.textContent = `${Math.floor(restante / 60)}:${String(restante % 60).padStart(2, "0")}`;
     barra.style.width = `${Math.min(100, 100 * (1 - restante / estado.total))}%`;
@@ -109,7 +103,6 @@ export default function (component) {
         estado.avisado = true; guardar(estado);
         if (Date.now() - estado.fin < 60000) {  // no avisar de un descanso que terminó hace rato
           if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]);
-          pitidos();
         }
       }
       soltarPantalla();

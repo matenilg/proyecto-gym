@@ -63,9 +63,14 @@ def buscar_ejercicio(nombre: str, ejercicios: list[dict]) -> tuple[dict | None, 
     candidatos = [e for e in ejercicios if buscado and buscado in normalizar(e["nombre"])]
     if len(candidatos) == 1:
         return candidatos[0], ""
+    # Con la base grande, «banca» calza con muchos: si solo uno es TUYO (no de la base), es ese.
+    tuyos = [e for e in candidatos if not e.get("de_base")]
+    if len(tuyos) == 1:
+        return tuyos[0], ""
+    candidatos = tuyos or candidatos
     if not candidatos:
         return None, f"No reconozco el ejercicio '{nombre}'."
-    nombres = ", ".join(e["nombre"] for e in candidatos)
+    nombres = ", ".join(e["nombre"] for e in candidatos[:5]) + (", …" if len(candidatos) > 5 else "")
     return None, f"'{nombre}' calza con varios ejercicios ({nombres}). Escribe más del nombre."
 
 

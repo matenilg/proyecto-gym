@@ -20,13 +20,15 @@ def contar(conexion, tabla):
 def test_carga_los_dos_modos_y_los_38_ejercicios(conexion):
     cargar_configuracion(conexion)
     assert db.listar_modos(conexion) == ["hipertrofia", "fuerza"]
-    assert contar(conexion, "ejercicios") == 38
+    tuyos = [e for e in db.listar_ejercicios(conexion) if not e["de_base"]]
+    assert len(tuyos) == 38  # + la base grande (se prueba en test_base_ejercicios.py)
 
 
 def test_cargar_dos_veces_no_duplica(conexion):
     cargar_configuracion(conexion)
+    antes = contar(conexion, "ejercicios")
     cargar_configuracion(conexion)
-    assert contar(conexion, "ejercicios") == 38
+    assert contar(conexion, "ejercicios") == antes
 
 
 def test_recargar_actualiza_un_cambio(conexion, monkeypatch):
@@ -111,11 +113,11 @@ LISTA = [_ej("Sentadilla", "legs"), _ej("Remo", "pull"), _ej("Crunch", "core"),
 
 def test_filtro_upper():
     nombres = [e["nombre"] for e in filtrar_ejercicios(LISTA, "Upper")]
-    assert nombres == ["Aperturas", "Banca", "Remo", "Crunch"]  # push, pull, core; alfabético
+    assert nombres == ["Aperturas", "Banca", "Crunch", "Remo"]  # push, pull y core, en orden alfabético
 
 
 def test_filtro_lower():
-    assert [e["nombre"] for e in filtrar_ejercicios(LISTA, "Lower")] == ["Sentadilla", "Crunch"]
+    assert [e["nombre"] for e in filtrar_ejercicios(LISTA, "Lower")] == ["Crunch", "Sentadilla"]
 
 
 @pytest.mark.parametrize("dia", ["Auxiliares", "Todos"])
@@ -131,11 +133,11 @@ def test_orden_ignora_tildes():
 def test_ejercicio_sin_grupo_solo_en_todos():
     lista = LISTA + [_ej("Raro", None)]
     assert "Raro" not in [e["nombre"] for e in filtrar_ejercicios(lista, "Upper")]
-    assert filtrar_ejercicios(lista, "Todos")[-1]["nombre"] == "Raro"  # al final
+    assert "Raro" in [e["nombre"] for e in filtrar_ejercicios(lista, "Todos")]
 
-def test_pull_up_y_fondos_suman_peso_corporal(conexion):
+def test_de_tus_38_solo_pull_up_y_fondos_suman_peso_corporal(conexion):
     cargar_configuracion(conexion)
-    con_pc = {e["nombre"] for e in db.listar_ejercicios(conexion) if e["suma_peso_corporal"]}
+    con_pc = {e["nombre"] for e in db.listar_ejercicios(conexion) if e["suma_peso_corporal"] and not e["de_base"]}
     assert con_pc == {"Pull-up", "Fondos en paralelas"}
 
 # ---------- Fase 2: videos de técnica ----------
@@ -206,5 +208,5 @@ def test_modo_inexistente_da_error(conexion):
 def test_descanso_en_segundos_de_hipertrofia(conexion):
     banca = _banca(conexion)
     curl = db.id_de_ejercicio(conexion, "Curl bayesiano")
-    assert db.parametros_del_modo(conexion, banca)["descanso_seg"] == 120
-    assert db.parametros_del_modo(conexion, curl)["descanso_seg"] == 60
+    assert db.parametros_del_modo(conexion, banca)["descanso_seg"] == 180  # 3 min en compuestos
+    assert db.parametros_del_modo(conexion, curl)["descanso_seg"] == 120   # 2 min en aislados

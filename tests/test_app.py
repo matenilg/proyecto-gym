@@ -7,7 +7,9 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import db
-from base_ejercicios import buscar
+from base_ejercicios import disponibles
+from configuracion import EJERCICIOS
+from nuevo_ejercicio import clave
 
 APP = str(Path(__file__).parent.parent / "app.py")
 
@@ -29,8 +31,13 @@ def series_guardadas():
     return filas
 
 
-def test_la_pantalla_carga_con_los_38_ejercicios(app):
-    assert len(app.selectbox[0].options) == 38
+TOTAL = 38 + len(disponibles([e["nombre"] for e in EJERCICIOS]))  # tus 38 + la base grande
+
+
+def test_la_pantalla_carga_tus_38_y_la_base_en_orden_alfabetico(app):
+    opciones = list(app.selectbox[0].options)
+    assert len(opciones) == TOTAL
+    assert opciones == sorted(opciones, key=lambda n: clave(n.removeprefix("🆕 ")))
 
 
 def test_guardar_y_borrar_una_serie(app):
@@ -111,9 +118,9 @@ def test_si_mantiene_las_reps_son_las_de_la_primera_serie_anterior(app):
     assert app.number_input[1].value == 12
 
 def test_importar_desde_notas_en_pantalla(app):
-    app.text_area[0].set_value("22/12\nBanca 60x10, 60x9\nPress francés 30x10").run()
+    app.text_area[0].set_value("22/12\nBanca 60x10, 60x9\nEjercicio inventado 30x10").run()
     assert not app.exception
-    assert len(app.error) == 1  # "Press francés" no existe: no deja importar
+    assert len(app.error) == 1  # no existe: no deja importar. «Banca» = tu Press de banca, no los de la base
     app.text_area[0].set_value("22/12\nBanca 60x10, 60x9").run()
     assert len(app.error) == 0
     boton = next(b for b in app.button if b.label.startswith("Importar"))
@@ -129,7 +136,7 @@ def nombres_en_selector(app):
 
 def test_filtro_por_dia_por_defecto_todos(app):
     assert app.get("button_group")[0].value == "Todos"
-    assert len(app.selectbox[0].options) == 38
+    assert len(app.selectbox[0].options) == TOTAL
 
 
 def test_filtro_upper_y_lower(app):
@@ -186,18 +193,18 @@ def test_boton_de_video_de_tecnica(app):
 
 # ---------- Fase 2: agregar ejercicio y hora de la sesión ----------
 
-def _expander_agregar(app):
-    return next(e for e in app.expander if e.label == "➕ Agregar ejercicio")
+def _expander_agregar(app):  # «Agregar a mano» está dentro de ⚙️ Opciones (barra lateral)
+    return next(e for e in app.sidebar.expander if e.label == "⚙️ Opciones")
 
 
 def test_agregar_ejercicio_provisional_y_proponerlo(app):
     caja = _expander_agregar(app)
-    next(t for t in caja.text_input if t.label == "Nombre").input("Press Arnold")
+    next(t for t in caja.text_input if t.label == "Nombre").input("Remo Meadows")
     next(t for t in caja.text_input if t.label.startswith("Video")).input("https://youtu.be/pLWGR3sMz2c?si=x")
     next(b for b in caja.button if b.label == "Agregar").click().run()
     assert not app.exception
     con = db.conectar("gym.db")
-    nuevo = next(e for e in db.listar_ejercicios(con) if e["nombre"] == "Press Arnold")
+    nuevo = next(e for e in db.listar_ejercicios(con) if e["nombre"] == "Remo Meadows")
     con.close()
     assert nuevo["provisional"] == 1
     assert nuevo["video"] == "https://www.youtube.com/watch?v=pLWGR3sMz2c"
@@ -205,7 +212,7 @@ def test_agregar_ejercicio_provisional_y_proponerlo(app):
     propuestas = [b for b in app.get("link_button") if b.proto.label == "📨 Proponer"]
     assert len(propuestas) == 1
     assert propuestas[0].proto.url.startswith("https://github.com/matenilg/proyecto-gym/issues/new?")
-    assert any(o.startswith("🆕 Press Arnold") for o in app.selectbox[0].options)
+    assert any(o.startswith("🆕 Remo Meadows") for o in app.selectbox[0].options)
 
 
 def test_agregar_ejercicio_repetido_muestra_error(app):
@@ -217,14 +224,14 @@ def test_agregar_ejercicio_repetido_muestra_error(app):
 
 def test_borrar_provisional_pide_confirmar(app):
     caja = _expander_agregar(app)
-    next(t for t in caja.text_input if t.label == "Nombre").input("Press Arnold")
+    next(t for t in caja.text_input if t.label == "Nombre").input("Remo Meadows")
     next(b for b in caja.button if b.label == "Agregar").click().run()
     borrar = next(b for b in app.button if b.label == "🗑️ Borrar")
     assert borrar.disabled
     next(c for c in app.checkbox if c.label == "Borrar también sus series").check().run()
     next(b for b in app.button if b.label == "🗑️ Borrar").click().run()
     con = db.conectar("gym.db")
-    assert db.id_de_ejercicio(con, "Press Arnold") is None
+    assert db.id_de_ejercicio(con, "Remo Meadows") is None
     con.close()
 
 
@@ -297,46 +304,36 @@ def test_cambiar_a_modo_fuerza_desde_opciones(app):
     con.close()
 
 
-def test_calentamiento_antes_de_la_primera_serie(app):
+def _botones_calentamiento(app):
+    return [b for b in app.button if b.key and "_calentamiento_" in b.key]
+
+
+def test_calentamiento_antes_de_la_primera_serie_con_descanso_entre_ellas(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
     app.selectbox[0].set_value(1).run()  # Banca de ejemplo: sugiere subir a 65 kg
     # 40 % de 65 = 26 -> 25 kg; 80 % = 52 -> 50 kg (múltiplos de 5 que no se pasan)
-    assert "🔥 Calentamiento: 25 kg × 6 · 50 kg × 6" in [c.value for c in app.caption]
+    assert [b.label for b in _botones_calentamiento(app)] == ["25 kg × 6", "50 kg × 6"]
+    _botones_calentamiento(app)[0].click().run()
+    assert not app.exception
+    assert app.session_state["descanso"]["segundos"] == 60  # descanso corto entre calentamientos
+    assert [b.label for b in _botones_calentamiento(app)] == ["✅ 25 kg × 6", "50 kg × 6"]
+    _botones_calentamiento(app)[1].click().run()
+    assert app.session_state["descanso"]["segundos"] == 90  # antes de la primera serie de trabajo
 
 
 def test_aislados_no_muestran_calentamiento(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
     app.selectbox[0].set_value(2).run()  # Pull over (aislado)
-    assert not any("Calentamiento" in c.value for c in app.caption)
+    assert _botones_calentamiento(app) == []
 
 
 def test_guardar_serie_inicia_el_temporizador_con_el_descanso_del_modo(app):
-    app.selectbox[0].set_value(1).run()  # Press de banca: compuesto, hipertrofia -> 120 s
+    app.selectbox[0].set_value(1).run()  # Press de banca: compuesto, hipertrofia -> 180 s
     assert "descanso" not in app.session_state
     app.number_input[0].set_value(60.0)
     app.button[0].click().run()  # Guardar serie
     assert not app.exception
-    assert app.session_state["descanso"]["segundos"] == 120
+    assert app.session_state["descanso"]["segundos"] == 180
     primer_token = app.session_state["descanso"]["token"]
     app.button[0].click().run()  # otra serie: cuenta nueva
     assert app.session_state["descanso"]["token"] != primer_token
-
-
-def test_buscar_en_la_base_llena_el_formulario_con_video(app):
-    caja = _expander_agregar(app)
-    next(t for t in caja.text_input if t.label.startswith("🔎 Buscar")).input("martillo cuerda").run()
-    caja = _expander_agregar(app)
-    resultados = next(s for s in caja.selectbox if s.label.endswith("resultados"))
-    assert "Curl martillo en polea con cuerda" in resultados.options[0]  # AppTest muestra el texto
-    resultados.set_value(buscar("martillo cuerda")[0]).run()  # pero el valor es el dict del ejercicio
-    caja = _expander_agregar(app)
-    assert next(t for t in caja.text_input if t.label == "Nombre").value == "Curl martillo en polea con cuerda"
-    next(b for b in caja.button if b.label == "Agregar").click().run()
-    assert not app.exception
-    con = db.conectar("gym.db")
-    nuevo = next(e for e in db.listar_ejercicios(con) if e["nombre"] == "Curl martillo en polea con cuerda")
-    con.close()
-    assert nuevo["provisional"] == 1 and nuevo["tipo"] == "aislado" and nuevo["grupo"] == "pull"
-    assert (nuevo["rep_min"], nuevo["rep_max"]) == (10, 12) and nuevo["unidad_ingreso"] == "lb"
-    assert nuevo["video"].startswith("https://www.youtube.com/results?search_query=Curl+martillo")
-

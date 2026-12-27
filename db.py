@@ -40,7 +40,8 @@ CREATE TABLE IF NOT EXISTS ejercicios (
     video          TEXT,
     provisional    INTEGER NOT NULL DEFAULT 0 CHECK (provisional IN (0, 1)),  -- agregado desde la app
     incremento_propio REAL CHECK (incremento_propio IS NULL OR incremento_propio > 0),  -- ajustado en la app
-    modo_propio_id INTEGER REFERENCES modos(id)  -- elegido en la app (ej. fuerza); manda sobre modo_id
+    modo_propio_id INTEGER REFERENCES modos(id),  -- elegido en la app (ej. fuerza); manda sobre modo_id
+    de_base        INTEGER NOT NULL DEFAULT 0 CHECK (de_base IN (0, 1))  -- vino de la base grande (Fase 3)
 );
 
 CREATE TABLE IF NOT EXISTS ajustes (  -- preferencias de la app (ej. unidad para mostrar)
@@ -113,6 +114,7 @@ COLUMNAS_NUEVAS = {
         # Salto ajustado en la app: tiene prioridad sobre incremento_kg (que viene de configuracion.py).
         "incremento_propio": "REAL CHECK (incremento_propio IS NULL OR incremento_propio > 0)",
         "modo_propio_id": "INTEGER REFERENCES modos(id)",  # Fase 3: modo fuerza por ejercicio
+        "de_base": "INTEGER NOT NULL DEFAULT 0 CHECK (de_base IN (0, 1))",  # Fase 3: vino de la base grande
     },
     "modos": {
         "descanso_compuesto_seg": "INTEGER",  # Fase 3: temporizador de descanso
@@ -169,7 +171,8 @@ def guardar_modo(conexion, nombre, rep_min, rep_max, rir_min, rir_max,
 
 def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg,
                       unidad_ingreso, mancuernas, tipo, grupo=None,
-                      suma_peso_corporal=False, video=None, provisional=False) -> int:
+                      suma_peso_corporal=False, video=None, provisional=False, de_base=False,
+                      confirmar=True) -> int:
     """Crea el ejercicio, o lo actualiza si ya existe uno con ese nombre. Devuelve su id.
 
     Su rango debe quedar dentro del rango del modo.
@@ -189,8 +192,8 @@ def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
     conexion.execute(
         """INSERT INTO ejercicios (nombre, modo_id, rep_min, rep_max, incremento_kg,
                                    unidad_ingreso, mancuernas, tipo, grupo,
-                                   suma_peso_corporal, video, provisional)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                   suma_peso_corporal, video, provisional, de_base)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT (nombre) DO UPDATE SET
                modo_id = excluded.modo_id,
                rep_min = excluded.rep_min, rep_max = excluded.rep_max,
@@ -199,14 +202,17 @@ def guardar_ejercicio(conexion, nombre, modo_id, rep_min, rep_max, incremento_kg
                grupo = excluded.grupo,
                suma_peso_corporal = excluded.suma_peso_corporal,
                video = excluded.video,
-               provisional = excluded.provisional""",
+               provisional = excluded.provisional,
+               de_base = excluded.de_base""",
         # unidad_ingreso NO se actualiza: la de configuracion.py es solo la inicial;
         # después manda la que elijas en la app (cambiar_unidad).
         # provisional: al pasar un ejercicio de la app a configuracion.py queda en 0 (aceptado).
         (nombre, modo_id, rep_min, rep_max, incremento_kg,
-         unidad_ingreso, mancuernas, tipo, grupo, int(suma_peso_corporal), video, int(provisional)),
+         unidad_ingreso, mancuernas, tipo, grupo, int(suma_peso_corporal), video, int(provisional),
+         int(de_base)),
     )
-    conexion.commit()
+    if confirmar:  # confirmar=False: el que llama hace un solo commit al final (cargar cientos de una vez)
+        conexion.commit()
     return id_de_ejercicio(conexion, nombre)
 
 
@@ -282,13 +288,13 @@ def listar_ejercicios(conexion) -> list[dict]:
     filas = conexion.execute(
         f"""SELECT e.id, e.nombre, {_REP_MIN}, {_REP_MAX}, COALESCE(e.incremento_propio, e.incremento_kg),
                   e.unidad_ingreso, e.tipo, e.grupo, e.mancuernas, e.suma_peso_corporal, e.video, e.provisional,
-                  e.incremento_propio, e.incremento_kg, m.nombre, e.modo_propio_id
+                  e.incremento_propio, e.incremento_kg, m.nombre, e.modo_propio_id, e.de_base
            FROM ejercicios AS e {_MODO_EFECTIVO} ORDER BY e.id"""
     ).fetchall()
     columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo",
                 "mancuernas", "suma_peso_corporal", "video", "provisional",
                 "incremento_propio", "incremento_config",  # incremento_kg = el que se usa
-                "modo", "modo_propio_id"]  # rep_min/rep_max = los del modo que manda
+                "modo", "modo_propio_id", "de_base"]  # rep_min/rep_max = los del modo que manda
     return [dict(zip(columnas, fila)) for fila in filas]
 
 

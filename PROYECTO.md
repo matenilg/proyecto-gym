@@ -98,9 +98,9 @@ Plan y diseño: ver `PLAN_FASE3.md`.
 
 Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y más de un usuario. Si se retoman, el análisis está en `PLAN_FASE3.md`.
 
-- [x] Temporizador de descanso (`temporizador.py`): parte solo al guardar una serie con el mínimo del descanso del modo; −30 s / +30 s / Saltar; vibra y suena al terminar; mantiene la pantalla encendida.
-- [x] Calentamiento sugerido (`calentamiento.py`): antes de la primera serie de un compuesto, 2 series al 40 % y 80 % del peso de trabajo.
-- [x] Base de ejercicios grande (`base_ejercicios.py`): 423 ejercicios de free-exercise-db (dominio público) traducidos. Se buscan en «➕ Agregar ejercicio» y llenan el formulario, con el video (búsqueda en YouTube) incluido.
+- [x] Temporizador de descanso (`temporizador.py`): parte solo al guardar una serie (3 min en compuestos y 2 min en aislados); −30 s / +30 s / Saltar; **solo vibra** al terminar (sin sonido); queda **fijo abajo** de la pantalla y la mantiene encendida.
+- [x] Calentamiento sugerido (`calentamiento.py`): antes de la primera serie de un compuesto, 2 series al 40 % y 80 % del peso de trabajo. Cada una es un botón: al tocarlo queda ✅ y parte un descanso de 1 min entre ellas y de 1,5 min antes de la serie de trabajo.
+- [x] Base de ejercicios grande (`base_ejercicios.py`): 400 ejercicios de free-exercise-db (dominio público), traducidos y **cargados directo** en el selector junto a tus 38, en orden alfabético y con las mismas categorías (grupo, tipo, equipo, rango y video). «Agregar ejercicio» quedó en ⚙️ Opciones, solo para crear uno a mano.
 - [x] Modo fuerza (`configuracion.py`, `MODO_FUERZA`): 3–6 reps, RIR 1–3, descanso 3–5 min. Se elige por ejercicio en ⚙️ Opciones.
 
 ## Pendientes
@@ -137,13 +137,15 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
 - [ ] Fase 3, por probar en el teléfono:
-  - El temporizador vibra y suena al llegar a 0 (con y sin modo silencio).
+  - El temporizador vibra al llegar a 0 y se ve fijo abajo.
   - La pantalla no se apaga durante el descanso.
   - Qué pasa si bloqueas el teléfono a mitad del descanso.
 - [ ] Fase 3, por revisar: fuentes 5 a 8 de `FUENTES.md` (modo fuerza y calentamiento), marcar ✔.
 - [ ] Fase 3, revisar traducciones de la base grande si alguna suena rara. Se corrigen en `herramientas/generar_base_ejercicios.py` y se vuelve a generar.
 - [ ] Idea (otra fase): avisar con una notificación aunque la app esté en segundo plano (necesita permisos de notificación y el service worker).
-- [ ] Detalle: al guardar la primera serie, el texto del calentamiento sigue visible hasta la siguiente acción.
+- [ ] Detalle: al guardar la primera serie, los botones del calentamiento siguen visibles hasta la siguiente acción.
+- [ ] Propuesta: con el orden alfabético la app abre en «Abdominal 3/4». Podría abrir en el último ejercicio que usaste (por decidir).
+- [ ] Revisar: los ejercicios de la base con peso corporal (abdominales, planchas) suman el peso corporal al 1RM, igual que dominadas y fondos. No afecta la progresión, solo ese gráfico.
 - [x] Revisión del 27-12-2026, corregido (aprobado por el usuario):
   - Error: el nombre del archivo de respaldo usaba la fecha en UTC (en el teléfono, después de las 21:00 salía la de mañana). Ahora usa la fecha local.
   - Error: un nombre con comillas (ej. Press "Arnold") rompía la línea de la propuesta. Ahora el texto se escapa con `json.dumps`.
@@ -165,6 +167,8 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
   - Modo por ejercicio: `modo_propio_id` elegido en la app manda sobre configuracion.py, igual que el salto. Al elegir otro modo, el rango de reps es el de ese modo.
   - Base grande: solo equipo de gimnasio. Traducción hecha a mano, en una lista que se puede revisar. El video es un **link de búsqueda** en YouTube, no un video puntual: no se inventan links que nadie revisó.
   - Calentamiento: solo en compuestos; la barra olímpica pesa 20 kg (supuesto).
+  - Cambios del usuario: sin pitido (solo vibración); descanso de 3 min en compuestos y 2 en aislados; temporizador fijo abajo; descanso entre series de calentamiento (1 min y 1,5 min, convención).
+  - Base cargada directo (decisión del usuario): todos en orden alfabético con las mismas categorías. Se carga solo cuando cambia su `VERSION` (no en cada apertura). Se dejan fuera 23 ejercicios que son el mismo que uno de tus 38 con otro nombre (`EQUIVALE_A_TUYO` en el generador). Columna `de_base`: si un nombre corto de las notas calza con varios, el importador prefiere el tuyo.
 
 - Primer proyecto: app de gym (descartados por ahora: buscador de colegios y recomendador de builds de LoL).
 - Todo el cálculo vive dentro de la app, en Python.

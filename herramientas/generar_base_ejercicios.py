@@ -12,6 +12,7 @@ automático). Para agregar o corregir uno: edita TRADUCCIONES y vuelve a correr
 Necesita internet (descarga el JSON de la fuente una vez por ejecución).
 """
 
+import hashlib
 import json
 import pprint
 import sys
@@ -464,6 +465,34 @@ TRADUCCIONES = {
     "Zottman Preacher Curl": "Curl Zottman predicador",
 }
 
+# El mismo ejercicio que uno de tus 38 (configuracion.py), con otro nombre: se deja fuera de la base
+# para no tener dos versiones con historiales separados. (Los de nombre idéntico ya se filtran solos.)
+EQUIVALE_A_TUYO = {
+    "Barbell Bench Press - Medium Grip": "Press de banca",
+    "Straight-Arm Pulldown": "Pull over",
+    "Bent Over Barbell Row": "Remo",
+    "Pullups": "Pull-up",
+    "Standing Low-Pulley Deltoid Raise": "Elevaciones laterales",
+    "Leg Extensions": "Extensión de cuádriceps",
+    "Barbell Incline Bench Press - Medium Grip": "Press inclinado con barra",
+    "Standing Military Press": "Press militar con barra",
+    "Machine Bench Press": "Press de pecho en máquina",
+    "Leverage Chest Press": "Press de pecho en máquina",
+    "Dips - Triceps Version": "Fondos en paralelas",
+    "Cable Crossover": "Aperturas en polea",
+    "Side Lateral Raise": "Elevaciones laterales con mancuernas",
+    "Triceps Overhead Extension with Rope": "Extensión de tríceps sobre la cabeza",
+    "Wide-Grip Lat Pulldown": "Jalón al pecho",
+    "Seated Cable Rows": "Remo en polea sentado",
+    "One-Arm Dumbbell Row": "Remo con mancuerna a una mano",
+    "Reverse Machine Flyes": "Pájaros en máquina",
+    "Hack Squat": "Sentadilla hack",
+    "Dumbbell Lunges": "Zancadas con mancuernas",
+    "Thigh Adductor": "Aducción de cadera en máquina",
+    "Standing Calf Raises": "Elevación de talones de pie",
+    "Cable Crunch": "Crunch en polea",
+}
+
 # Correcciones donde los datos de la fuente no calzan con cómo se entrena (grupo push/pull/legs/core).
 GRUPO_FORZADO = {
     "Face Pull": "pull", "Bent Over Low-Pulley Side Lateral": "pull", "Cable Rear Delt Fly": "pull",
@@ -507,8 +536,11 @@ def convertir(ejercicio: dict) -> dict:
 def main() -> None:
     with urllib.request.urlopen(URL, timeout=60) as respuesta:
         fuente = json.load(respuesta)
-    elegidos = [e for e in fuente if e["name"] in TRADUCCIONES and e.get("equipment") in EQUIPO]
-    faltan = set(TRADUCCIONES) - {e["name"] for e in elegidos}
+    elegidos = [e for e in fuente if e["name"] in TRADUCCIONES and e["name"] not in EQUIVALE_A_TUYO
+                and e.get("equipment") in EQUIPO]
+    faltan = (set(TRADUCCIONES) - set(EQUIVALE_A_TUYO)) - {e["name"] for e in elegidos}
+    if set(EQUIVALE_A_TUYO) - set(TRADUCCIONES):
+        sys.exit(f"Equivalencias sin traducción: {sorted(set(EQUIVALE_A_TUYO) - set(TRADUCCIONES))}")
     if faltan:
         sys.exit(f"Estas traducciones no calzan con la fuente: {sorted(faltan)}")
     base = sorted((convertir(e) for e in elegidos), key=lambda e: e["nombre"])
@@ -519,6 +551,8 @@ def main() -> None:
         '"""Base grande de ejercicios (generada por herramientas/generar_base_ejercicios.py: NO editar a mano).\n\n'
         "Fuente: free-exercise-db (https://github.com/yuhonas/free-exercise-db), dominio público.\n"
         'El link del video se arma con base_ejercicios.video_de(nombre).\n"""\n\n'
+        f"# Cambia si cambia la base: la app la vuelve a cargar solo entonces (no en cada apertura).\n"
+        f"VERSION = {hashlib.sha1(json.dumps(base, sort_keys=True).encode()).hexdigest()[:12]!r}\n\n"
         f"BASE = {pprint.pformat(base, width=110, sort_dicts=False)}\n",
         encoding="utf-8", newline="\n",
     )

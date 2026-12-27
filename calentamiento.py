@@ -43,3 +43,14 @@ def series_calentamiento(peso_trabajo_kg: float, salto_kg: float, rep_min: int,
         if anterior + 1e-6 < peso < peso_trabajo_kg - 1e-6:
             series.append((peso, reps))
     return series
+
+
+# Descanso después de cada serie de calentamiento (convención, sin estudio detrás; ver pendientes):
+# corto entre las de calentamiento y un poco más antes de la primera serie de trabajo.
+DESCANSO_ENTRE_SERIES_SEG = 60
+DESCANSO_ANTES_DEL_TRABAJO_SEG = 90
+
+
+def descanso_despues(indice: int, total: int) -> int:
+    """Segundos de descanso después de la serie de calentamiento `indice` (desde 0) de `total`."""
+    return DESCANSO_ANTES_DEL_TRABAJO_SEG if indice == total - 1 else DESCANSO_ENTRE_SERIES_SEG

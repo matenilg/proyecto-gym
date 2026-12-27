@@ -19,9 +19,10 @@ MODO_HIPERTROFIA = {
     "rir_max": 3,
     "descanso_compuesto": "2 a 3 min",
     "descanso_aislado": "1 a 2 min",
-    # El temporizador parte en el mínimo del rango (se ajusta con ±30 s en la pantalla).
-    "descanso_compuesto_seg": 120,
-    "descanso_aislado_seg": 60,
+    # Temporizador (decisión del usuario, 27-12-2026): 3 min en compuestos y 2 en aislados,
+    # el máximo de cada rango. Se ajusta con ±30 s en la pantalla.
+    "descanso_compuesto_seg": 180,
+    "descanso_aislado_seg": 120,
     # Detalle y links en FUENTES.md (revisado por el usuario el 26-12-2026).
     "fuente": (
         "Rango: convención; la hipertrofia es similar en muchos rangos si se entrena cerca "
@@ -209,7 +210,6 @@ VIDEOS = {
 
 
 # ---------- Filtro por tipo de día ----------
-ORDEN_GRUPOS = ["push", "pull", "legs", "core"]
 GRUPOS_POR_DIA = {  # None = todos los ejercicios
     "Upper": {"push", "pull", "core"},
     "Lower": {"legs", "core"},
@@ -223,23 +223,21 @@ def _sin_tildes(texto: str) -> str:
 
 
 def filtrar_ejercicios(ejercicios: list[dict], tipo_dia: str) -> list[dict]:
-    """Los ejercicios que corresponden a ese tipo de día, ordenados por grupo y nombre."""
+    """Los ejercicios que corresponden a ese tipo de día, en orden alfabético (sin importar tildes)."""
     grupos = GRUPOS_POR_DIA[tipo_dia]
     visibles = [e for e in ejercicios if grupos is None or e["grupo"] in grupos]
-
-    def orden(ejercicio):  # sin grupo -> al final
-        grupo = ejercicio["grupo"]
-        posicion = ORDEN_GRUPOS.index(grupo) if grupo in ORDEN_GRUPOS else len(ORDEN_GRUPOS)
-        return posicion, _sin_tildes(ejercicio["nombre"])
-
-    return sorted(visibles, key=orden)
+    return sorted(visibles, key=lambda ejercicio: _sin_tildes(ejercicio["nombre"]))
 
 
 def cargar_configuracion(conexion) -> None:
-    """Crea las tablas y carga (o actualiza) el modo y los ejercicios."""
+    """Crea las tablas y carga (o actualiza) los modos, tus ejercicios y la base grande."""
     db.crear_tablas(conexion)
     for modo in MODOS:
         db.guardar_modo(conexion, **modo)
     modo_id = db.id_del_modo(conexion, MODO_HIPERTROFIA["nombre"])  # los ejercicios parten en hipertrofia
     for ejercicio in EJERCICIOS:
         db.guardar_ejercicio(conexion, modo_id=modo_id, video=VIDEOS.get(ejercicio["nombre"]), **ejercicio)
+    # Fase 3: la base grande, en orden alfabético junto a los tuyos. Import aquí adentro porque
+    # base_ejercicios usa nuevo_ejercicio, que a su vez importa este archivo.
+    from base_ejercicios import cargar_base
+    cargar_base(conexion, modo_id)

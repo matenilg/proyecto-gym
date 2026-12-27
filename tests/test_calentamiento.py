@@ -43,3 +43,9 @@ def test_dominadas_con_lastre_una_serie_sin_lastre():
 @pytest.mark.parametrize("peso", [0, -5])
 def test_sin_peso_de_trabajo_no_hay_calentamiento(peso):
     assert series_calentamiento(peso, INC_LASTRE, 6, "Peso corporal + lastre", "compuesto") == []
+
+
+def test_descanso_entre_calentamientos_y_antes_del_trabajo():
+    from calentamiento import descanso_despues
+    assert [descanso_despues(i, 2) for i in range(2)] == [60, 90]  # la última da paso a la serie de trabajo
+    assert descanso_despues(0, 1) == 90

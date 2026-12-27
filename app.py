@@ -12,8 +12,7 @@ import streamlit as st
 
 import db
 import respaldo
-from base_ejercicios import RANGO_SUGERIDO, buscar, disponibles, etiqueta, video_de
-from calentamiento import series_calentamiento
+from calentamiento import descanso_despues, series_calentamiento
 from configuracion import GRUPOS_POR_DIA, cargar_configuracion, filtrar_ejercicios
 from datos_ejemplo import cargar_datos_ejemplo
 from graficos import grafico_linea
@@ -154,7 +153,7 @@ ejercicio_id = st.selectbox(
 )
 ejercicio = ejercicios[ejercicio_id]
 if ejercicio["provisional"]:
-    st.caption("🆕 Provisional: lo agregaste desde la app y falta aceptarlo (ver «➕ Agregar ejercicio»).")
+    st.caption("🆕 Provisional: lo agregaste a mano y falta aceptarlo (ver ⚙️ Opciones → Agregar ejercicio).")
 
 unidad = st.segmented_control(
     "Unidad", ["kg", "lb"], default=ejercicio["unidad_ingreso"],
@@ -256,17 +255,29 @@ reps_iniciales = repeticiones_iniciales(  # regla en progresion.py (probada)
 rir_inicial = ultima.rir if ultima else 2
 
 # Calentamiento sugerido (Fase 3): antes de la primera serie de hoy, hacia el peso de trabajo.
+# Cada serie es un botón: al tocarlo queda ✅ y parte el descanso (corto entre ellas).
 if not hoy:
     calentamiento = series_calentamiento(peso_inicial_kg, ejercicio["incremento_kg"], ejercicio["rep_min"],
                                          equipo_de(ejercicio), ejercicio["tipo"])
     if calentamiento:
-        texto = " · ".join(
-            (f"sin lastre × {reps}" if ejercicio["suma_peso_corporal"] else
-             f"{formatear_peso(peso_kg, unidad_vista)} × {reps}")
-            for peso_kg, reps in calentamiento)
-        st.caption(f"🔥 Calentamiento: {texto}",
+        st.caption("🔥 Calentamiento: toca cada serie al terminarla para descansar",
                    help="Series de aproximación antes de la primera serie (no se registran). "
-                        "Fuente: Ribeiro 2020 (2 series al 40 % y 80 % del peso de trabajo). Ver FUENTES.md.")
+                        "Fuente: Ribeiro 2020 (2 series al 40 % y 80 % del peso de trabajo). Ver FUENTES.md. "
+                        "Descanso: 1 min entre ellas y 1,5 min antes de la serie de trabajo (convención).")
+        hechas = st.session_state.setdefault("calentamiento_hecho", set())
+        columnas = st.columns(len(calentamiento))
+        for indice, ((peso_kg, reps), columna) in enumerate(zip(calentamiento, columnas)):
+            marca = (base, fecha_iso, ejercicio_id, indice)
+            texto = (f"sin lastre × {reps}" if ejercicio["suma_peso_corporal"]
+                     else f"{formatear_peso(peso_kg, unidad_vista)} × {reps}")
+            with columna:
+                if st.button(("✅ " if marca in hechas else "") + texto, width="stretch",
+                             key=f"{base}_calentamiento_{ejercicio_id}_{indice}"):
+                    hechas.add(marca)
+                    st.session_state["descanso"] = {
+                        "token": f"cal-{ejercicio_id}-{indice}-{datetime.datetime.now().timestamp()}",
+                        "segundos": descanso_despues(indice, len(calentamiento))}
+                    st.rerun()
 
 col_peso, col_reps = st.columns(2)
 with col_peso:
@@ -389,65 +400,34 @@ with st.expander("📋 Importar desde notas", expanded=False):
             st.session_state["importaciones"] = numero_importacion + 1  # limpia el cuadro de texto
             st.rerun()
 
-# ---------- Agregar ejercicio (provisional + propuesta) ----------
-# Se puede usar al tiro; "Proponer" abre un issue de GitHub para pasarlo a configuracion.py.
-with st.expander("➕ Agregar ejercicio", expanded=False):
-    modo_id = db.id_del_modo(conexion, "hipertrofia")  # los nuevos parten en hipertrofia (como los 38)
+# ---------- Agregar ejercicio a mano (provisional + propuesta), escondido en ⚙️ Opciones ----------
+# La base grande ya está entera en el selector: esto es solo para uno que no esté en ninguna lista.
+# "Proponer" abre un issue de GitHub para pasarlo a configuracion.py.
+with opciones:
+    st.divider()
+    st.markdown("**➕ Agregar ejercicio a mano**")
+    st.caption(f"Ya tienes {len(ejercicios)} en la lista. Úsalo solo si el tuyo no aparece.")
+    modo_id = db.id_del_modo(conexion, "hipertrofia")  # los nuevos parten en hipertrofia (como los demás)
     rango_modo = db.rango_del_modo(conexion, modo_id)
-
-    # Base grande (Fase 3): buscar llena el formulario, con el video incluido. Se puede editar antes de agregar.
-    nombres_tuyos = [e["nombre"] for e in ejercicios.values()]
-    busqueda = st.text_input(f"🔎 Buscar en la base ({len(disponibles(nombres_tuyos))} ejercicios)",
-                             placeholder="ej. curl martillo, prensa, hombros", key=f"{base}_buscar_base")
-    resultados = buscar(busqueda, disponibles(nombres_tuyos))
-    elegido = None
-    if busqueda.strip():
-        if resultados:
-            elegido = st.selectbox(f"{len(resultados)} resultados", resultados, index=None,
-                                   format_func=etiqueta, placeholder="Elige uno para llenar el formulario",
-                                   key=f"{base}_elegido_base_{busqueda}")
-        else:
-            st.caption("Sin resultados: prueba otra palabra, o escríbelo a mano abajo.")
-    # Valores iniciales del formulario: los del elegido, o vacíos. La key cambia con el elegido,
-    # así el formulario se vuelve a llenar al elegir otro.
-    inicial = elegido or {"nombre": "", "grupo": "push", "tipo": "compuesto", "equipo": "Barra", "mancuernas": 2}
-    sufijo = inicial["nombre"]
-    rango_inicial = RANGO_SUGERIDO[inicial["tipo"]] if elegido else (8, 12)
-
     with st.form(f"{base}_nuevo_ejercicio", clear_on_submit=False, border=False):
-        nombre_nuevo = st.text_input("Nombre", value=inicial["nombre"], placeholder="ej. Press Arnold",
-                                     key=f"{base}_nombre_nuevo_{sufijo}")
-        col_grupo, col_tipo = st.columns(2)
-        with col_grupo:
-            grupo_nuevo = st.selectbox("Grupo", list(GRUPOS), index=list(GRUPOS).index(inicial["grupo"]),
-                                       format_func=GRUPOS.get, key=f"{base}_grupo_nuevo_{sufijo}")
-        with col_tipo:
-            tipo_nuevo = st.selectbox("Tipo", ["compuesto", "aislado"],
-                                      index=["compuesto", "aislado"].index(inicial["tipo"]),
-                                      help="Compuesto: varias articulaciones (más descanso).",
-                                      key=f"{base}_tipo_nuevo_{sufijo}")
+        nombre_nuevo = st.text_input("Nombre", placeholder="ej. Remo Meadows")
+        grupo_nuevo = st.selectbox("Grupo", list(GRUPOS), format_func=GRUPOS.get)
+        tipo_nuevo = st.selectbox("Tipo", ["compuesto", "aislado"],
+                                  help="Compuesto: varias articulaciones (más descanso).")
         equipo_nuevo = st.selectbox(
-            "Equipo", list(EQUIPOS), index=list(EQUIPOS).index(inicial["equipo"]),
+            "Equipo", list(EQUIPOS),
             format_func=lambda e: f"{e} (saltos de {formatear_peso(EQUIPOS[e]['incremento_kg'], EQUIPOS[e]['unidad_ingreso'])})",
-            key=f"{base}_equipo_nuevo_{sufijo}",
         )
         mancuernas_nuevo = st.segmented_control(
-            "Mancuernas (solo si el equipo es Mancuernas)", [1, 2], default=inicial["mancuernas"] or 2,
-            required=True, format_func=lambda n: "Una (unilateral)" if n == 1 else "Dos",
-            key=f"{base}_mancuernas_nuevo_{sufijo}",
+            "Mancuernas (solo si el equipo es Mancuernas)", [1, 2], default=2, required=True,
+            format_func=lambda n: "Una (unilateral)" if n == 1 else "Dos",
         )
         col_min, col_max = st.columns(2)
         with col_min:
-            rep_min_nuevo = st.number_input("Reps mínimo", min_value=rango_modo[0], max_value=rango_modo[1],
-                                            value=rango_inicial[0], key=f"{base}_min_nuevo_{sufijo}")
+            rep_min_nuevo = st.number_input("Reps mínimo", min_value=rango_modo[0], max_value=rango_modo[1], value=8)
         with col_max:
-            rep_max_nuevo = st.number_input("Reps máximo", min_value=rango_modo[0], max_value=rango_modo[1],
-                                            value=rango_inicial[1], key=f"{base}_max_nuevo_{sufijo}")
-        video_nuevo = st.text_input("Video de YouTube (opcional)",
-                                    value=video_de(inicial["nombre"]) if elegido else "",
-                                    placeholder="Pega el link de Compartir", key=f"{base}_video_nuevo_{sufijo}",
-                                    help="Los de la base traen una búsqueda en YouTube; puedes cambiarla "
-                                         "por un video puntual.")
+            rep_max_nuevo = st.number_input("Reps máximo", min_value=rango_modo[0], max_value=rango_modo[1], value=12)
+        video_nuevo = st.text_input("Video de YouTube (opcional)", placeholder="Pega el link de Compartir")
         agregar = st.form_submit_button("Agregar", type="primary", width="stretch")
 
     if agregar:
