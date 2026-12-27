@@ -6,13 +6,28 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run tipos && vite build",
+    "preview": "vite preview",
     "test": "vitest run",
-    "tipos": "tsc --noEmit"
+    "tipos": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "e2e": "playwright test",
+    "lint": "biome check .",
+    "formato": "biome check --write .",
+    "todo": "npm run lint && npm test && npm run build && npm run e2e"
   },
   "devDependencies": {
-    "typescript": "^7.1.2",
+    "@biomejs/biome": "^2.6.12",
+    "@capacitor/cli": "^9.2.1",
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
     "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1"
   }
 }

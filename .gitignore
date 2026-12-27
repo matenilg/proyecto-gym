@@ -20,3 +20,6 @@ Aprendizajes.md
 # v2 (TypeScript): librerías instaladas por npm y la app armada (se regeneran)
 v2/node_modules/
 v2/dist/
+v2/dev-dist/
+v2/test-results/
+v2/playwright-report/

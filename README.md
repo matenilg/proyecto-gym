@@ -43,14 +43,23 @@ Proyecto-Gym/
 │   ├── generar_iconos.py  Genera docs/iconos/*.png desde icono.svg (usa Edge, sin librerías).
 │   └── propuestas_iconos.html  Propuestas de ícono y paleta (elegido: B). Se abre en el navegador.
 ├── v2/                    Fornnido v2 en TypeScript (Fase 4, en construcción). Proyecto aparte de la v1.
-│   ├── package.json       Librerías (Vite, TypeScript, Vitest) y comandos (npm run ...).
+│   ├── package.json       Librerías y comandos (npm run ...). package-lock.json fija las versiones exactas.
 │   ├── tsconfig.json      Configuración de TypeScript (modo estricto).
-│   ├── vite.config.ts     Configuración de Vite (rutas relativas para GitHub Pages).
+│   ├── vite.config.ts     Vite + Svelte + PWA (manifiesto, service worker) + Vitest.
+│   ├── svelte.config.js   Permite TypeScript dentro de los componentes Svelte.
+│   ├── playwright.config.ts  Pruebas en navegador (simula un Pixel 7; en el PC usa Edge).
+│   ├── capacitor.config.ts   Nombre e identificador para la futura APK de Android.
+│   ├── biome.json         Reglas de formato y revisión del código.
 │   ├── index.html         Página de la v2.
-│   ├── src/main.ts        Punto de entrada de la v2.
+│   ├── public/iconos/     Íconos de Fornnido (copia de docs/iconos).
+│   ├── src/main.ts        Punto de entrada: monta App.svelte.
+│   ├── src/App.svelte     Pantalla principal (en construcción).
+│   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.
 │   ├── src/logica/        Lógica pura traducida de la v1, cada archivo con su .test.ts al lado.
+│   ├── e2e/               Pruebas en navegador (Playwright).
 │   ├── node_modules/      Librerías instaladas por npm. No se sube a GitHub.
 │   └── dist/              La app armada (npm run build). No se sube a GitHub.
+├── .github/workflows/pruebas.yml  GitHub Actions: corre las pruebas de v1 y v2 en cada push.
 ├── herramientas/
 │   └── generar_base_ejercicios.py  Genera base_ejercicios_datos.py (traducciones; necesita internet).
 ├── docs/                  Lo que publica GitHub Pages. TODO GENERADO: no editar a mano.
@@ -96,4 +105,7 @@ Próximamente (Fase 1): versión para el teléfono.
 cd v2; npm test                              # (v2) correr las pruebas de TypeScript
 cd v2; npm run dev                           # (v2) abrir la v2 en el PC mientras se desarrolla
 cd v2; npm run build                         # (v2) verificar tipos y armar la app en v2/dist
+cd v2; npm run e2e                           # (v2) pruebas en navegador (Playwright)
+cd v2; npm run formato                       # (v2) ordenar el formato del código (Biome)
+cd v2; npm run todo                          # (v2) todo junto: estilo, pruebas, tipos, armado y navegador
 ```

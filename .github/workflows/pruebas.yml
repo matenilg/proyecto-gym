@@ -1,0 +1,42 @@
+# GitHub Actions: en cada push (y pull request) corre todas las pruebas en los servidores de GitHub.
+# Si algo falla, el commit queda marcado con ❌ en GitHub y llega un aviso por correo.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # botón «Run workflow» para correrlas a mano
+
+jobs:
+  v1:
+    name: v1 (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  v2:
+    name: v2 (TypeScript)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
+      - run: npm ci # instala exactamente lo de package-lock.json
+      - run: npx biome ci . # estilo y errores comunes (sin cambiar archivos)
+      - run: npm test # lógica (Vitest)
+      - run: npm run build # tipos (svelte-check) y armado
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e # en un navegador de verdad (Playwright)

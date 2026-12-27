@@ -1,7 +1,12 @@
 // Mismos casos que tests/test_progresion.py (v1), uno por uno.
 import { describe, expect, it } from "vitest";
 import {
-  repeticionesIniciales, resumenSesion, serie, sugerirProximaSesion, type ConfigEjercicio, type Sesion,
+  type ConfigEjercicio,
+  repeticionesIniciales,
+  resumenSesion,
+  type Sesion,
+  serie,
+  sugerirProximaSesion,
 } from "./progresion";
 import { lbAKg } from "./unidades";
 
@@ -79,7 +84,11 @@ describe("casos borde decididos", () => {
   });
 
   it("una mejora reinicia el estancamiento", () => {
-    const historial = [...repetir(sesion(60, [10, 9, 8]), 3), sesion(60, [10, 10, 8]), ...repetir(sesion(60, [10, 10, 8]), 2)];
+    const historial = [
+      ...repetir(sesion(60, [10, 9, 8]), 3),
+      sesion(60, [10, 10, 8]),
+      ...repetir(sesion(60, [10, 10, 8]), 2),
+    ];
     expect(sugerirProximaSesion(historial, CONFIG).accion).toBe("mantener");
   });
 

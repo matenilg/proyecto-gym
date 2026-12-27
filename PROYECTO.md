@@ -109,6 +109,7 @@ Plan completo: `PLAN_FASE4.md`. Elegida la opción A (TypeScript, app web instal
 
 - [ ] 1. Medir cuánto demora en abrir la v1 en el teléfono (línea base). Lo hace el usuario.
 - [x] 2. Proyecto `v2/` con Vite, TypeScript y Vitest (avisados antes de instalar). La app armada pesa 3 KB y en el PC carga en ~0,15 s.
+- [x] 2b. Las 6 herramientas aprobadas por el usuario quedaron configuradas: Svelte, vite-plugin-pwa, Playwright, Capacitor (sin APK aún), Biome y GitHub Actions. `npm run todo` pasa completo.
 - [ ] 3. Traducir la lógica con sus pruebas:
   - [x] `unidades`
   - [x] `progresion` (los 22 casos de la v1, más el redondeo igual a Python)
@@ -184,6 +185,11 @@ Plan completo: `PLAN_FASE4.md`. Elegida la opción A (TypeScript, app web instal
   - v2 en TypeScript en la carpeta `v2/`, sin tocar la v1.
   - Nombres en español en camelCase (`sugerirProximaSesion`), la costumbre de TypeScript. En Python siguen en snake_case. Mismo criterio de idioma, distinta convención de cada lenguaje.
   - `redondear()` copia el `round()` de Python (empates al par) para que la v2 dé los mismos números que la v1.
+  - TypeScript 6.0 en vez de 7: `svelte-check` solo tiene soporte experimental de la 7. Se cambia cuando sea estable.
+  - Biome no ve el uso de variables en el HTML de los `.svelte`: ahí se apagan 4 reglas, que `svelte-check` ya cubre.
+  - Playwright usa el Edge instalado en el PC (no descarga otro navegador); en GitHub Actions usa Chromium.
+  - Capacitor: identificador de la app `io.github.matenilg.fornnido`. Una vez publicado en Android no se cambia.
+  - GitHub Actions solo prueba (v1 y v2). Cómo publicar la v2 se decide en el paso 6.
 
 - **Fase 3 (27-12-2026):**
   - Temporizador en JavaScript (componente v2 de Streamlit, sin iframe), con la hora de término guardada en el teléfono. Parte en el **mínimo** del descanso del modo. Se probó en el PC y en la versión stlite.

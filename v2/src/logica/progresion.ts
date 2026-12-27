@@ -171,7 +171,10 @@ export function sugerirProximaSesion(historial: Sesion[], config: ConfigEjercici
  * - Sin historial: el mínimo del rango.
  */
 export function repeticionesIniciales(
-  seriesDeHoy: Serie[], sesionAnterior: Sesion | null, accion: Accion | null, repMin: number,
+  seriesDeHoy: Serie[],
+  sesionAnterior: Sesion | null,
+  accion: Accion | null,
+  repMin: number,
 ): number {
   if (seriesDeHoy.length > 0) return seriesDeHoy[seriesDeHoy.length - 1].repeticiones;
   if (accion === "subir" || accion === "bajar" || !sesionAnterior || sesionAnterior.length === 0) return repMin;

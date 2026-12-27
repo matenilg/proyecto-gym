@@ -33,13 +33,20 @@
 - Pruebas con pytest.
 
 **v2** (Fase 4, carpeta `v2/`):
-- TypeScript: el lenguaje, en modo estricto.
+- TypeScript 6: el lenguaje, en modo estricto. Se pasa a la 7 cuando las herramientas de Svelte la soporten de forma estable.
 - Node.js y npm: ejecutan las herramientas e instalan las librerías.
 - Vite: servidor de desarrollo y armado de la app para publicar.
-- Vitest: pruebas (el equivalente de pytest).
+- Svelte 5: las pantallas (componentes `.svelte`). `svelte-check` revisa sus tipos.
+- vite-plugin-pwa: genera el service worker y el manifiesto. Hace la app instalable, sin internet, y avisa cuando hay una versión nueva.
+- Vitest: pruebas de la lógica (el equivalente de pytest).
+- Playwright: pruebas en un navegador de verdad, simulando un teléfono. En el PC usa Edge.
+- Biome: formato y revisión del código.
+- Capacitor: empaqueta la app como APK de Android. Ya está configurado; la APK se arma cuando la v2 funcione (requiere el SDK de Android).
 - SQLite en el navegador, con el mismo esquema que la v1 para que los datos pasen tal cual. La librería se elige en el paso 4 del plan.
-- Service worker y manifiesto: app instalable que funciona sin internet, como la v1.
+- GitHub Actions: corre las pruebas de la v1 y la v2 en cada push.
 - Publicación en GitHub Pages.
+
+Para dar algo por listo en la v2: `cd v2; npm run todo` (estilo, pruebas, tipos, armado y pruebas en navegador).
 
 Cualquier herramienta nueva se agrega a esta lista cuando la apruebe.
 
