@@ -16,3 +16,7 @@ Aprendizajes.md
 
 # Configuración local de Claude Code
 .claude/settings.local.json
+
+# v2 (TypeScript): librerías instaladas por npm y la app armada (se regeneran)
+v2/node_modules/
+v2/dist/

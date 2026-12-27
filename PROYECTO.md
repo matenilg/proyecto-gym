@@ -23,7 +23,7 @@ No es un clon de Hevy. La diferencia es la sugerencia explicable de la próxima 
 
 ## Stack
 
-Python, SQLite y Streamlit. Explicar las decisiones y avanzar en pasos pequeños (el usuario sabe Python hasta clases y herencia, y SQL hasta HAVING).
+v1: Python, SQLite y Streamlit (en el teléfono, con stlite). v2 (Fase 4, en construcción): TypeScript, SQLite en el navegador, Vite y Vitest, en la carpeta `v2/`. Explicar las decisiones y avanzar en pasos pequeños (el usuario sabe Python hasta clases y herencia, y SQL hasta HAVING).
 
 ## Cómo trabajamos: MVP primero, después se amplía
 
@@ -103,6 +103,24 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
 - [x] Base de ejercicios grande (`base_ejercicios.py`): 400 ejercicios de free-exercise-db (dominio público), traducidos y **cargados directo** en el selector junto a tus 38, en orden alfabético y con las mismas categorías (grupo, tipo, equipo, rango y video). «Agregar ejercicio» quedó en ⚙️ Opciones, solo para crear uno a mano.
 - [x] Modo fuerza (`configuracion.py`, `MODO_FUERZA`): 3–6 reps, RIR 1–3, descanso 3–5 min. Se elige por ejercicio en ⚙️ Opciones.
 
+### Fase 4: Fornnido v2, que abra al instante (iniciada el 27-12-2026)
+
+Plan completo: `PLAN_FASE4.md`. Elegida la opción A (TypeScript, app web instalable): el usuario partió el plan sin elegir otra opción. Motivo: la v1 demora 10 a 15 s en abrir porque arranca Python en el navegador. La v1 sigue siendo la oficial hasta que la v2 la iguale.
+
+- [ ] 1. Medir cuánto demora en abrir la v1 en el teléfono (línea base). Lo hace el usuario.
+- [x] 2. Proyecto `v2/` con Vite, TypeScript y Vitest (avisados antes de instalar). La app armada pesa 3 KB y en el PC carga en ~0,15 s.
+- [ ] 3. Traducir la lógica con sus pruebas:
+  - [x] `unidades`
+  - [x] `progresion` (los 22 casos de la v1, más el redondeo igual a Python)
+  - [ ] `metricas`
+  - [ ] `calentamiento`
+  - [ ] `importar_notas`
+  - [ ] base de ejercicios
+- [ ] 4. Capa de datos (mismo esquema SQLite; importar el respaldo `.db` de la v1).
+- [ ] 5. Pantallas.
+- [ ] 6. Uso sin internet y publicación en `/v2`.
+- [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
+
 ## Pendientes
 
 - [ ] Cargar la rutina real (ejercicios por sesión, series, repeticiones, cargas de trabajo actuales).
@@ -161,6 +179,11 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
   - El respaldo se arma en cada ejecución de la app: se volverá lento cuando la base crezca.
 
 ## Decisiones tomadas
+
+- **Fase 4 (27-12-2026):**
+  - v2 en TypeScript en la carpeta `v2/`, sin tocar la v1.
+  - Nombres en español en camelCase (`sugerirProximaSesion`), la costumbre de TypeScript. En Python siguen en snake_case. Mismo criterio de idioma, distinta convención de cada lenguaje.
+  - `redondear()` copia el `round()` de Python (empates al par) para que la v2 dé los mismos números que la v1.
 
 - **Fase 3 (27-12-2026):**
   - Temporizador en JavaScript (componente v2 de Streamlit, sin iframe), con la hora de término guardada en el teléfono. Parte en el **mínimo** del descanso del modo. Se probó en el PC y en la versión stlite.

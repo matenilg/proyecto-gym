@@ -42,6 +42,15 @@ Proyecto-Gym/
 │   ├── icono.svg          Ícono de Fornnido (martillo y yunque). Fuente de los PNG.
 │   ├── generar_iconos.py  Genera docs/iconos/*.png desde icono.svg (usa Edge, sin librerías).
 │   └── propuestas_iconos.html  Propuestas de ícono y paleta (elegido: B). Se abre en el navegador.
+├── v2/                    Fornnido v2 en TypeScript (Fase 4, en construcción). Proyecto aparte de la v1.
+│   ├── package.json       Librerías (Vite, TypeScript, Vitest) y comandos (npm run ...).
+│   ├── tsconfig.json      Configuración de TypeScript (modo estricto).
+│   ├── vite.config.ts     Configuración de Vite (rutas relativas para GitHub Pages).
+│   ├── index.html         Página de la v2.
+│   ├── src/main.ts        Punto de entrada de la v2.
+│   ├── src/logica/        Lógica pura traducida de la v1, cada archivo con su .test.ts al lado.
+│   ├── node_modules/      Librerías instaladas por npm. No se sube a GitHub.
+│   └── dist/              La app armada (npm run build). No se sube a GitHub.
 ├── herramientas/
 │   └── generar_base_ejercicios.py  Genera base_ejercicios_datos.py (traducciones; necesita internet).
 ├── docs/                  Lo que publica GitHub Pages. TODO GENERADO: no editar a mano.
@@ -52,6 +61,7 @@ Proyecto-Gym/
 │
 ├── PROYECTO.md            Objetivo, fases, reglas, decisiones y pendientes.
 ├── FUENTES.md             Fuentes de los modos y del calentamiento (las de Fase 3, por revisar).
+├── PLAN_FASE4.md          Plan de la Fase 4: Fornnido v2 en TypeScript.
 ├── PLAN_FASE3.md          Plan y diseño de la Fase 3 (implementada el 27-12-2026).
 ├── CLAUDE.md              Instrucciones para trabajar con Claude Code.
 ├── README.md              Este archivo.
@@ -83,4 +93,7 @@ Próximamente (Fase 1): versión para el teléfono.
 .venv\Scripts\python.exe construir_web.py    # rearmar la app del teléfono (luego commit + push de docs/)
 .venv\Scripts\python.exe diseno\generar_iconos.py  # solo si cambia el ícono
 .venv\Scripts\python.exe herramientas\generar_base_ejercicios.py  # solo si cambian las traducciones
+cd v2; npm test                              # (v2) correr las pruebas de TypeScript
+cd v2; npm run dev                           # (v2) abrir la v2 en el PC mientras se desarrolla
+cd v2; npm run build                         # (v2) verificar tipos y armar la app en v2/dist
 ```
