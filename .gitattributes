@@ -1,0 +1,7 @@
+# Fin de línea: todos los archivos de texto se guardan con LF (estilo Linux/Mac), también en Windows.
+# Evita las advertencias "LF will be replaced by CRLF" en cada commit.
+* text=auto eol=lf
+
+# Archivos binarios: Git no debe tocarlos.
+*.png binary
+*.db binary

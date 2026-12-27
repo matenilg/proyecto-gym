@@ -94,6 +94,8 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 
 ### Fase 3: más adelante
 
+Plan propuesto (orden, diseño y decisiones pendientes): ver `PLAN_FASE3.md`.
+
 - Modo fuerza.
 - Temporizador de descanso.
 - Base de ejercicios grande.
@@ -127,13 +129,25 @@ Escribir casos de prueba para la función de progresión, por ejemplo:
 - [x] Fase 2 completa en código: hora de la sesión, agregar ejercicios (provisional + propuesta) y fecha local en el teléfono. Total: 170 pruebas pasan.
 - [ ] Aceptar o rechazar ejercicios propuestos: pedirle a Claude «revisa las propuestas» (lee los issues abiertos de GitHub). Solo se consideran issues abiertos por Matenilg, y la línea se revisa antes de pegarla (el repositorio es público: cualquiera podría abrir uno).
 - [ ] Probar en el teléfono: registrar, respaldo e importar desde notas.
-- [ ] Probar los pasos 4 a 6 en el PC y ajustar lo incómodo (el gráfico no se ha revisado a la vista).
+- [x] Revisión visual de todas las pantallas en tamaño de teléfono (27-12-2026, con datos de ejemplo): hallazgos en la lista «Revisión del 27-12-2026».
 - [x] Editar el incremento de un ejercicio desde la app (hoy se edita en `configuracion.py`); útil al cambiar de gym.
 - [x] Paso 5: sugerencia y "última vez" en la pantalla; el motivo sale en la unidad del ejercicio; se muestran descanso y fuente del modo. Total: 63 pruebas pasan.
 - [x] Fuentes del modo hipertrofia revisadas por el usuario y cargadas en la app (ver FUENTES.md).
 - [x] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
+- [ ] Revisión del 27-12-2026 (pantallas + código), POR APROBAR antes de corregir:
+  - Error: el nombre del archivo de respaldo usa la fecha en UTC (en el teléfono, después de las 21:00 sale la de mañana).
+  - Error: un nombre de ejercicio con comillas (ej. Press "Arnold") rompe la línea de la propuesta para configuracion.py.
+  - Error: después de «Bajar», las reps prellenadas quedan bajo el mínimo (Pull-up de ejemplo: 4 con rango 6–10).
+  - Gráficos: el eje Y parte en 0 y aplana los cambios (1RM de 80 a 82 se ve plano); fechas en inglés («Thu 03»); líneas azules fuera de la paleta. Propuesta: gráficos con Altair (viene con Streamlit): eje ajustado, fechas dd/mm, línea lava con puntos.
+  - El texto del modo y la fuente ocupa ~5 líneas y empuja el formulario hacia abajo en el teléfono. Propuesta: una línea corta y la fuente en un ícono de ayuda.
+  - «Estancado: 60 kg» + «Estancado: 4 sesiones…» repite la palabra.
+  - Reps prellenadas con la ÚLTIMA serie de la sesión anterior (la más cansada: Remo 7) en vez de la primera (9).
+  - Importar notas: un nombre desconocido podría sugerir parecidos («¿Quisiste decir Sentadilla con barra?»).
+  - Agregar ejercicio: el campo «Mancuernas» se ve siempre, aunque el equipo no sea mancuernas.
+  - Service worker: ligar el nombre del caché a la versión de stlite, para borrar archivos viejos al actualizar.
+  - El respaldo se arma en cada ejecución de la app: se volverá lento cuando la base crezca.
 
 ## Decisiones tomadas
 

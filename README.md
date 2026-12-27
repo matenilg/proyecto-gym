@@ -42,12 +42,14 @@ Proyecto-Gym/
 │
 ├── PROYECTO.md            Objetivo, fases, reglas, decisiones y pendientes.
 ├── FUENTES.md             Fuentes de los parámetros del modo (revisadas).
+├── PLAN_FASE3.md          Propuesta de orden y diseño de la Fase 3 (sin código, por revisar).
 ├── CLAUDE.md              Instrucciones para trabajar con Claude Code.
 ├── README.md              Este archivo.
 ├── .streamlit/config.toml Colores de la app (tema de la forja). Lo usan el PC y el teléfono.
 ├── requirements.txt       Librerías del proyecto con versión fija.
 ├── pytest.ini             Configuración de las pruebas.
 ├── .gitignore             Lo que Git no sube.
+├── .gitattributes         Fin de línea LF en todos los archivos (evita las advertencias LF/CRLF).
 │
 │   Solo en el PC (no se suben a GitHub):
 ├── Aprendizajes.md        Bitácora personal de lo aprendido.
