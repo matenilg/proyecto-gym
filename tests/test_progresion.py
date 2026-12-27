@@ -136,3 +136,28 @@ def test_resumen_sesion():
 def test_sin_historial_da_error():
     with pytest.raises(ValueError):
         sugerir_proxima_sesion([], CONFIG)
+
+
+# ---------- Repeticiones con que se prellena el formulario ----------
+
+from progresion import repeticiones_iniciales
+
+ANTERIOR = [Serie(60, 9, 1), Serie(60, 8, 1), Serie(60, 7, 1)]
+
+
+def test_reps_iniciales_con_series_hoy_usa_la_ultima_de_hoy():
+    assert repeticiones_iniciales([Serie(60, 10, 2), Serie(60, 8, 1)], ANTERIOR, "mantener", 6) == 8
+
+
+def test_reps_iniciales_usa_la_primera_serie_de_la_vez_anterior():
+    assert repeticiones_iniciales([], ANTERIOR, "estancado", 6) == 9  # no la última (7)
+
+
+@pytest.mark.parametrize("accion", ["subir", "bajar"])
+def test_reps_iniciales_al_cambiar_de_peso_parte_en_el_minimo(accion):
+    # Antes, tras «bajar» quedaba en 4 con rango 6–10.
+    assert repeticiones_iniciales([], [Serie(7.5, 5, 1), Serie(7.5, 4, 1)], accion, 6) == 6
+
+
+def test_reps_iniciales_primera_vez():
+    assert repeticiones_iniciales([], None, None, 8) == 8

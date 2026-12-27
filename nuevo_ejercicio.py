@@ -7,6 +7,7 @@ Flujo (opción C):
    conserva sus series porque se guarda por nombre); rechazar = cerrar el issue y borrarlo en la app.
 """
 
+import json
 import re
 import unicodedata
 from urllib.parse import quote, urlencode
@@ -123,11 +124,16 @@ def _salto_como_texto(ejercicio: dict) -> str:
     return f"{incremento_kg:g}"
 
 
+def _texto(valor: str) -> str:
+    """Un texto entre comillas, válido en Python aunque tenga comillas o barras: 'Press "A"' -> "Press \\"A\\""."""
+    return json.dumps(valor, ensure_ascii=False)
+
+
 def linea_configuracion(ejercicio: dict) -> str:
     """El texto para pegar en EJERCICIOS de configuracion.py, con el mismo estilo del archivo."""
     extra = ',\n     "suma_peso_corporal": True' if ejercicio.get("suma_peso_corporal") else ""
     return (
-        f'    {{"nombre": "{ejercicio["nombre"]}", "rep_min": {ejercicio["rep_min"]}, '
+        f'    {{"nombre": {_texto(ejercicio["nombre"])}, "rep_min": {ejercicio["rep_min"]}, '
         f'"rep_max": {ejercicio["rep_max"]}, "incremento_kg": {_salto_como_texto(ejercicio)},\n'
         f'     "unidad_ingreso": "{ejercicio["unidad_ingreso"]}", "mancuernas": {ejercicio["mancuernas"]}, '
         f'"tipo": "{ejercicio["tipo"]}", "grupo": "{ejercicio["grupo"]}"{extra}}},'
@@ -135,7 +141,7 @@ def linea_configuracion(ejercicio: dict) -> str:
 
 
 def linea_video(nombre: str, video: str | None) -> str:
-    return f'    "{nombre}": "{video}",' if video else f"    # (sin video para {nombre})"
+    return f"    {_texto(nombre)}: {_texto(video)}," if video else f"    # (sin video para {nombre})"
 
 
 def url_propuesta(ejercicio: dict, video: str | None) -> str:

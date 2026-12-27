@@ -104,10 +104,10 @@ def test_al_subir_de_peso_las_reps_parten_del_minimo(app):
     assert app.number_input[1].value == 6
 
 
-def test_si_no_sube_las_reps_son_las_de_la_ultima_serie(app):
+def test_si_mantiene_las_reps_son_las_de_la_primera_serie_anterior(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(2).run()  # Pull over: mantener; última serie 12/11/10 -> 10
-    assert app.number_input[1].value == 10
+    app.selectbox[0].set_value(2).run()  # Pull over: mantener; vez anterior 12/11/10 -> 12 (la más fresca)
+    assert app.number_input[1].value == 12
 
 def test_importar_desde_notas_en_pantalla(app):
     app.text_area[0].set_value("22/12\nBanca 60x10, 60x9\nPress francés 30x10").run()

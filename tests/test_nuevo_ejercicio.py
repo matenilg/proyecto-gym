@@ -157,3 +157,11 @@ def test_salto_ajustado_se_escribe_legible():
     barra = arnold(equipo="Barra")
     barra["incremento_kg"] = 2.5
     assert '"incremento_kg": 2.5,' in linea_configuracion(barra)
+
+@pytest.mark.parametrize("nombre", ['Press "Arnold"', "Curl \\ barra", "Remo T"])
+def test_nombres_raros_no_rompen_la_linea(nombre):
+    e = arnold(nombre=nombre)
+    resultado = eval(linea_configuracion(e).strip().rstrip(","), {"INC_MANCUERNA": INC_MANCUERNA})
+    assert resultado["nombre"] == nombre
+    video = "https://www.youtube.com/watch?v=pLWGR3sMz2c"
+    assert eval("{" + linea_video(nombre, video).strip().rstrip(",") + "}") == {nombre: video}

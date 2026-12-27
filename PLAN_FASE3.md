@@ -16,8 +16,6 @@ Ya adelantado: **app instalable (Fornnido)**, hecha el 26-12-2026.
 | 2 | Calentamiento sugerido | Usa datos que la app ya tiene (el peso de trabajo de hoy) | Chico |
 | 3 | Base de ejercicios grande | Hace más fácil «Agregar ejercicio» (buscar en vez de escribir todo) | Mediano |
 | 4 | Modo fuerza | Necesita fuentes revisadas por ti, como el modo hipertrofia | Mediano |
-| 5 | Asistente con IA | Lo más complejo: claves, costo, privacidad | Grande |
-| 6 | Más de un usuario | Hoy cada teléfono ya tiene sus propios datos; quizá no haga falta | Chico a mediano |
 
 ---
 
@@ -99,7 +97,9 @@ Ya adelantado: **app instalable (Fornnido)**, hecha el 26-12-2026.
 
 ---
 
-## 5. Asistente con IA
+## 5. Asistente con IA (DESCARTADO por ahora, 27-12-2026)
+
+Decisión del usuario: no se desarrolla por ahora. Queda el análisis por si se retoma.
 
 **Idea:** preguntarle cosas como «¿por qué me sugiere bajar el remo?» y que responda con tus datos y con las fuentes de `FUENTES.md`.
 
@@ -119,7 +119,9 @@ Ya adelantado: **app instalable (Fornnido)**, hecha el 26-12-2026.
 
 ---
 
-## 6. Más de un usuario
+## 6. Más de un usuario (DESCARTADO, 27-12-2026)
+
+Decisión del usuario: innecesario, porque cada teléfono ya guarda sus propios datos.
 
 **Lo que ya pasa hoy:** cada teléfono tiene su propia base. Si otra persona instala Fornnido en **su** teléfono, ya tiene sus datos separados.
 
@@ -131,4 +133,4 @@ Ya adelantado: **app instalable (Fornnido)**, hecha el 26-12-2026.
 
 ## Mejoras chicas que salieron de la revisión del 27-12-2026
 
-No son de la Fase 3: son ajustes a lo que ya existe. Están en los pendientes de `PROYECTO.md`, a la espera de tu aprobación.
+No son de la Fase 3. Las aprobadas ya se corrigieron; las que quedan opcionales están en los pendientes de `PROYECTO.md`.

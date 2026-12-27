@@ -14,10 +14,11 @@ import db
 import respaldo
 from configuracion import GRUPOS_POR_DIA, cargar_configuracion, filtrar_ejercicios
 from datos_ejemplo import cargar_datos_ejemplo
+from graficos import grafico_linea
 from importar_notas import RIR_POR_DEFECTO, importar, interpretar
 from metricas import hora_local, progreso_1rm, resumen_horario
 from nuevo_ejercicio import EQUIPOS, GRUPOS, armar_ejercicio, normalizar_video, url_propuesta, validar
-from progresion import resumen_sesion, sugerir_proxima_sesion
+from progresion import repeticiones_iniciales, resumen_sesion, sugerir_proxima_sesion
 from unidades import a_kg, desde_kg, formatear_peso
 
 RUTAS = db.rutas_de_bases()  # en el teléfono solo "Real" (en /mnt); en el PC también "Ejemplo"
@@ -96,7 +97,7 @@ with st.sidebar:
             "Fecha": pd.to_datetime([f for f, _ in historial_pc]),
             "Peso corporal (kg)": [p for _, p in historial_pc],
         }).set_index("Fecha")
-        st.line_chart(tabla_pc, height=150)
+        st.altair_chart(grafico_linea(tabla_pc, "Peso corporal (kg)", alto=150), width="stretch")
         (fecha_inicio, peso_inicio), (_, peso_actual) = historial_pc[0], historial_pc[-1]
         cambio = f"{peso_actual - peso_inicio:+.1f}".replace(".", ",")
         st.caption(f"{cambio} kg desde el {fecha_inicio[8:10]}/{fecha_inicio[5:7]}/{fecha_inicio[:4]}")
@@ -110,7 +111,7 @@ with st.sidebar:
     st.subheader("Respaldo")
     st.download_button(
         "⬇️ Descargar respaldo", data=respaldo.exportar(ruta),
-        file_name=respaldo.nombre_archivo(datetime.date.today().isoformat()),
+        file_name=respaldo.nombre_archivo(hoy_local.isoformat()),
         mime="application/octet-stream", width="stretch",
         help="Guarda una copia de esta base. Hazlo seguido: en el teléfono los datos viven solo en el navegador.",
     )
@@ -211,9 +212,10 @@ else:
     st.info("Primera vez con este ejercicio: registra tus series y desde la próxima sesión habrá sugerencia.")
 
 parametros = db.parametros_del_modo(conexion, ejercicio_id)
-st.caption(
+st.caption(  # una línea; la fuente queda en el ícono de ayuda (?) para no empujar el formulario
     f"Modo {parametros['modo']} · rango {ejercicio['rep_min']}–{ejercicio['rep_max']} · "
-    f"descanso {parametros['descanso']} ({parametros['tipo']}) · Fuente: {parametros['fuente']}"
+    f"descanso {parametros['descanso']}",
+    help=f"Ejercicio {parametros['tipo']}. Fuente: {parametros['fuente']}",
 )
 if ejercicio["video"]:  # se abre en otra pestaña (en el teléfono, en la app de YouTube)
     st.link_button("▶️ Ver técnica", ejercicio["video"], width="stretch")
@@ -229,12 +231,10 @@ elif sugerencia:
     peso_inicial_kg = sugerencia.peso_kg
 else:
     peso_inicial_kg = ultima.peso_kg if ultima else 0.0
-if hoy:
-    reps_iniciales = hoy[-1][1].repeticiones
-elif ultima and not (sugerencia and sugerencia.accion == "subir"):
-    reps_iniciales = ultima.repeticiones
-else:  # primera vez, o recién se sube de peso: se parte desde el mínimo del rango
-    reps_iniciales = ejercicio["rep_min"]
+reps_iniciales = repeticiones_iniciales(  # regla en progresion.py (probada)
+    [serie for _, serie in hoy], anterior[1] if anterior else None,
+    sugerencia.accion if sugerencia else None, ejercicio["rep_min"],
+)
 rir_inicial = ultima.rir if ultima else 2
 
 col_peso, col_reps = st.columns(2)
@@ -293,9 +293,9 @@ with st.expander("📈 Progreso", expanded=False):
             "Repeticiones totales": [fila["reps_total"] for fila in progreso],
         }).set_index("Fecha")
         st.markdown(f"**{columna_peso}**")
-        st.line_chart(tabla[[columna_peso]], height=180)
+        st.altair_chart(grafico_linea(tabla, columna_peso), width="stretch")
         st.markdown("**Repeticiones totales por sesión**")
-        st.line_chart(tabla[["Repeticiones totales"]], height=180)
+        st.altair_chart(grafico_linea(tabla, "Repeticiones totales", decimales=0), width="stretch")
 
         # 1RM estimado (Epley, ajustado por RIR). Tercer gráfico, misma escala que el peso.
         historial_pc = db.historial_peso_corporal(conexion)
@@ -304,7 +304,7 @@ with st.expander("📈 Progreso", expanded=False):
         if puntos_1rm:
             tabla[columna_1rm] = [desde_kg(p["e1rm_kg"], unidad_vista) for p in puntos_1rm]
             st.markdown(f"**{columna_1rm}**")
-            st.line_chart(tabla[[columna_1rm]], height=180)
+            st.altair_chart(grafico_linea(tabla, columna_1rm), width="stretch")
             detalle = "peso corporal + lastre" if ejercicio["suma_peso_corporal"] else (
                 "peso de las 2 mancuernas" if ejercicio["mancuernas"] == 2 else "peso registrado")
             st.caption(

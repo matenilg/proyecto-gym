@@ -34,6 +34,7 @@ ARCHIVOS = [
     "importar_notas.py",
     "metricas.py",
     "nuevo_ejercicio.py",
+    "graficos.py",
 ]
 
 ICONOS = [  # (archivo en docs/iconos, tamaño, propósito)

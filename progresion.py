@@ -164,7 +164,7 @@ def sugerir_proxima_sesion(historial: list[Sesion],
     if esta_estancado(historial):
         return Sugerencia(
             "estancado", peso,
-            f"Estancado: {SESIONES_PARA_ESTANCAMIENTO} sesiones seguidas sin mejora. "
+            f"{SESIONES_PARA_ESTANCAMIENTO} sesiones seguidas sin mejora. "
             "Revisa sueño, comida y descanso, o baja un poco el peso.",
         )
 
@@ -182,3 +182,20 @@ def sugerir_proxima_sesion(historial: list[Sesion],
         f"Mantén {fmt(peso)} e intenta sumar repeticiones: "
         f"hiciste {reps} ({rango}).",
     )
+
+
+def repeticiones_iniciales(series_de_hoy: list[Serie], sesion_anterior: Sesion | None,
+                           accion: str | None, rep_min: int) -> int:
+    """Con cuántas repeticiones se prellena el formulario.
+
+    - Ya hay series hoy: las de la última de hoy (la siguiente suele parecerse).
+    - La sugerencia cambia el peso (subir o bajar): el mínimo del rango, porque el ciclo parte de nuevo.
+    - Si no: las de la PRIMERA serie de la sesión anterior, que es la más fresca
+      (las siguientes bajan por cansancio).
+    - Sin historial: el mínimo del rango.
+    """
+    if series_de_hoy:
+        return series_de_hoy[-1].repeticiones
+    if accion in ("subir", "bajar") or not sesion_anterior:
+        return rep_min
+    return sesion_anterior[0].repeticiones

@@ -16,6 +16,7 @@ Proyecto-Gym/
 ├── datos_ejemplo.py       Datos INVENTADOS para probar; crea ejemplo.db.
 ├── respaldo.py            Descargar y restaurar una copia de la base.
 ├── metricas.py            1RM estimado (Epley), hora local y duración de la sesión.
+├── graficos.py            Gráficos de línea con la paleta (Altair): eje ajustado, fechas dd/mm.
 ├── nuevo_ejercicio.py     Agregar ejercicios desde la app: validar y armar la propuesta.
 ├── importar_notas.py      Lee el texto pegado desde la app de notas y lo guarda.
 ├── construir_web.py       Arma docs/ (la app Fornnido para el teléfono): página, manifiesto y service worker.
@@ -29,6 +30,7 @@ Proyecto-Gym/
 │   ├── test_construir_web.py Pruebas de la página para el teléfono.
 │   ├── test_importar_notas.py Pruebas del importador de notas.
 │   ├── test_metricas.py     Pruebas del 1RM estimado y la hora de la sesión.
+│   ├── test_graficos.py     Pruebas de los gráficos (eje, fechas, color).
 │   └── test_nuevo_ejercicio.py Pruebas de agregar ejercicios.
 ├── diseno/
 │   ├── icono.svg          Ícono de Fornnido (martillo y yunque). Fuente de los PNG.
