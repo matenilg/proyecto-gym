@@ -1,0 +1,26 @@
+// Tu configuración: modos, tus ejercicios (con video) y grupos por tipo de día.
+// Los datos vienen de v2/src/datos/configuracion.json, exportado desde v1/configuracion.py
+// (la fuente de verdad mientras exista la v1). Cargarlos en la base de datos va en el paso 4.
+import datos from "../datos/configuracion.json";
+import type { Grupo } from "./equipo";
+import type { Ejercicio } from "./nuevoEjercicio";
+
+export type Modo = {
+  nombre: string;
+  repMin: number;
+  repMax: number;
+  rirMin: number;
+  rirMax: number;
+  descansoCompuesto: string;
+  descansoAislado: string;
+  descansoCompuestoSeg: number;
+  descansoAisladoSeg: number;
+  fuente: string;
+};
+
+export type EjercicioConfigurado = Ejercicio & { video: string | null };
+
+// Forma declarada del JSON; configuracion.test.ts verifica que se cumpla.
+export const MODOS = datos.modos as Modo[];
+export const EJERCICIOS = datos.ejercicios as EjercicioConfigurado[];
+export const GRUPOS_POR_DIA = datos.gruposPorDia as Record<string, Grupo[] | null>; // null = todos

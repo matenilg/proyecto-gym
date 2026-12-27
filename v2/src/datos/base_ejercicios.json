@@ -1,0 +1,3605 @@
+{
+  "version": "2a136b655029",
+  "base": [
+    {
+      "nombre": "Abdominal 3/4",
+      "nombreEn": "3/4 Sit-Up",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal completo (sit-up)",
+      "nombreEn": "Sit-Up",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal con brazos estirados",
+      "nombreEn": "Crunch - Hands Overhead",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal con cuerda",
+      "nombreEn": "Rope Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal con piernas recogidas",
+      "nombreEn": "Tuck Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal con press",
+      "nombreEn": "Press Sit-Up",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal cruzado",
+      "nombreEn": "Cross-Body Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal de pie con cuerda",
+      "nombreEn": "Standing Rope Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal declinado",
+      "nombreEn": "Decline Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal en máquina",
+      "nombreEn": "Ab Crunch Machine",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal en polea de rodillas con giro",
+      "nombreEn": "Kneeling Cable Crunch With Alternating Oblique Twists",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal inverso",
+      "nombreEn": "Reverse Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal inverso declinado",
+      "nombreEn": "Decline Reverse Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal inverso en polea",
+      "nombreEn": "Cable Reverse Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal navaja",
+      "nombreEn": "Jackknife Sit-Up",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal oblicuo",
+      "nombreEn": "Oblique Crunches",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal oblicuo declinado",
+      "nombreEn": "Decline Oblique Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal oblicuo en el suelo",
+      "nombreEn": "Oblique Crunches - On The Floor",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominal sentado en polea",
+      "nombreEn": "Cable Seated Crunch",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abdominales (crunch)",
+      "nombreEn": "Crunches",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Abductores en máquina",
+      "nombreEn": "Thigh Abductor",
+      "musculo": "abductores",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Aducción de cadera en polea",
+      "nombreEn": "Cable Hip Adduction",
+      "musculo": "aductores",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Apertura a una mano en banco plano",
+      "nombreEn": "One-Arm Flat Bench Dumbbell Flye",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Aperturas con mancuernas",
+      "nombreEn": "Dumbbell Flyes",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Aperturas declinadas con mancuernas",
+      "nombreEn": "Decline Dumbbell Flyes",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Aperturas en polea en banco plano",
+      "nombreEn": "Flat Bench Cable Flyes",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Aperturas inclinadas con giro",
+      "nombreEn": "Incline Dumbbell Flyes - With A Twist",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Aperturas inclinadas con mancuernas",
+      "nombreEn": "Incline Dumbbell Flyes",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Aperturas inclinadas en polea",
+      "nombreEn": "Incline Cable Flye",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Bicho muerto (dead bug)",
+      "nombreEn": "Dead Bug",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Buenos días con barra",
+      "nombreEn": "Good Morning",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Buenos días con piernas rígidas",
+      "nombreEn": "Stiff Leg Barbell Good Morning",
+      "musculo": "lumbares",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Buenos días desde soportes",
+      "nombreEn": "Good Morning off Pins",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Buenos días sentado",
+      "nombreEn": "Seated Good Mornings",
+      "musculo": "lumbares",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Codo a rodilla",
+      "nombreEn": "Elbow to Knee",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Cruce de poleas a una mano",
+      "nombreEn": "Single-Arm Cable Crossover",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Cruce de poleas bajo",
+      "nombreEn": "Low Cable Crossover",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Cruz de hierro con mancuernas",
+      "nombreEn": "Iron Cross",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Cruz de hierro en polea",
+      "nombreEn": "Cable Iron Cross",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl Zottman",
+      "nombreEn": "Zottman Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl Zottman predicador",
+      "nombreEn": "Zottman Preacher Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl a una mano apoyado en banco inclinado",
+      "nombreEn": "Standing One-Arm Dumbbell Curl Over Incline Bench",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Curl acostado boca arriba con mancuernas",
+      "nombreEn": "Lying Supine Dumbbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl acostado en banco alto con barra",
+      "nombreEn": "Lying High Bench Barbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl acostado en polea",
+      "nombreEn": "Lying Cable Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl acostado en polea alta",
+      "nombreEn": "Lying Close-Grip Bar Curl On High Pulley",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl alterno con mancuernas",
+      "nombreEn": "Dumbbell Alternate Bicep Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl araña",
+      "nombreEn": "Spider Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl arrastre (drag curl)",
+      "nombreEn": "Drag Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl boca abajo en banco inclinado",
+      "nombreEn": "Dumbbell Prone Incline Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl con barra",
+      "nombreEn": "Barbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl con barra Z",
+      "nombreEn": "EZ-Bar Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl con barra Z agarre cerrado",
+      "nombreEn": "Close-Grip EZ Bar Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl con barra en banco inclinado",
+      "nombreEn": "Barbell Curls Lying Against An Incline",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl con mancuernas",
+      "nombreEn": "Dumbbell Bicep Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl concentrado",
+      "nombreEn": "Concentration Curls",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl concentrado de pie",
+      "nombreEn": "Standing Concentration Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl concentrado sentado con barra",
+      "nombreEn": "Seated Close-Grip Concentration Barbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de bíceps en máquina",
+      "nombreEn": "Machine Bicep Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de bíceps en polea de pie",
+      "nombreEn": "Standing Biceps Cable Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de dedos",
+      "nombreEn": "Finger Curls",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de muñeca con barra por detrás",
+      "nombreEn": "Standing Palms-Up Barbell Behind The Back Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de muñeca en polea",
+      "nombreEn": "Cable Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de muñeca en polea baja sentado",
+      "nombreEn": "Seated Two-Arm Palms-Up Low-Pulley Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de muñeca prono a una mano",
+      "nombreEn": "Seated One-Arm Dumbbell Palms-Down Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Curl de muñeca prono con barra en banco",
+      "nombreEn": "Palms-Down Wrist Curl Over A Bench",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de muñeca prono con mancuerna en banco",
+      "nombreEn": "Palms-Down Dumbbell Wrist Curl Over A Bench",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl de muñeca prono sentado con barra",
+      "nombreEn": "Seated Palms-Down Barbell Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de muñeca prono sentado con mancuernas",
+      "nombreEn": "Seated Dumbbell Palms-Down Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl de muñeca supino a una mano",
+      "nombreEn": "Seated One-Arm Dumbbell Palms-Up Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Curl de muñeca supino con barra en banco",
+      "nombreEn": "Palms-Up Barbell Wrist Curl Over A Bench",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de muñeca supino con mancuerna en banco",
+      "nombreEn": "Palms-Up Dumbbell Wrist Curl Over A Bench",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl de muñeca supino sentado con barra",
+      "nombreEn": "Seated Palm-Up Barbell Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de muñeca supino sentado con mancuernas",
+      "nombreEn": "Seated Dumbbell Palms-Up Wrist Curl",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl de pie con barra agarre abierto",
+      "nombreEn": "Wide-Grip Standing Barbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl de pie con barra agarre cerrado",
+      "nombreEn": "Close-Grip Standing Barbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl en polea a una mano",
+      "nombreEn": "Standing One-Arm Cable Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl en polea alta",
+      "nombreEn": "High Cable Curls",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl en polea alta sobre la cabeza",
+      "nombreEn": "Overhead Cable Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl femoral acostado",
+      "nombreEn": "Lying Leg Curls",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl femoral de pie",
+      "nombreEn": "Standing Leg Curl",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl femoral sentado",
+      "nombreEn": "Seated Leg Curl",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl inclinado alterno con mancuernas",
+      "nombreEn": "Alternate Incline Dumbbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl inclinado con mancuernas",
+      "nombreEn": "Incline Dumbbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl inclinado con mancuernas (flexor)",
+      "nombreEn": "Flexor Incline Dumbbell Curls",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl inclinado interno",
+      "nombreEn": "Incline Inner Biceps Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl interno de pie",
+      "nombreEn": "Standing Inner-Biceps Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl interno sentado con mancuernas",
+      "nombreEn": "Seated Dumbbell Inner Biceps Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl inverso con barra",
+      "nombreEn": "Reverse Barbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl inverso de pie con mancuernas",
+      "nombreEn": "Standing Dumbbell Reverse Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl inverso en polea",
+      "nombreEn": "Reverse Cable Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl martillo",
+      "nombreEn": "Hammer Curls",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl martillo alterno",
+      "nombreEn": "Alternate Hammer Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl martillo cruzado",
+      "nombreEn": "Cross Body Hammer Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl martillo en polea con cuerda",
+      "nombreEn": "Cable Hammer Curls - Rope Attachment",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl martillo inclinado",
+      "nombreEn": "Incline Hammer Curls",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl martillo predicador",
+      "nombreEn": "Preacher Hammer Dumbbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl nórdico",
+      "nombreEn": "Natural Glute Ham Raise",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl nórdico en el suelo",
+      "nombreEn": "Floor Glute-Ham Raise",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl predicador a una mano con mancuerna",
+      "nombreEn": "One Arm Dumbbell Preacher Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Curl predicador con barra",
+      "nombreEn": "Preacher Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl predicador con mancuernas",
+      "nombreEn": "Two-Arm Dumbbell Preacher Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Curl predicador en máquina",
+      "nombreEn": "Machine Preacher Curls",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl predicador en polea",
+      "nombreEn": "Cable Preacher Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl predicador inverso con barra",
+      "nombreEn": "Reverse Barbell Preacher Curls",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Curl sentado con mancuernas",
+      "nombreEn": "Seated Dumbbell Curl",
+      "musculo": "bíceps",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Dominada con barra V",
+      "nombreEn": "V-Bar Pullup",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Dominada escapular",
+      "nombreEn": "Scapular Pull-Up",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Dominada supina (chin-up)",
+      "nombreEn": "Chin-Up",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Dominada tras nuca agarre abierto",
+      "nombreEn": "Wide-Grip Rear Pull-Up",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevaciones laterales parciales",
+      "nombreEn": "Power Partials",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación con mancuernas",
+      "nombreEn": "Dumbbell Raise",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación de cadera con rodillas flexionadas",
+      "nombreEn": "Bent-Knee Hip Raise",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación de cadera en Smith",
+      "nombreEn": "Smith Machine Hip Raise",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación de deltoides alterna",
+      "nombreEn": "Alternating Deltoid Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación de pierna",
+      "nombreEn": "Leg Lift",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación de piernas colgado",
+      "nombreEn": "Hanging Leg Raise",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación de piernas en banco plano",
+      "nombreEn": "Flat Bench Lying Leg Raise",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación de puntas en Smith",
+      "nombreEn": "Smith Machine Reverse Calf Raises",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación de rodillas colgado alterna",
+      "nombreEn": "Alternating Hanging Knee Raises",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación en Y (scaption)",
+      "nombreEn": "Dumbbell Scaption",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación escapular en banco inclinado con barra",
+      "nombreEn": "Barbell Incline Shoulder Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación escapular en banco inclinado con mancuernas",
+      "nombreEn": "Dumbbell Incline Shoulder Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación escapular inclinada en Smith",
+      "nombreEn": "Smith Incline Shoulder Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación frontal con barra sobre la cabeza",
+      "nombreEn": "Standing Front Barbell Raise Over Head",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación frontal con dos mancuernas",
+      "nombreEn": "Front Two-Dumbbell Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación frontal con mancuernas",
+      "nombreEn": "Front Dumbbell Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación frontal con una mancuerna",
+      "nombreEn": "Single Dumbbell Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Elevación frontal en banco inclinado",
+      "nombreEn": "Front Incline Dumbbell Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación frontal en banco inclinado con barra",
+      "nombreEn": "Straight Raises on Incline Bench",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación frontal en polea",
+      "nombreEn": "Front Cable Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación frontal sobre la cabeza",
+      "nombreEn": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación frontal y pullover",
+      "nombreEn": "Front Raise And Pullover",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Elevación lateral a frontal",
+      "nombreEn": "Side Laterals to Front Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación lateral a una mano",
+      "nombreEn": "One-Arm Side Laterals",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Elevación lateral acostado a una mano",
+      "nombreEn": "Lying One-Arm Lateral Raise",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Elevación lateral inclinada a una mano",
+      "nombreEn": "One-Arm Incline Lateral Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Elevación lateral sentado",
+      "nombreEn": "Seated Side Lateral Raise",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Elevación lateral sentado en polea",
+      "nombreEn": "Cable Seated Lateral Raise",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento con barra",
+      "nombreEn": "Barbell Shrug",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento con barra por detrás",
+      "nombreEn": "Barbell Shrug Behind The Back",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento con mancuernas",
+      "nombreEn": "Dumbbell Shrug",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Encogimiento de espalda media",
+      "nombreEn": "Middle Back Shrug",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Encogimiento de piernas en banco plano",
+      "nombreEn": "Flat Bench Leg Pull-In",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento de piernas en el suelo",
+      "nombreEn": "Leg Pull-In",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento de piernas sentado",
+      "nombreEn": "Seated Leg Tucks",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento de piernas sentado en banco",
+      "nombreEn": "Seated Flat Bench Leg Pull-In",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento en máquina de palanca",
+      "nombreEn": "Leverage Shrug",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento en máquina de pantorrilla",
+      "nombreEn": "Calf-Machine Shoulder Shrug",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento en polea",
+      "nombreEn": "Cable Shrugs",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Encogimiento por detrás en Smith",
+      "nombreEn": "Smith Machine Behind the Back Shrug",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de pierna unilateral",
+      "nombreEn": "Single-Leg Leg Extension",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps a una mano agarre prono",
+      "nombreEn": "One Arm Pronated Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Extensión de tríceps a una mano agarre supino",
+      "nombreEn": "One Arm Supinated Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Extensión de tríceps a una mano con mancuerna",
+      "nombreEn": "Dumbbell One-Arm Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Extensión de tríceps a una mano en polea",
+      "nombreEn": "Cable One Arm Tricep Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps acostado con mancuernas",
+      "nombreEn": "Lying Dumbbell Tricep Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Extensión de tríceps acostado en polea",
+      "nombreEn": "Cable Lying Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps acostado tras la cabeza",
+      "nombreEn": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps con mancuernas agarre prono",
+      "nombreEn": "Dumbbell Tricep Extension -Pronated Grip",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Extensión de tríceps con peso corporal",
+      "nombreEn": "Body Tricep Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps con toalla",
+      "nombreEn": "Standing Towel Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps de pie a una mano",
+      "nombreEn": "Standing One-Arm Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Extensión de tríceps de pie con mancuerna",
+      "nombreEn": "Standing Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Extensión de tríceps declinada con barra Z",
+      "nombreEn": "Decline EZ Bar Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps declinada con mancuernas",
+      "nombreEn": "Decline Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Extensión de tríceps en máquina",
+      "nombreEn": "Machine Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps en polea",
+      "nombreEn": "Triceps Pushdown",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps en polea agarre supino",
+      "nombreEn": "Reverse Grip Triceps Pushdown",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps en polea baja",
+      "nombreEn": "Low Cable Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps en polea baja a una mano",
+      "nombreEn": "Standing Low-Pulley One-Arm Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps en polea con barra V",
+      "nombreEn": "Triceps Pushdown - V-Bar Attachment",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps en polea con cuerda",
+      "nombreEn": "Triceps Pushdown - Rope Attachment",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps en polea de rodillas",
+      "nombreEn": "Kneeling Cable Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps en polea en banco inclinado",
+      "nombreEn": "Cable Incline Pushdown",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps inclinada con barra",
+      "nombreEn": "Incline Barbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps inclinado en polea",
+      "nombreEn": "Cable Incline Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps sentado con mancuerna",
+      "nombreEn": "Seated Triceps Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Extensión de tríceps sobre la cabeza con barra",
+      "nombreEn": "Standing Overhead Barbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Extensión de tríceps sobre la cabeza con cuerda",
+      "nombreEn": "Cable Rope Overhead Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Face pull",
+      "nombreEn": "Face Pull",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexiones de brazos",
+      "nombreEn": "Pushups",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión a plancha lateral",
+      "nombreEn": "Push Up to Side Plank",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión a una mano",
+      "nombreEn": "Single-Arm Push-Up",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión abierta",
+      "nombreEn": "Push-Up Wide",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión cerrada (tríceps)",
+      "nombreEn": "Push-Ups - Close Triceps Position",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión cerrada sobre mancuerna",
+      "nombreEn": "Close-Grip Push-Up off of a Dumbbell",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión con pies elevados",
+      "nombreEn": "Push-Ups With Feet Elevated",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión declinada",
+      "nombreEn": "Decline Push-Up",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión en parada de manos",
+      "nombreEn": "Handstand Push-Ups",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión inclinada",
+      "nombreEn": "Incline Push-Up",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión inclinada agarre abierto",
+      "nombreEn": "Incline Push-Up Wide",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión inclinada agarre cerrado",
+      "nombreEn": "Incline Push-Up Close-Grip",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión inclinada agarre invertido",
+      "nombreEn": "Incline Push-Up Reverse Grip",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Flexión inclinada agarre medio",
+      "nombreEn": "Incline Push-Up Medium",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Fondos en banco",
+      "nombreEn": "Bench Dips",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Fondos en máquina",
+      "nombreEn": "Dip Machine",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Giro ruso",
+      "nombreEn": "Russian Twist",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Giro ruso en polea",
+      "nombreEn": "Cable Russian Twists",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Giro sentado con barra",
+      "nombreEn": "Seated Barbell Twist",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Glute ham raise",
+      "nombreEn": "Glute Ham Raise",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Hip thrust con barra",
+      "nombreEn": "Barbell Hip Thrust",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Hiperextensiones sin banco",
+      "nombreEn": "Hyperextensions With No Hyperextension Bench",
+      "musculo": "lumbares",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Hiperextensión inversa",
+      "nombreEn": "Reverse Hyperextension",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Inclinación lateral con barra",
+      "nombreEn": "Barbell Side Bend",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Inclinación lateral con mancuerna",
+      "nombreEn": "Dumbbell Side Bend",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Inclinación lateral en polea alta",
+      "nombreEn": "One-Arm High-Pulley Cable Side Bends",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Jalón al pecho a una mano",
+      "nombreEn": "One Arm Lat Pulldown",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Jalón al pecho agarre cerrado",
+      "nombreEn": "Close-Grip Front Lat Pulldown",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Jalón al pecho agarre supino",
+      "nombreEn": "Underhand Cable Pulldowns",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Jalón al pecho con barra V",
+      "nombreEn": "V-Bar Pulldown",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Jalón al pecho recorrido completo",
+      "nombreEn": "Full Range-Of-Motion Lat Pulldown",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Jalón tras nuca",
+      "nombreEn": "Wide-Grip Pulldown Behind The Neck",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Landmine 180",
+      "nombreEn": "Landmine 180's",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Leñador ascendente en polea",
+      "nombreEn": "Standing Cable Lift",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Leñador en polea",
+      "nombreEn": "Standing Cable Wood Chop",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Mariposa (pec deck)",
+      "nombreEn": "Butterfly",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Navaja lateral",
+      "nombreEn": "Side Jackknife",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pantorrilla de pie con balanceo",
+      "nombreEn": "Rocking Standing Calf Raise",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pantorrilla de pie con barra",
+      "nombreEn": "Standing Barbell Calf Raise",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pantorrilla de pie con mancuernas",
+      "nombreEn": "Standing Dumbbell Calf Raise",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Pantorrilla de pie en Smith",
+      "nombreEn": "Smith Machine Calf Raise",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pantorrilla en máquina",
+      "nombreEn": "Calf Press",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pantorrilla en prensa",
+      "nombreEn": "Calf Press On The Leg Press Machine",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pantorrilla sentado a una pierna con mancuerna",
+      "nombreEn": "Dumbbell Seated One-Leg Calf Raise",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Pantorrilla sentado con barra",
+      "nombreEn": "Barbell Seated Calf Raise",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pantorrilla sentado en máquina",
+      "nombreEn": "Seated Calf Raise",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pantorrilla sobre mancuerna",
+      "nombreEn": "Calf Raise On A Dumbbell",
+      "musculo": "pantorrillas",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Patada de glúteo",
+      "nombreEn": "Glute Kickback",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Patada de glúteo en polea",
+      "nombreEn": "One-Legged Cable Kickback",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Patada de tríceps con mancuerna",
+      "nombreEn": "Tricep Dumbbell Kickback",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Patada de tríceps de pie a una mano",
+      "nombreEn": "Standing Bent-Over One-Arm Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Patada de tríceps de pie con dos mancuernas",
+      "nombreEn": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Patada de tríceps sentado a una mano",
+      "nombreEn": "Seated Bent-Over One-Arm Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Patada de tríceps sentado con dos mancuernas",
+      "nombreEn": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Patadas alternas (flutter kicks)",
+      "nombreEn": "Flutter Kicks",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto con barra",
+      "nombreEn": "Barbell Deadlift",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto con déficit",
+      "nombreEn": "Deficit Deadlift",
+      "musculo": "lumbares",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto desde rack",
+      "nombreEn": "Rack Pulls",
+      "musculo": "lumbares",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto en máquina de palanca",
+      "nombreEn": "Leverage Deadlift",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto en polea",
+      "nombreEn": "Cable Deadlifts",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto lateral a una mano",
+      "nombreEn": "One-Arm Side Deadlift",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto piernas rígidas con barra",
+      "nombreEn": "Stiff-Legged Barbell Deadlift",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto piernas rígidas con mancuernas",
+      "nombreEn": "Stiff-Legged Dumbbell Deadlift",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Peso muerto piernas rígidas en Smith",
+      "nombreEn": "Smith Machine Stiff-Legged Deadlift",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto rumano",
+      "nombreEn": "Romanian Deadlift",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Peso muerto sumo",
+      "nombreEn": "Sumo Deadlift",
+      "musculo": "isquiotibiales",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pike colgado",
+      "nombreEn": "Hanging Pike",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Plancha",
+      "nombreEn": "Plank",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Plancha lateral",
+      "nombreEn": "Side Bridge",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Prensa con pies juntos",
+      "nombreEn": "Narrow Stance Leg Press",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Prensa de piernas",
+      "nombreEn": "Leg Press",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Prensa en Smith",
+      "nombreEn": "Smith Machine Leg Press",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press Arnold",
+      "nombreEn": "Arnold Dumbbell Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press Bradford de pie",
+      "nombreEn": "Standing Bradford Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press JM",
+      "nombreEn": "JM Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press Pallof",
+      "nombreEn": "Pallof Press",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press Pallof con rotación",
+      "nombreEn": "Pallof Press With Rotation",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press Tate",
+      "nombreEn": "Tate Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press a una mano agarre neutro de pie",
+      "nombreEn": "Standing Palm-In One-Arm Dumbbell Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Press alterno de hombro (balancín)",
+      "nombreEn": "See-Saw Press (Alternating Side Press)",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press cerrado con barra Z",
+      "nombreEn": "Close-Grip EZ-Bar Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press cerrado con mancuernas",
+      "nombreEn": "Close-Grip Dumbbell Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press cerrado declinado a rompecráneos",
+      "nombreEn": "Decline Close-Grip Bench To Skull Crusher",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press cerrado en Smith",
+      "nombreEn": "Smith Machine Close-Grip Bench Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press cubano",
+      "nombreEn": "Cuban Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press de banca a una mano con mancuerna",
+      "nombreEn": "One Arm Dumbbell Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Press de banca agarre abierto",
+      "nombreEn": "Wide-Grip Barbell Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de banca agarre cerrado",
+      "nombreEn": "Close-Grip Barbell Bench Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de banca agarre invertido",
+      "nombreEn": "Reverse Triceps Bench Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de banca con mancuernas",
+      "nombreEn": "Dumbbell Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press de banca con mancuernas agarre neutro",
+      "nombreEn": "Dumbbell Bench Press with Neutral Grip",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press de banca con tabla",
+      "nombreEn": "Board Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de banca en Smith",
+      "nombreEn": "Smith Machine Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de banca estilo powerlifting",
+      "nombreEn": "Bench Press - Powerlifting",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de hombro a una mano con mancuerna",
+      "nombreEn": "Dumbbell One-Arm Shoulder Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Press de hombro agarre neutro de pie",
+      "nombreEn": "Standing Palms-In Dumbbell Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press de hombro alterno de pie",
+      "nombreEn": "Standing Alternating Dumbbell Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press de hombro alterno en polea",
+      "nombreEn": "Alternating Cable Shoulder Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de hombro con barra",
+      "nombreEn": "Barbell Shoulder Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de hombro con mancuernas",
+      "nombreEn": "Dumbbell Shoulder Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press de hombro de pie con mancuernas",
+      "nombreEn": "Standing Dumbbell Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press de hombro en Smith",
+      "nombreEn": "Smith Machine Overhead Shoulder Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de hombro en máquina de palanca",
+      "nombreEn": "Leverage Shoulder Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de hombro en polea",
+      "nombreEn": "Cable Shoulder Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de hombro sentado con mancuernas",
+      "nombreEn": "Seated Dumbbell Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press de hombro sentado en polea",
+      "nombreEn": "Seated Cable Shoulder Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de pecho de pie en polea",
+      "nombreEn": "Standing Cable Chest Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de pecho en polea",
+      "nombreEn": "Cable Chest Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press de tríceps acostado al mentón",
+      "nombreEn": "Lying Close-Grip Barbell Triceps Press To Chin",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press declinado agarre abierto",
+      "nombreEn": "Wide-Grip Decline Barbell Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press declinado con barra",
+      "nombreEn": "Decline Barbell Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press declinado con mancuernas",
+      "nombreEn": "Decline Dumbbell Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press declinado en Smith",
+      "nombreEn": "Decline Smith Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press declinado en Smith (máquina)",
+      "nombreEn": "Smith Machine Decline Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press declinado en máquina de palanca",
+      "nombreEn": "Leverage Decline Chest Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press desde soportes",
+      "nombreEn": "Pin Presses",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press en el suelo a una mano",
+      "nombreEn": "One Arm Floor Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press en el suelo con barra",
+      "nombreEn": "Floor Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press en el suelo con mancuernas",
+      "nombreEn": "Dumbbell Floor Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press francés acostado",
+      "nombreEn": "Lying Triceps Press",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press guillotina con barra",
+      "nombreEn": "Barbell Guillotine Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press inclinado con mancuernas",
+      "nombreEn": "Incline Dumbbell Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press inclinado con mancuernas agarre martillo",
+      "nombreEn": "Hammer Grip Incline DB Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press inclinado con mancuernas agarre neutro",
+      "nombreEn": "Incline Dumbbell Bench With Palms Facing In",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Press inclinado en Smith",
+      "nombreEn": "Smith Machine Incline Bench Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press inclinado en máquina de palanca",
+      "nombreEn": "Leverage Incline Chest Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press inclinado en polea",
+      "nombreEn": "Incline Cable Chest Press",
+      "musculo": "pecho",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press militar en máquina",
+      "nombreEn": "Machine Shoulder (Military) Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press militar sentado con barra",
+      "nombreEn": "Seated Barbell Military Press",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Press tras nuca de pie",
+      "nombreEn": "Standing Barbell Press Behind Neck",
+      "musculo": "hombros",
+      "grupo": "push",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Puente de glúteo",
+      "nombreEn": "Butt Lift (Bridge)",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Puente de glúteo a una pierna",
+      "nombreEn": "Single Leg Glute Bridge",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Puente de glúteo con barra",
+      "nombreEn": "Barbell Glute Bridge",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pull through en polea",
+      "nombreEn": "Pull Through",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pullover con barra",
+      "nombreEn": "Bent-Arm Barbell Pullover",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pullover con brazos rectos",
+      "nombreEn": "Straight-Arm Dumbbell Pullover",
+      "musculo": "pecho",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Pullover con mancuerna",
+      "nombreEn": "Bent-Arm Dumbbell Pullover",
+      "musculo": "pecho",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Pullover declinado con barra",
+      "nombreEn": "Wide-Grip Decline Barbell Pullover",
+      "musculo": "pecho",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pullover en polea con cuerda",
+      "nombreEn": "Rope Straight-Arm Pulldown",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pájaro acostado",
+      "nombreEn": "Lying Rear Delt Raise",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Pájaro acostado a una mano",
+      "nombreEn": "Dumbbell Lying One-Arm Rear Lateral Raise",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Pájaro acostado con mancuernas",
+      "nombreEn": "Dumbbell Lying Rear Lateral Raise",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Pájaro con mancuernas",
+      "nombreEn": "Reverse Flyes",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Pájaro con mancuernas con la cabeza apoyada",
+      "nombreEn": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Pájaro con rotación externa",
+      "nombreEn": "Reverse Flyes With External Rotation",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Pájaro en polea",
+      "nombreEn": "Cable Rear Delt Fly",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pájaro en polea baja",
+      "nombreEn": "Bent Over Low-Pulley Side Lateral",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Pájaro sentado",
+      "nombreEn": "Seated Bent-Over Rear Delt Raise",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Remo al mentón a una mano con mancuerna",
+      "nombreEn": "Dumbbell One-Arm Upright Row",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Remo al mentón a una mano en Smith",
+      "nombreEn": "Smith Machine One-Arm Upright Row",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo al mentón con barra",
+      "nombreEn": "Upright Barbell Row",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo al mentón con mancuernas",
+      "nombreEn": "Standing Dumbbell Upright Row",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Remo al mentón en Smith",
+      "nombreEn": "Smith Machine Upright Row",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo al mentón en polea",
+      "nombreEn": "Upright Cable Row",
+      "musculo": "trapecios",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo alto en máquina de palanca",
+      "nombreEn": "Leverage High Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo boca abajo con barra curva",
+      "nombreEn": "Lying Cambered Barbell Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo boca abajo en banco inclinado",
+      "nombreEn": "Incline Bench Pull",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo con barra T",
+      "nombreEn": "Bent Over Two-Arm Long Bar Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo con barra T a una mano",
+      "nombreEn": "Bent Over One-Arm Long Bar Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo con barra T a una mano (de pie)",
+      "nombreEn": "One-Arm Long Bar Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo con barra T con agarre",
+      "nombreEn": "T-Bar Row with Handle",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo con barra T con apoyo",
+      "nombreEn": "Lying T-Bar Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo con barra apoyado en banco",
+      "nombreEn": "Straight Bar Bench Mid Rows",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo con barra para deltoides posterior",
+      "nombreEn": "Barbell Rear Delt Row",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo con mancuernas en banco inclinado",
+      "nombreEn": "Dumbbell Incline Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Remo en polea alta a una mano de rodillas",
+      "nombreEn": "Kneeling Single-Arm High Pulley Row",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo en polea alta de rodillas",
+      "nombreEn": "Kneeling High Pulley Row",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo en polea baja al cuello",
+      "nombreEn": "Low Pulley Row To Neck",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo en polea elevado",
+      "nombreEn": "Elevated Cable Rows",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo inclinado con barra agarre supino",
+      "nombreEn": "Reverse Grip Bent-Over Rows",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo inclinado con mancuernas",
+      "nombreEn": "Bent Over Two-Dumbbell Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Remo inclinado con mancuernas agarre neutro",
+      "nombreEn": "Bent Over Two-Dumbbell Row With Palms In",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Remo inclinado en Smith",
+      "nombreEn": "Smith Machine Bent Over Row",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo para deltoides posterior con cuerda",
+      "nombreEn": "Cable Rope Rear-Delt Rows",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo sentado en polea a una mano",
+      "nombreEn": "Seated One-arm Cable Pulley Rows",
+      "musculo": "espalda media",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo shotgun en polea",
+      "nombreEn": "Shotgun Row",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Remo unilateral en máquina de palanca",
+      "nombreEn": "Leverage Iso Row",
+      "musculo": "dorsales",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Rompecráneos con barra Z",
+      "nombreEn": "EZ-Bar Skullcrusher",
+      "musculo": "tríceps",
+      "grupo": "push",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Rotaciones de muñeca con barra",
+      "nombreEn": "Wrist Rotations with Straight Bar",
+      "musculo": "antebrazos",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Rotación externa con mancuerna",
+      "nombreEn": "External Rotation",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Rotación externa en polea",
+      "nombreEn": "External Rotation with Cable",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Rotación interna en polea",
+      "nombreEn": "Cable Internal Rotation",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Rueda abdominal con barra",
+      "nombreEn": "Barbell Ab Rollout",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Rueda abdominal con barra de rodillas",
+      "nombreEn": "Barbell Ab Rollout - On Knees",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Rueda abdominal con barra desde banco",
+      "nombreEn": "Barbell Rollout from Bench",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla Zercher",
+      "nombreEn": "Zercher Squats",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla a la silla",
+      "nombreEn": "Chair Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla a una pierna con barra",
+      "nombreEn": "One Leg Barbell Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla acostado en máquina",
+      "nombreEn": "Lying Machine Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla al cajón",
+      "nombreEn": "Box Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla con barra",
+      "nombreEn": "Barbell Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla con barra a banco",
+      "nombreEn": "Barbell Squat To A Bench",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla con barra pies abiertos",
+      "nombreEn": "Wide Stance Barbell Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla con mancuernas",
+      "nombreEn": "Dumbbell Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Sentadilla con mancuernas a banco",
+      "nombreEn": "Dumbbell Squat To A Bench",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Sentadilla con pies juntos",
+      "nombreEn": "Narrow Stance Squats",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla dividida con mancuernas",
+      "nombreEn": "Split Squat with Dumbbells",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Sentadilla dividida en Smith",
+      "nombreEn": "Smith Single-Leg Split Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla en Smith",
+      "nombreEn": "Smith Machine Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla frontal agarre de cargada",
+      "nombreEn": "Front Squat (Clean Grip)",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla frontal con barra",
+      "nombreEn": "Front Barbell Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla frontal con barra a banco",
+      "nombreEn": "Front Barbell Squat To A Bench",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla hack con barra",
+      "nombreEn": "Barbell Hack Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla hack con pies juntos",
+      "nombreEn": "Narrow Stance Hack Squats",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla lateral con barra",
+      "nombreEn": "Barbell Side Split Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla pistol en Smith",
+      "nombreEn": "Smith Machine Pistol Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla profunda con barra",
+      "nombreEn": "Barbell Full Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla sin peso",
+      "nombreEn": "Bodyweight Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla sissy con peso",
+      "nombreEn": "Weighted Sissy Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Sentadilla sumo con mancuerna",
+      "nombreEn": "Plie Dumbbell Squat",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 1
+    },
+    {
+      "nombre": "Subida al cajón con barra",
+      "nombreEn": "Barbell Step Ups",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Subida al cajón con elevación de rodilla",
+      "nombreEn": "Step-up with Knee Raise",
+      "musculo": "glúteos",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Subida al cajón con mancuernas",
+      "nombreEn": "Dumbbell Step Ups",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Toques de talón alternos",
+      "nombreEn": "Alternate Heel Touchers",
+      "musculo": "abdominales",
+      "grupo": "core",
+      "tipo": "aislado",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Zancada atrás con mancuernas",
+      "nombreEn": "Dumbbell Rear Lunge",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Zancada atrás elevada",
+      "nombreEn": "Elevated Back Lunge",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Zancada caminando con barra",
+      "nombreEn": "Barbell Walking Lunge",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Zancada caminando sin peso",
+      "nombreEn": "Bodyweight Walking Lunge",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Peso corporal + lastre",
+      "mancuernas": 0
+    },
+    {
+      "nombre": "Zancada con barra",
+      "nombreEn": "Barbell Lunge",
+      "musculo": "cuádriceps",
+      "grupo": "legs",
+      "tipo": "compuesto",
+      "equipo": "Barra",
+      "mancuernas": 0
+    }
+  ]
+}

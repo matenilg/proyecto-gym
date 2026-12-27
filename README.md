@@ -33,7 +33,8 @@ Proyecto-Gym/
 │   ├── importar_notas.py  Lee el texto pegado desde la app de notas y lo guarda.
 │   ├── construir_web.py   Arma ../docs/ (la app del teléfono): página, manifiesto y service worker.
 │   ├── tests/             Pruebas (pytest): un test_<módulo>.py por cada módulo.
-│   ├── herramientas/generar_base_ejercicios.py  Genera base_ejercicios_datos.py (necesita internet).
+│   ├── herramientas/      generar_base_ejercicios.py (crea base_ejercicios_datos.py; necesita internet) y
+│   │                      exportar_a_v2.py (pasa configuración y base a JSON para la v2).
 │   ├── diseno/            icono.svg (el ícono) y generar_iconos.py (crea ../docs/iconos/*.png con Edge).
 │   ├── .streamlit/config.toml  Colores de la app (tema de la forja). Lo usan el PC y el teléfono.
 │   ├── requirements.txt   Librerías de Python con versión fija.
@@ -45,6 +46,7 @@ Proyecto-Gym/
 │
 ├── v2/                    FORNNIDO v2 (TypeScript + Svelte): Fase 4, en construcción.
 │   ├── src/logica/        Lógica pura traducida de la v1, cada archivo con su .test.ts al lado.
+│   ├── src/datos/         configuracion.json y base_ejercicios.json. GENERADOS desde la v1: no editar a mano.
 │   ├── src/App.svelte     Pantalla principal (en construcción).
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
 │   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.
@@ -92,6 +94,7 @@ v1, desde la carpeta `v1/` (primero `cd v1`):
 ..\.venv\Scripts\python.exe construir_web.py    # rearmar la app del teléfono (luego commit + push de docs/)
 ..\.venv\Scripts\python.exe diseno\generar_iconos.py  # solo si cambia el ícono
 ..\.venv\Scripts\python.exe herramientas\generar_base_ejercicios.py  # solo si cambian las traducciones
+..\.venv\Scripts\python.exe herramientas\exportar_a_v2.py  # tras cambiar configuracion.py o la base (la v2 lee JSON)
 ```
 
 v2, desde la carpeta `v2/` (primero `cd v2`):

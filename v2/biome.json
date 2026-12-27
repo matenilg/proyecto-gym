@@ -14,7 +14,8 @@
       "!!**/public",
       "!!**/test-results",
       "!!**/playwright-report",
-      "!!**/android"
+      "!!**/android",
+      "!!**/src/datos"
     ]
   },
   "formatter": {

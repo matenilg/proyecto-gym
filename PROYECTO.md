@@ -116,9 +116,11 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - [x] `progresion` (los 22 casos de la v1, más el redondeo igual a Python)
   - [x] `metricas` (1RM, peso corporal de referencia, hora y duración)
   - [x] `calentamiento` (más `equipo.ts`: tipos de equipo y saltos de peso)
-  - [ ] `importar_notas`
-  - [ ] base de ejercicios
+  - [x] `importar_notas` (leer el texto; guardarlo va en el paso 4)
+  - [x] base de ejercicios (filtrar, video, armar y validar; cargarla en la base va en el paso 4). Datos exportados a JSON.
 - [ ] 4. Capa de datos (mismo esquema SQLite; importar el respaldo `.db` de la v1).
+  - Incluye lo que quedó del paso 3 por necesitar la base: `importar` (guardar lo leído de las notas), `cargar_base`, `cargar_configuracion`.
+  - Con las pantallas (paso 5): `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
 - [ ] 5. Pantallas.
 - [ ] 6. Uso sin internet y publicación en `/v2`.
 - [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
@@ -193,6 +195,8 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - GitHub Actions solo prueba (v1 y v2). Cómo publicar la v2 se decide en el paso 6.
   - `equipo.ts`: los nombres de equipo ("Barra", "Mancuernas", ...) y de tipo ("compuesto", "aislado") son tipos cerrados: un nombre mal escrito es error al revisar tipos, no un bug silencioso.
   - `horaLocal` de la v1 pasa a ser `fechaYHoraLocal`: en JavaScript el navegador ya sabe la zona horaria, así que por defecto la usa. El desfase manual queda solo para las pruebas.
+  - Los datos de la v1 (tus 38 ejercicios, modos, grupos por día y la base de 400) pasan a la v2 como JSON con `v1/herramientas/exportar_a_v2.py`. `configuracion.py` sigue siendo la fuente de verdad mientras exista la v1, y una prueba de la v1 falla si los JSON quedan desactualizados. Al retirar la v1, los JSON pasan a ser la fuente.
+  - `textos.ts` junta las funciones para comparar nombres sin tildes (`clave`, `normalizar`), que en la v1 estaban repetidas en dos archivos.
   - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
   - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.
 
