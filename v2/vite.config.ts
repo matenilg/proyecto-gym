@@ -28,8 +28,11 @@ export default defineConfig({
           { src: "iconos/icono-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { globPatterns: ["**/*.{js,css,html,png,svg,webmanifest}"] }, // todo se guarda para usar sin internet
+      workbox: { globPatterns: ["**/*.{js,css,html,png,svg,webmanifest,wasm}"] }, // todo se guarda para usar sin internet
     }),
   ],
+  // SQLite (wasm): Vite no debe pre-empaquetarlo, y el worker usa módulos modernos (import/await).
+  optimizeDeps: { exclude: ["@sqlite.org/sqlite-wasm"] },
+  worker: { format: "es" },
   test: { include: ["src/**/*.test.ts"] }, // Vitest: lógica. Las pruebas en navegador (e2e/) son de Playwright.
 });

@@ -23,7 +23,7 @@ No es un clon de Hevy. La diferencia es la sugerencia explicable de la próxima 
 
 ## Stack
 
-v1: Python, SQLite y Streamlit (en el teléfono, con stlite). v2 (Fase 4, en construcción): TypeScript, SQLite en el navegador, Vite y Vitest, en la carpeta `v2/`. Explicar las decisiones y avanzar en pasos pequeños (el usuario sabe Python hasta clases y herencia, y SQL hasta HAVING).
+v1: Python, SQLite y Streamlit (en el teléfono, con stlite). v2 (Fase 4, en construcción): TypeScript, Svelte y SQLite oficial en el navegador (OPFS), en la carpeta `v2/`. Explicar las decisiones y avanzar en pasos pequeños (el usuario sabe Python hasta clases y herencia, y SQL hasta HAVING).
 
 ## Cómo trabajamos: MVP primero, después se amplía
 
@@ -118,10 +118,12 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - [x] `calentamiento` (más `equipo.ts`: tipos de equipo y saltos de peso)
   - [x] `importar_notas` (leer el texto; guardarlo va en el paso 4)
   - [x] base de ejercicios (filtrar, video, armar y validar; cargarla en la base va en el paso 4). Datos exportados a JSON.
-- [ ] 4. Capa de datos (mismo esquema SQLite; importar el respaldo `.db` de la v1).
-  - Incluye lo que quedó del paso 3 por necesitar la base: `importar` (guardar lo leído de las notas), `cargar_base`, `cargar_configuracion`.
-  - Con las pantallas (paso 5): `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
-- [ ] 5. Pantallas.
+- [x] 4. Capa de datos (27-12-2026): SQLite oficial (`@sqlite.org/sqlite-wasm`, VFS opfs-sahpool) en un worker.
+  - `bd.ts` (todo `db.py`), `carga.ts` (configuración, base, importar notas), `respaldo.ts`, `trabajador.ts`, `cliente.ts`. 47 pruebas de base de datos y 6 en navegador.
+  - Probado de ida y vuelta: un respaldo hecho con la v1 entra a la v2, sobrevive a recargar, y el que descarga la v2 lo abre la v1 sin errores (5 series, peso corporal, integridad ok).
+  - La página de la v2 muestra el estado de la base y los botones de respaldo. No escribe datos de prueba, porque en el teléfono serían tus datos reales.
+  - Pendiente (lo hace el usuario): probar la v2 en el teléfono cuando esté publicada (paso 6).
+- [ ] 5. Pantallas. Incluye, de la lógica: `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
 - [ ] 6. Uso sin internet y publicación en `/v2`.
 - [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
 
@@ -197,6 +199,11 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - `horaLocal` de la v1 pasa a ser `fechaYHoraLocal`: en JavaScript el navegador ya sabe la zona horaria, así que por defecto la usa. El desfase manual queda solo para las pruebas.
   - Los datos de la v1 (tus 38 ejercicios, modos, grupos por día y la base de 400) pasan a la v2 como JSON con `v1/herramientas/exportar_a_v2.py`. `configuracion.py` sigue siendo la fuente de verdad mientras exista la v1, y una prueba de la v1 falla si los JSON quedan desactualizados. Al retirar la v1, los JSON pasan a ser la fuente.
   - `textos.ts` junta las funciones para comparar nombres sin tildes (`clave`, `normalizar`), que en la v1 estaban repetidas en dos archivos.
+  - **Web primero, APK al final (decisión del usuario, 27-12-2026):** primero la app web instalable (actualizaciones automáticas, se prueba al instante). Cuando funcione, la APK con Capacitor y el mismo código; su ventaja principal es el aviso del temporizador con la pantalla bloqueada.
+  - **SQLite: opción 1, la oficial `@sqlite.org/sqlite-wasm` con VFS "opfs-sahpool" (decisión del usuario, 27-12-2026).** La mantiene el equipo de SQLite, guarda cada cambio al instante como archivo en el almacenamiento privado del navegador (OPFS) y no requiere encabezados especiales (GitHub Pages no los permite). Limitación: una sola pestaña a la vez; la app lo avisa. Descartadas: sql.js (la base vive en memoria y hay que copiarla entera tras cada cambio), wa-sqlite (no es oficial, y sus ventajas no hacen falta) y Capacitor SQLite (solo sirve en la APK).
+  - Toda la base corre dentro de un worker (OPFS solo existe ahí). `bd.ts` tiene las funciones sincrónicas, como `db.py`. La pantalla las llama con `await base.listarEjercicios()` a través de `cliente.ts`. Las pruebas usan las mismas funciones con una base en memoria en Node.
+  - La app pide al navegador almacenamiento persistente para que no borre los datos si falta espacio. El respaldo sigue siendo el seguro.
+  - El respaldo se llama igual que en la v1 (`gym_respaldo_AAAA-MM-DD.db`). Antes de restaurar se guarda una copia de lo que había (`fornnido.antes_de_restaurar.db`, dentro del navegador).
   - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
   - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.
 

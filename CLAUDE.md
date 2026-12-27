@@ -42,7 +42,7 @@
 - Playwright: pruebas en un navegador de verdad, simulando un teléfono. En el PC usa Edge.
 - Biome: formato y revisión del código.
 - Capacitor: empaqueta la app como APK de Android. Ya está configurado; la APK se arma cuando la v2 funcione (requiere el SDK de Android).
-- SQLite en el navegador, con el mismo esquema que la v1 para que los datos pasen tal cual. La librería se elige en el paso 4 del plan.
+- SQLite oficial en el navegador (`@sqlite.org/sqlite-wasm`, guardado en OPFS con el VFS opfs-sahpool, dentro de un worker), con el mismo esquema que la v1 para que los datos pasen tal cual.
 - GitHub Actions: corre las pruebas de la v1 y la v2 en cada push.
 - Publicación en GitHub Pages.
 

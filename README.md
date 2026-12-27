@@ -4,7 +4,7 @@ Registro de entrenamiento con sugerencia explicable de la próxima sesión (dobl
 
 **v1** (carpeta `v1/`, la oficial hoy): Python, SQLite y Streamlit. En el teléfono corre con [stlite](https://github.com/whitphx/stlite) desde GitHub Pages: https://matenilg.github.io/proyecto-gym/
 
-**v2** (carpeta `v2/`, Fase 4 en construcción): TypeScript y Svelte, para que abra al instante.
+**v2** (carpeta `v2/`, Fase 4 en construcción): TypeScript, Svelte y SQLite en el navegador, para que abra al instante.
 
 ## Mapa de carpetas
 
@@ -35,6 +35,7 @@ Proyecto-Gym/
 │   ├── tests/             Pruebas (pytest): un test_<módulo>.py por cada módulo.
 │   ├── herramientas/      generar_base_ejercicios.py (crea base_ejercicios_datos.py; necesita internet) y
 │   │                      exportar_a_v2.py (pasa configuración y base a JSON para la v2).
+│   │                      generar_respaldo_de_prueba.py (crea v2/e2e/datos/respaldo_v1.db).
 │   ├── diseno/            icono.svg (el ícono) y generar_iconos.py (crea ../docs/iconos/*.png con Edge).
 │   ├── .streamlit/config.toml  Colores de la app (tema de la forja). Lo usan el PC y el teléfono.
 │   ├── requirements.txt   Librerías de Python con versión fija.
@@ -47,10 +48,17 @@ Proyecto-Gym/
 ├── v2/                    FORNNIDO v2 (TypeScript + Svelte): Fase 4, en construcción.
 │   ├── src/logica/        Lógica pura traducida de la v1, cada archivo con su .test.ts al lado.
 │   ├── src/datos/         configuracion.json y base_ejercicios.json. GENERADOS desde la v1: no editar a mano.
+│   ├── src/bd/            Base de datos (SQLite en el navegador):
+│   │   ├── bd.ts          Tablas, guardar y leer (traducción de db.py). Mismo esquema que la v1.
+│   │   ├── carga.ts       Cargar configuración y base grande; guardar lo importado de las notas.
+│   │   ├── respaldo.ts    Validar un respaldo .db antes de restaurarlo.
+│   │   ├── trabajador.ts  El worker: abre la base en el almacenamiento del navegador (OPFS) y atiende pedidos.
+│   │   ├── cliente.ts     Lo que usan las pantallas: await base.listarEjercicios(), etc.
+│   │   └── enMemoria.ts   Base en memoria para las pruebas (nunca toca datos reales).
 │   ├── src/App.svelte     Pantalla principal (en construcción).
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
 │   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.
-│   ├── e2e/               Pruebas en navegador (Playwright).
+│   ├── e2e/               Pruebas en navegador (Playwright). e2e/datos/respaldo_v1.db: respaldo de prueba (datos inventados).
 │   ├── public/iconos/     Íconos de Fornnido (copia de docs/iconos).
 │   ├── index.html         Página de la v2.
 │   ├── package.json       Librerías y comandos (npm run ...). package-lock.json fija las versiones exactas.

@@ -23,3 +23,5 @@ v2/dist/
 v2/dev-dist/
 v2/test-results/
 v2/playwright-report/
+# Excepción: respaldo de prueba con datos inventados (lo genera v1/herramientas/generar_respaldo_de_prueba.py)
+!v2/e2e/datos/respaldo_v1.db
