@@ -27,11 +27,25 @@
 
 ## Stack
 
-Python, SQLite y Streamlit.
+**v1** (la app oficial hasta que la v2 la reemplace):
+- Python, SQLite y Streamlit.
+- En el teléfono corre con stlite, publicada en GitHub Pages.
+- Pruebas con pytest.
+
+**v2** (Fase 4, carpeta `v2/`):
+- TypeScript: el lenguaje, en modo estricto.
+- Node.js y npm: ejecutan las herramientas e instalan las librerías.
+- Vite: servidor de desarrollo y armado de la app para publicar.
+- Vitest: pruebas (el equivalente de pytest).
+- SQLite en el navegador, con el mismo esquema que la v1 para que los datos pasen tal cual. La librería se elige en el paso 4 del plan.
+- Service worker y manifiesto: app instalable que funciona sin internet, como la v1.
+- Publicación en GitHub Pages.
+
+Cualquier herramienta nueva se agrega a esta lista cuando la apruebe.
 
 ## Código
 
-- Nombres de variables y funciones en español o inglés, pero siempre el mismo criterio en todo el proyecto.
+- Nombres de variables y funciones en español en todo el proyecto. Cada lenguaje usa su convención: snake_case en Python (`sugerir_proxima_sesion`) y camelCase en TypeScript (`sugerirProximaSesion`).
 - Todo el peso se guarda en kg; la conversión a lb ocurre solo al mostrar.
 - La lógica de progresión va en funciones separadas de la interfaz, para poder probarla.
 - Cada regla de progresión tiene pruebas con los casos de `PROYECTO.md`.
