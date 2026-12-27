@@ -187,8 +187,8 @@ def construir_manifiesto() -> dict:
 
 
 if __name__ == "__main__":
-    DESTINO.write_text(construir_html(leer_archivos(), leer_tema()), encoding="utf-8")
+    DESTINO.write_text(construir_html(leer_archivos(), leer_tema()), encoding="utf-8", newline="\n")
     (DOCS / "manifest.webmanifest").write_text(
-        json.dumps(construir_manifiesto(), indent=2, ensure_ascii=False), encoding="utf-8")
-    (DOCS / "sw.js").write_text(SERVICE_WORKER, encoding="utf-8")
+        json.dumps(construir_manifiesto(), indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+    (DOCS / "sw.js").write_text(SERVICE_WORKER, encoding="utf-8", newline="\n")
     print(f"Listo: docs/ ({len(ARCHIVOS)} archivos de Python, manifiesto y service worker)")
