@@ -1,5 +1,6 @@
 // Archivo GENERADO por construir_web.py: no editar a mano.
-const CACHE = "fornnido-v1";
+const PREFIJO = "fornnido-v1";  // todos los cachés de la v1 empiezan así
+const CACHE = PREFIJO;
 const ESPERA_MAXIMA_MS = 4000;
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -7,7 +8,8 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (evento) => {
   evento.waitUntil((async () => {
     for (const nombre of await caches.keys()) {
-      if (nombre !== CACHE) await caches.delete(nombre);  // cachés de versiones anteriores
+      // Solo cachés anteriores de la v1; los de la v2 (mismo dominio) no se tocan.
+      if (nombre.startsWith(PREFIJO) && nombre !== CACHE) await caches.delete(nombre);
     }
     await self.clients.claim();
   })());

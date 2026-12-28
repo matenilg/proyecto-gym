@@ -44,6 +44,17 @@ h3 {
   color: var(--tenue);
   font-size: 0.875rem;
 }
+/* Campos para escribir o elegir (texto, número, fecha, lista). */
+.entrada {
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.6rem;
+  background: var(--carbon);
+  color: inherit;
+  font: inherit;
+}
 .boton-principal {
   width: 100%;
   padding: 0.9rem;
@@ -59,6 +70,11 @@ h3 {
   border: 1px solid var(--borde);
   border-radius: 0.6rem;
   background: transparent;
+}
+.boton-principal:disabled,
+.boton-secundario:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 .chips {
   display: flex;

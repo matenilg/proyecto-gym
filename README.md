@@ -55,12 +55,13 @@ Proyecto-Gym/
 │   │   ├── respaldo.ts    Validar un respaldo .db antes de restaurarlo.
 │   │   ├── trabajador.ts  El worker: abre la base en el almacenamiento del navegador (OPFS) y atiende pedidos.
 │   │   ├── cliente.ts     Lo que usan las pantallas: await base.listarEjercicios(), etc.
-│   │   ├── consultas.ts   Lo que necesita cada pantalla en un solo viaje al worker (datosParaRegistrar).
+│   │   ├── consultas.ts   Lo que necesita cada pantalla en un solo viaje al worker (datosParaRegistrar, datosParaProgreso).
 │   │   └── enMemoria.ts   Base en memoria para las pruebas (nunca toca datos reales).
 │   ├── src/App.svelte     Estructura: cabecera con la fecha, pestañas abajo (Registrar, Progreso, Más).
 │   ├── src/estilos.css    Paleta y estilos comunes (carbón, bronce, lava, brasa).
-│   ├── src/pantallas/     Una pestaña por archivo: Registrar.svelte, Mas.svelte.
-│   ├── src/componentes/   Piezas reutilizables: Contador (− número +), SelectorEjercicio (lista con buscador), Temporizador.
+│   ├── src/pantallas/     Una pestaña por archivo: Registrar.svelte, Progreso.svelte, Mas.svelte.
+│   │   └── mas/           Secciones de Más: PesoCorporal, ImportarNotas, OpcionesEjercicio, AgregarEjercicio.
+│   ├── src/componentes/   Piezas reutilizables: Contador (− número +), SelectorEjercicio (lista con buscador), Temporizador, Grafico (línea en SVG).
 │   ├── src/estado/        Datos compartidos entre pantallas (descanso en curso, calentamiento hecho).
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
 │   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.
@@ -91,7 +92,7 @@ Proyecto-Gym/
 │
 ├── nube/                  Trabajo en la nube de Claude (claude.ai/code): solo para hacer pendientes ya definidos.
 │   ├── LEEME.md           Cómo se usa la nube y el buzón.
-│   ├── preparar.sh        Instala Python, npm y Chromium al iniciar cada sesión en la nube.
+│   ├── preparar.sh        Instala las librerías de Python y npm al iniciar cada sesión en la nube (usa el Chromium que ya trae).
 │   └── aprendizajes_pendientes.md  Buzón (aparece solo tras una sesión en la nube; se vacía en el PC). Solo contenido técnico.
 │
 ├── .github/workflows/pruebas.yml  GitHub Actions: corre las pruebas de v1 y v2 en cada push.

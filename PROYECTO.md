@@ -126,7 +126,9 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
 - [ ] 5. Pantallas (boceto aprobado el 27-12-2026: pestañas Registrar / Progreso / Más, buscador de ejercicios, botones −/+, fechas con año).
   - [x] Registrar con la sugerencia: filtro del día (se recuerda), buscador sin tildes, último ejercicio usado, sugerencia con «Última vez» y año, formulario −/+ (salta según el equipo), unidad kg/lb por ejercicio, RIR 0–4+, series del día, borrar la última, hora de la sesión, aviso de día atrasado. Más: «Mostrar pesos en» y respaldo.
   - [x] Calentamiento (series tocables antes de la primera serie, 60/90 s de descanso) y temporizador fijo abajo: vibra al terminar (una vez), −30/+30/Saltar, sobrevive a recargar, pantalla encendida mientras corre.
-  - [ ] Progreso (gráficos), peso corporal, importar desde notas, ⚙️ opciones del ejercicio (salto, modo, agregar ejercicio).
+  - [x] Progreso (28-12-2026): peso (o lastre), repeticiones totales y 1RM estimado por ejercicio, en tres gráficos separados; al tocar un punto se ven la fecha con año y el valor; «Ver como tabla». Desde 2 sesiones.
+  - [x] Más (28-12-2026): peso corporal, importar desde notas, opciones del ejercicio (salto y modo), agregar / proponer / borrar ejercicios provisionales, y confirmación al restaurar un respaldo.
+  - [ ] Gráfico del peso corporal en Más: Progreso ya está, así que se puede hacer con su mismo componente (`Grafico.svelte`).
   Incluye, de la lógica: `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
 - [ ] 6. Uso sin internet y publicación en `/v2`.
 - [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
@@ -164,6 +166,8 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
 - [x] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
+- [x] Nube: `nube/preparar.sh` funciona de principio a fin con el Chromium que ya trae la máquina (28-12-2026).
+- [x] Nube: el entorno «proyecto-gym» corre `nube/preparar.sh` solo; comprobado en una sesión nueva (28-12-2026).
 - [ ] Fase 3, por probar en el teléfono:
   - El temporizador vibra al llegar a 0 y se ve fijo abajo.
   - La pantalla no se apaga durante el descanso.
@@ -182,6 +186,8 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Gráficos con Altair (`graficos.py`): eje ajustado a los datos, fechas dd/mm (máximo 4 rótulos), línea lava con puntos y detalle al tocar un punto.
   - Texto del modo en una línea; el tipo y la fuente quedan en el ícono (?).
   - Aviso de estancamiento sin la palabra repetida.
+- [x] Service worker de la v1 (28-12-2026): al actualizarse borra solo sus propios cachés. Antes borraba también los de la v2, que no abría sin internet hasta volver a abrirla con conexión. Reproducido y corregido en Chromium. Debe estar en `main` antes de publicar la v2 (paso 6).
+- [ ] Error en la v1 (la v2 ya lo evita): «Proponer» un ejercicio provisional que está en modo fuerza escribe el rango de fuerza (3–6) en la línea. Si se pega así en `configuracion.py`, la v1 no abre, porque ahí todo se carga en hipertrofia (6–12). Mientras no se corrija: volverlo a hipertrofia antes de proponer.
 - [ ] Mejoras chicas de la revisión del 27-12-2026 que quedaron sin hacer (opcionales):
   - Importar notas: sugerir el nombre parecido si uno no existe («¿Quisiste decir…?»).
   - Agregar ejercicio: mostrar «Mancuernas» solo si el equipo es Mancuernas (hoy se ve siempre por una limitación de los formularios).
@@ -197,6 +203,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - TypeScript 6.0 en vez de 7: `svelte-check` solo tiene soporte experimental de la 7. Se cambia cuando sea estable.
   - Biome no ve el uso de variables en el HTML de los `.svelte`: ahí se apagan 4 reglas, que `svelte-check` ya cubre.
   - Playwright usa el Edge instalado en el PC (no descarga otro navegador); en GitHub Actions usa Chromium.
+  - En la nube de Claude, Playwright usa el Chromium que ya trae la máquina (`/opt/pw-browsers/chromium`), porque su red bloquea la descarga (28-12-2026). No es la versión exacta que pide Playwright: GitHub Actions, que sí usa la exacta, es la prueba definitiva.
   - Capacitor: identificador de la app `io.github.matenilg.fornnido`. Una vez publicado en Android no se cambia.
   - GitHub Actions solo prueba (v1 y v2). Cómo publicar la v2 se decide en el paso 6.
   - `equipo.ts`: los nombres de equipo ("Barra", "Mancuernas", ...) y de tipo ("compuesto", "aislado") son tipos cerrados: un nombre mal escrito es error al revisar tipos, no un bug silencioso.
@@ -218,8 +225,13 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - «Press militar con barra» pasa a «Press militar» (mismo salto de barra), para distinguirlo de «Press militar en máquina».
   - «Pájaros» pasan a llamarse *reverse fly* (en máquina, con mancuernas, en polea). Los cambios de nombre van en `RENOMBRADOS` (`v1/configuracion.py`): al abrir, la app renombra el ejercicio guardado y conserva su id, series y ajustes, sin dejar el nombre viejo sobrando.
   - Nube de Claude (claude.ai/code, 27-12-2026): se usa solo para **ensamblar** pendientes ya definidos; las decisiones y el diseño se conversan en el PC. Los aprendizajes de la nube van a un buzón (`nube/aprendizajes_pendientes.md`) que el PC pasa a `Aprendizajes.md` y borra. Como el repositorio es público y el historial guarda todo, el buzón lleva solo contenido técnico. La memoria de Claude no pasa por el buzón. La nube trabaja en ramas; yo las junto desde el PC.
+  - Pantalla Más de la v2 (decisión del usuario, 28-12-2026): las opciones del ejercicio van en Más y no en Registrar, para no cargar la pantalla que se usa entre series. Tienen su propio buscador, que parte en el último ejercicio usado; elegir otro ahí no cambia el de Registrar. El gráfico del peso corporal espera a Progreso.
+  - Restaurar en la v2 revisa el archivo y exige marcar una confirmación, como la v1.
   - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
   - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.
+  - Cachés de la v1 y la v2 (28-12-2026, decisión del usuario): comparten dominio, así que la v1 solo borra los que empiezan con `fornnido-v1`. El nombre del caché no cambia, para no descargar todo de nuevo; ligarlo a la versión de stlite queda para cuando se actualice stlite.
+  - Gráficos de la v2 (decisión del usuario, 28-12-2026): SVG propio (`Grafico.svelte` + `logica/graficos.ts`), sin librería: son líneas simples con pocos puntos. Descartada: uPlot.
+  - Progreso abre en el último ejercicio registrado, pero lo que se elige ahí (ejercicio y filtro del día) no se guarda: mirar el progreso de otro ejercicio no cambia el que estás registrando.
 
 - **Fase 3 (27-12-2026):**
   - Temporizador en JavaScript (componente v2 de Streamlit, sin iframe), con la hora de término guardada en el teléfono. Parte en el **mínimo** del descanso del modo. Se probó en el PC y en la versión stlite.

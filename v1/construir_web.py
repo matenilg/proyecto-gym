@@ -92,8 +92,11 @@ PLANTILLA = """<!DOCTYPE html>
 #   última versión; si no hay señal (o tarda más de 4 s), la copia guardada.
 # - Todo lo demás (stlite, Python, librerías desde el CDN): primero la copia guardada. Sus links
 #   incluyen la versión, así que nunca cambian: se descargan una vez y quedan en el teléfono.
+# - Al activarse borra solo los cachés de la v1. El navegador comparte los cachés entre todas las
+#   páginas del mismo dominio, y ahí también estará la v2: borrar los suyos la dejaría sin uso sin internet.
 SERVICE_WORKER = """// Archivo GENERADO por construir_web.py: no editar a mano.
-const CACHE = "fornnido-v1";
+const PREFIJO = "fornnido-v1";  // todos los cachés de la v1 empiezan así
+const CACHE = PREFIJO;
 const ESPERA_MAXIMA_MS = 4000;
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -101,7 +104,8 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (evento) => {
   evento.waitUntil((async () => {
     for (const nombre of await caches.keys()) {
-      if (nombre !== CACHE) await caches.delete(nombre);  // cachés de versiones anteriores
+      // Solo cachés anteriores de la v1; los de la v2 (mismo dominio) no se tocan.
+      if (nombre.startsWith(PREFIJO) && nombre !== CACHE) await caches.delete(nombre);
     }
     await self.clients.claim();
   })());

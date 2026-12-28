@@ -298,6 +298,8 @@ export type EjercicioGuardado = {
   nombre: string;
   repMin: number; // los del modo que manda
   repMax: number;
+  repMinConfig: number; // el rango original del ejercicio, aunque ahora use otro modo
+  repMaxConfig: number;
   incrementoKg: number; // el que se usa (propio o de configuración)
   unidadIngreso: Unidad;
   tipo: TipoEjercicio;
@@ -316,6 +318,7 @@ export type EjercicioGuardado = {
 export function listarEjercicios(bd: BD): EjercicioGuardado[] {
   const filas = bd.selectObjects(
     `SELECT e.id, e.nombre, ${REP_MIN} AS repMin, ${REP_MAX} AS repMax,
+            e.rep_min AS repMinConfig, e.rep_max AS repMaxConfig,
             COALESCE(e.incremento_propio, e.incremento_kg) AS incrementoKg, e.unidad_ingreso AS unidadIngreso,
             e.tipo, e.grupo, e.mancuernas, e.suma_peso_corporal AS sumaPesoCorporal, e.video, e.provisional,
             e.incremento_propio AS incrementoPropio, e.incremento_kg AS incrementoConfig, m.nombre AS modo,
