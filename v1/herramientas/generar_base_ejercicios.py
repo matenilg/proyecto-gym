@@ -475,7 +475,7 @@ EQUIVALE_A_TUYO = {
     "Standing Low-Pulley Deltoid Raise": "Elevaciones laterales",
     "Leg Extensions": "Extensión de cuádriceps",
     "Barbell Incline Bench Press - Medium Grip": "Press inclinado con barra",
-    "Standing Military Press": "Press militar con barra",
+    "Standing Military Press": "Press militar",
     "Machine Bench Press": "Press de pecho en máquina",
     "Leverage Chest Press": "Press de pecho en máquina",
     "Dips - Triceps Version": "Fondos en paralelas",

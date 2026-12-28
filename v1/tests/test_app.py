@@ -1,4 +1,5 @@
 import datetime
+import json
 """Pruebas de la pantalla con AppTest (viene con Streamlit): corre app.py sin navegador."""
 
 from pathlib import Path
@@ -34,14 +35,33 @@ def series_guardadas():
 TOTAL = 38 + len(disponibles([e["nombre"] for e in EJERCICIOS]))  # tus 38 + la base grande
 
 
+def _componente_selector(app):
+    return next(e.proto for e in app.main
+                if type(e).__name__ == "UnknownElement" and e.proto.component_name == "fornnido_selector")
+
+
+def selector(app):
+    """Lo que recibe el selector propio (selector.py): {"opciones": [{"id", "nombre"}], "elegido": id}."""
+    datos = json.loads(_componente_selector(app).json)
+    return datos.get("data", datos)
+
+
+def elegir(app, ejercicio_id):
+    """Como tocar un ejercicio en el selector (en el navegador lo hace el JavaScript del componente)."""
+    # La clave es «<base>_ejercicio» (Real o Ejemplo): sale del id del componente, «...-<clave>_componente».
+    clave = _componente_selector(app).id.rsplit("-", 1)[1].removesuffix("_componente")
+    app.session_state[clave] = ejercicio_id
+    return app.run()
+
+
 def test_la_pantalla_carga_tus_38_y_la_base_en_orden_alfabetico(app):
-    opciones = list(app.selectbox[0].options)
+    opciones = nombres_en_selector(app)
     assert len(opciones) == TOTAL
     assert opciones == sorted(opciones, key=lambda n: clave(n.removeprefix("🆕 ")))
 
 
 def test_guardar_y_borrar_una_serie(app):
-    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
+    elegir(app, 1)  # Press de banca (ya no es el primero de la lista)
     app.number_input[0].set_value(60.0)   # peso
     app.number_input[1].set_value(10)     # repeticiones
     app.button[0].click().run()           # Guardar serie
@@ -54,7 +74,7 @@ def test_guardar_y_borrar_una_serie(app):
 
 
 def test_un_ejercicio_en_lb_se_guarda_en_kg(app):
-    app.selectbox[0].set_value(2).run()   # Pull over (polea, en lb)
+    elegir(app, 2)   # Pull over (polea, en lb)
     app.number_input[0].set_value(40.0)
     app.button[0].click().run()
     assert not app.exception
@@ -64,7 +84,7 @@ def test_un_ejercicio_en_lb_se_guarda_en_kg(app):
 
 def test_sugerencia_en_pantalla_con_datos_de_ejemplo(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
+    elegir(app, 1)  # Press de banca (ya no es el primero de la lista)
     assert not app.exception
     # Press de banca (id 1): el escenario termina en 10/10/10 con RIR 2 -> subir a 65 kg.
     assert "Subir: 65 kg" in app.success[0].value
@@ -73,7 +93,7 @@ def test_sugerencia_en_pantalla_con_datos_de_ejemplo(app):
 
 def test_sugerencia_en_libras(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(5).run()  # Elevaciones laterales (polea, lb): tope al fallo
+    elegir(app, 5)  # Elevaciones laterales (polea, lb): tope al fallo
     assert not app.exception
     assert "Mantener: 15 lb" in app.info[0].value
     assert "kg" not in app.info[0].value
@@ -81,12 +101,12 @@ def test_sugerencia_en_libras(app):
 
 def test_el_peso_se_prellena_con_la_sugerencia(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
+    elegir(app, 1)  # Press de banca (ya no es el primero de la lista)
     assert app.number_input[0].value == 65  # banca: sugerencia subir a 65 kg
 
 def test_grafico_de_progreso_y_tabla(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
+    elegir(app, 1)  # Press de banca (ya no es el primero de la lista)
     app.toggle[0].set_value(True).run()  # "Ver como tabla"
     assert not app.exception
     tabla = app.dataframe[0].value
@@ -97,7 +117,7 @@ def test_grafico_de_progreso_y_tabla(app):
 
 def test_grafico_con_una_sola_sesion_avisa(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(8).run()  # Extensión de cuádriceps: 1 sesión
+    elegir(app, 8)  # Extensión de cuádriceps: 1 sesión
     assert not app.exception
     assert any("al menos 2 sesiones" in m.value for m in app.markdown)
 
@@ -107,14 +127,14 @@ def test_boton_de_respaldo_en_la_barra_lateral(app):
 
 def test_al_subir_de_peso_las_reps_parten_del_minimo(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(1).run()  # Press de banca (ya no es el primero de la lista)
+    elegir(app, 1)  # Press de banca (ya no es el primero de la lista)
     # Banca: la sugerencia es subir a 65 kg; el rango es 6-10 -> se prellena con 6.
     assert app.number_input[1].value == 6
 
 
 def test_si_mantiene_las_reps_son_las_de_la_primera_serie_anterior(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(2).run()  # Pull over: mantener; vez anterior 12/11/10 -> 12 (la más fresca)
+    elegir(app, 2)  # Pull over: mantener; vez anterior 12/11/10 -> 12 (la más fresca)
     assert app.number_input[1].value == 12
 
 def test_importar_desde_notas_en_pantalla(app):
@@ -131,12 +151,12 @@ def test_importar_desde_notas_en_pantalla(app):
 # ---------- Fase 2: filtro por tipo de día ----------
 
 def nombres_en_selector(app):
-    return list(app.selectbox[0].options)  # AppTest ya entrega los nombres formateados
+    return [o["nombre"] for o in selector(app)["opciones"]]
 
 
 def test_filtro_por_dia_por_defecto_todos(app):
     assert app.get("button_group")[0].value == "Todos"
-    assert len(app.selectbox[0].options) == TOTAL
+    assert len(nombres_en_selector(app)) == TOTAL
 
 
 def test_filtro_upper_y_lower(app):
@@ -151,23 +171,12 @@ def test_filtro_upper_y_lower(app):
     assert "Sentadilla búlgara" in lower and "Crunch en polea" in lower
     assert "Press de banca" not in lower
 
-def _buscador(app):
-    return next(t for t in app.text_input if t.label == "🔎 Buscar ejercicio")
-
-
-def test_buscar_ejercicio_sin_tildes(app):
-    _buscador(app).set_value("curl nordico").run()
-    assert not app.exception
-    assert nombres_en_selector(app) == ["Curl nórdico"]
-    assert app.get("button_group")[0].value == "Todos"
-    _buscador(app).set_value("REVERSE FLY").run()
-    assert nombres_en_selector(app) == ["Reverse fly con mancuernas", "Reverse fly en máquina", "Reverse fly en polea"]
-
-
-def test_buscar_sin_resultados_avisa(app):
-    _buscador(app).set_value("zzz").run()
-    assert not app.exception
-    assert "Ningún ejercicio coincide" in app.info[0].value
+def test_el_selector_recibe_los_nombres_con_tildes_y_el_elegido(app):
+    # El filtro sin tildes corre en el navegador (JavaScript de selector.py), probado con Playwright.
+    datos = selector(app)
+    assert "Curl nórdico" in nombres_en_selector(app)
+    assert datos["elegido"] in [o["id"] for o in datos["opciones"]]
+    assert not app.text_input or all(t.label != "🔎 Buscar ejercicio" for t in app.text_input)  # un solo control
 
 
 # ---------- Fase 2: peso corporal y 1RM ----------
@@ -185,7 +194,7 @@ def test_guardar_peso_corporal_desde_la_pantalla(app):
 
 def test_1rm_de_pull_up_con_datos_de_ejemplo(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(4).run()  # Pull-up (suma peso corporal)
+    elegir(app, 4)  # Pull-up (suma peso corporal)
     app.toggle[0].set_value(True).run()
     assert not app.exception
     tabla = app.dataframe[0].value
@@ -204,7 +213,7 @@ def test_peso_corporal_es_independiente_de_la_fecha_de_la_sesion(app):
     con.close()
 
 def test_boton_de_video_de_tecnica(app):
-    app.selectbox[0].set_value(1).run()  # Press de banca
+    elegir(app, 1)  # Press de banca
     assert not app.exception
     botones = [b for b in app.get("link_button") if b.proto.label == "▶️ Ver técnica"]
     assert len(botones) == 1
@@ -231,7 +240,7 @@ def test_agregar_ejercicio_provisional_y_proponerlo(app):
     propuestas = [b for b in app.get("link_button") if b.proto.label == "📨 Proponer"]
     assert len(propuestas) == 1
     assert propuestas[0].proto.url.startswith("https://github.com/matenilg/proyecto-gym/issues/new?")
-    assert any(o.startswith("🆕 Remo Meadows") for o in app.selectbox[0].options)
+    assert any(o.startswith("🆕 Remo Meadows") for o in nombres_en_selector(app))
 
 
 def test_agregar_ejercicio_repetido_muestra_error(app):
@@ -255,7 +264,7 @@ def test_borrar_provisional_pide_confirmar(app):
 
 
 def test_guardar_serie_registra_la_hora_y_muestra_la_sesion(app):
-    app.selectbox[0].set_value(1).run()
+    elegir(app, 1)
     next(b for b in app.button if b.label == "Guardar serie").click().run()
     con = db.conectar("gym.db")
     (hora,) = con.execute("SELECT hora FROM series").fetchone()
@@ -266,7 +275,7 @@ def test_guardar_serie_registra_la_hora_y_muestra_la_sesion(app):
 
 def test_serie_de_un_dia_pasado_no_guarda_hora(app):
     next(d for d in app.date_input if d.label == "Fecha").set_value(datetime.date(2026, 12, 1)).run()
-    app.selectbox[0].set_value(1).run()
+    elegir(app, 1)
     next(b for b in app.button if b.label == "Guardar serie").click().run()
     con = db.conectar("gym.db")
     assert con.execute("SELECT hora FROM series").fetchone() == (None,)
@@ -276,7 +285,7 @@ def test_serie_de_un_dia_pasado_no_guarda_hora(app):
 
 def test_mostrar_en_lb_sin_cambiar_la_unidad_de_ingreso(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(1).run()  # Press de banca, se ingresa en kg
+    elegir(app, 1)  # Press de banca, se ingresa en kg
     next(r for r in app.radio if r.label == "Mostrar pesos en").set_value("lb").run()
     assert not app.exception
     ultima_vez = next(m.value for m in app.markdown if m.value.startswith("**Última vez"))
@@ -295,7 +304,7 @@ def test_la_vista_kg_lb_se_recuerda_al_volver_a_abrir(app):
 
 
 def test_ajustar_el_salto_y_volver_al_de_configuracion(app):
-    app.selectbox[0].set_value(1).run()  # Press de banca: salto 5 kg en configuracion.py
+    elegir(app, 1)  # Press de banca: salto 5 kg en configuracion.py
     boton = next(b for b in app.button if b.label == "Guardar salto")
     assert boton.disabled  # sin cambios, no hay nada que guardar
     next(n for n in app.number_input if n.label == "Salto (kg)").set_value(2.5).run()
@@ -314,7 +323,7 @@ def _widget_por_key(app, tipo, contiene):
 
 
 def test_cambiar_a_modo_fuerza_desde_opciones(app):
-    app.selectbox[0].set_value(1).run()  # Press de banca (hipertrofia 6–10)
+    elegir(app, 1)  # Press de banca (hipertrofia 6–10)
     _widget_por_key(app, "button_group", "_modo_").set_value("fuerza").run()
     assert not app.exception
     assert any(c.value.startswith("Modo fuerza · rango 3–6 · descanso 3 a 5 min") for c in app.caption)
@@ -329,7 +338,7 @@ def _botones_calentamiento(app):
 
 def test_calentamiento_antes_de_la_primera_serie_con_descanso_entre_ellas(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(1).run()  # Banca de ejemplo: sugiere subir a 65 kg
+    elegir(app, 1)  # Banca de ejemplo: sugiere subir a 65 kg
     # 40 % de 65 = 26 -> 25 kg; 80 % = 52 -> 50 kg (múltiplos de 5 que no se pasan)
     assert [b.label for b in _botones_calentamiento(app)] == ["25 kg × 6", "50 kg × 6"]
     _botones_calentamiento(app)[0].click().run()
@@ -342,12 +351,12 @@ def test_calentamiento_antes_de_la_primera_serie_con_descanso_entre_ellas(app):
 
 def test_aislados_no_muestran_calentamiento(app):
     app.sidebar.radio[0].set_value("Ejemplo").run()
-    app.selectbox[0].set_value(2).run()  # Pull over (aislado)
+    elegir(app, 2)  # Pull over (aislado)
     assert _botones_calentamiento(app) == []
 
 
 def test_guardar_serie_inicia_el_temporizador_con_el_descanso_del_modo(app):
-    app.selectbox[0].set_value(1).run()  # Press de banca: compuesto, hipertrofia -> 180 s
+    elegir(app, 1)  # Press de banca: compuesto, hipertrofia -> 180 s
     assert "descanso" not in app.session_state
     app.number_input[0].set_value(60.0)
     app.button[0].click().run()  # Guardar serie
@@ -359,18 +368,19 @@ def test_guardar_serie_inicia_el_temporizador_con_el_descanso_del_modo(app):
 
 
 def test_abre_en_el_ultimo_ejercicio_que_usaste(app, tmp_path):
-    app.selectbox[0].set_value(5).run()  # cualquiera que no sea el primero de la lista
+    elegir(app, 5)  # cualquiera que no sea el primero de la lista
     assert not app.exception
     otra = AppTest.from_file(APP, default_timeout=30)  # «volver a abrir la app» (misma carpeta, mismo gym.db)
     otra.run()
-    assert otra.selectbox[0].value == 5
+    assert selector(otra)["elegido"] == 5
 
 
 def test_si_el_filtro_esconde_el_ultimo_parte_en_el_primero(app):
     con = db.conectar("gym.db")
     banca = db.id_de_ejercicio(con, "Press de banca")
     con.close()
-    app.selectbox[0].set_value(banca).run()
+    elegir(app, banca)
     app.get("button_group")[0].set_value("Lower").run()  # la banca no está en Lower
     assert not app.exception
-    assert app.selectbox[0].index == 0  # el primero de Lower
+    datos = selector(app)
+    assert datos["elegido"] == datos["opciones"][0]["id"]  # el primero de Lower

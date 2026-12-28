@@ -148,7 +148,7 @@
     },
     {
       "sumaPesoCorporal": false,
-      "nombre": "Press militar con barra",
+      "nombre": "Press militar",
       "repMin": 6,
       "repMax": 10,
       "incrementoKg": 5.0,
@@ -486,7 +486,8 @@
   "renombrados": {
     "Pájaros en máquina": "Reverse fly en máquina",
     "Pájaro con mancuernas": "Reverse fly con mancuernas",
-    "Pájaro en polea": "Reverse fly en polea"
+    "Pájaro en polea": "Reverse fly en polea",
+    "Press militar con barra": "Press militar"
   },
   "gruposPorDia": {
     "Upper": [

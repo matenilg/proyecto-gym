@@ -37,6 +37,7 @@ ARCHIVOS = [
     "graficos.py",
     "calentamiento.py",
     "temporizador.py",
+    "selector.py",
     "base_ejercicios.py",
     "base_ejercicios_datos.py",
 ]

@@ -93,7 +93,7 @@ EJERCICIOS = [
      "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "compuesto", "grupo": "push"},
     {"nombre": "Press inclinado con barra", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
      "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto", "grupo": "push"},
-    {"nombre": "Press militar con barra", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
+    {"nombre": "Press militar", "rep_min": 6, "rep_max": 10, "incremento_kg": INC_BARRA,
      "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "compuesto", "grupo": "push"},
     {"nombre": "Press de hombro con mancuernas", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_MANCUERNA,
      "unidad_ingreso": "lb", "mancuernas": 2, "tipo": "compuesto", "grupo": "push"},
@@ -168,7 +168,7 @@ VIDEOS = {
     "Press de banca": "https://www.youtube.com/watch?v=pLWGR3sMz2c",
     "Press inclinado con mancuernas": "https://www.youtube.com/watch?v=oTD5g77GgSA",
     "Press inclinado con barra": "https://www.youtube.com/watch?v=RkveusFgV30",
-    "Press militar con barra": "https://www.youtube.com/watch?v=OHxSwnkSxB8",
+    "Press militar": "https://www.youtube.com/watch?v=OHxSwnkSxB8",
     "Press de hombro con mancuernas": "https://www.youtube.com/watch?v=96xeqjYXkT4",
     "Press de pecho en máquina": "https://www.youtube.com/watch?v=iBAUNsrwWdI",
     "Fondos en paralelas": "https://www.youtube.com/watch?v=OgjaUueRiII",
@@ -235,6 +235,7 @@ RENOMBRADOS = {
     "Pájaros en máquina": "Reverse fly en máquina",  # 27-12-2026: «pájaros» se entiende menos que el nombre en inglés
     "Pájaro con mancuernas": "Reverse fly con mancuernas",
     "Pájaro en polea": "Reverse fly en polea",
+    "Press militar con barra": "Press militar",  # 27-12-2026: se distingue de «Press militar en máquina»
 }
 
 

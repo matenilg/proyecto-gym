@@ -26,6 +26,7 @@ Proyecto-Gym/
 │   ├── metricas.py        1RM estimado (Epley), hora local y duración de la sesión.
 │   ├── graficos.py        Gráficos de línea con la paleta (Altair).
 │   ├── temporizador.py    Temporizador de descanso (JavaScript dentro de la página).
+│   ├── selector.py     Selector de ejercicio propio: busca ignorando tildes (componente con JavaScript).
 │   ├── calentamiento.py   Series de calentamiento sugeridas (lógica pura).
 │   ├── base_ejercicios.py Carga la base grande en la app y arma el link del video.
 │   ├── base_ejercicios_datos.py  Los 64 ejercicios de la base limpia, traducidos. GENERADO: no editar a mano.
