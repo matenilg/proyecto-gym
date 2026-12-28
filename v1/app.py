@@ -147,8 +147,10 @@ tipo_dia = st.segmented_control(
     "Día", list(GRUPOS_POR_DIA), default="Todos", required=True, key=f"{base}_tipo_dia",
 )
 visibles = filtrar_ejercicios(list(ejercicios.values()), tipo_dia)
-# El buscador del selector de Streamlit no ignora tildes («nordico» no encuentra «nórdico»): este sí.
-buscado = normalizar(st.text_input("🔎 Buscar ejercicio", key=f"{base}_buscar", placeholder="ej. curl nordico"))
+# Un solo buscador, que ignora tildes («nordico» encuentra «nórdico»). live: filtra mientras escribes
+# (tras una pausa corta), sin tener que apretar Enter. El selector de abajo no deja escribir (filter_mode=None).
+buscado = normalizar(st.text_input("🔎 Buscar ejercicio", key=f"{base}_buscar", placeholder="ej. curl nordico",
+                                   type="search", live="400ms"))
 if buscado:
     visibles = [e for e in visibles if buscado in normalizar(e["nombre"])]
     if not visibles:
@@ -163,7 +165,7 @@ if clave_selector not in st.session_state and ultimo.isdigit() and int(ultimo) i
 if st.session_state.get(clave_selector) not in ids_visibles:
     st.session_state.pop(clave_selector, None)  # el filtro del día lo escondió: parte en el primero
 ejercicio_id = st.selectbox(
-    "Ejercicio", ids_visibles, key=clave_selector,
+    "Ejercicio", ids_visibles, key=clave_selector, filter_mode=None,  # se busca arriba, con 🔎
     format_func=lambda i: ("🆕 " if ejercicios[i]["provisional"] else "") + ejercicios[i]["nombre"],
 )
 if str(ejercicio_id) != ultimo:
