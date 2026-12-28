@@ -146,6 +146,22 @@ def test_aceptar_es_pasarlo_a_configuracion_y_conserva_sus_series(conexion, monk
     assert len(db.historial_de_ejercicio(conexion, nuevo)) == 1
 
 
+def test_en_modo_fuerza_se_conserva_el_rango_original_y_se_puede_aceptar(conexion, monkeypatch):
+    def guardado():
+        return next(e for e in db.listar_ejercicios(conexion) if e["nombre"] == "Press Arnold")
+
+    modo = db.id_del_modo(conexion, "hipertrofia")
+    nuevo = db.guardar_ejercicio(conexion, modo_id=modo, provisional=True, **arnold())
+    db.cambiar_modo(conexion, nuevo, "fuerza")
+    e = guardado()
+    assert (e["rep_min"], e["rep_max"]) == (3, 6)  # el del modo elegido: lo usa la sugerencia
+    assert (e["rep_min_config"], e["rep_max_config"]) == (8, 12)  # el original: va en la propuesta
+    aceptado = {**arnold(), "rep_min": e["rep_min_config"], "rep_max": e["rep_max_config"]}
+    monkeypatch.setattr(configuracion, "EJERCICIOS", configuracion.EJERCICIOS + [aceptado])
+    configuracion.cargar_configuracion(conexion)  # antes: ValueError, la app no abría
+    assert guardado()["provisional"] == 0 and guardado()["modo"] == "fuerza"  # sigue en fuerza
+
+
 def test_salto_ajustado_se_escribe_legible():
     from unidades import lb_a_kg
     polea = arnold(equipo="Polea o máquina")

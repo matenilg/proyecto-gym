@@ -1,4 +1,4 @@
-<!-- Gráfico de línea en SVG: un punto por sesión. Al tocar (o arrastrar) muestra la fecha y el valor de la más cercana. -->
+<!-- Gráfico de línea en SVG: un punto por fecha (una sesión, un registro de peso). Al tocar (o arrastrar) muestra la fecha y el valor de la más cercana. -->
 <script lang="ts">
 import { fechaParaMostrar } from "../logica/fechas";
 import { armarGrafico, type Punto, puntoMasCercano } from "../logica/graficos";
@@ -8,11 +8,18 @@ let {
   puntos,
   unidad = "",
   soloEnteros = false,
-}: { titulo: string; puntos: Punto[]; unidad?: string; soloEnteros?: boolean } = $props();
+  nombrePunto = "sesión",
+}: {
+  titulo: string;
+  puntos: Punto[];
+  unidad?: string;
+  soloEnteros?: boolean;
+  nombrePunto?: string; // qué es cada punto, para los lectores de pantalla
+} = $props();
 
 const ALTO = 180;
 let ancho = $state(0); // el ancho real en píxeles: así el texto no se estira ni se achica con la pantalla
-let tocado = $state<number | null>(null); // null = la última sesión
+let tocado = $state<number | null>(null); // null = el último punto
 
 const grafico = $derived(
   armarGrafico(puntos, { ancho, alto: ALTO, izquierda: 44, derecha: 20, arriba: 10, abajo: 28 }, soloEnteros),
@@ -45,12 +52,12 @@ function tecla(ev: KeyboardEvent) {
     <h2>{titulo}</h2>
     <span class="detalle">{detalle}</span>
   </div>
-  <!-- Para lectores de pantalla y teclado funciona como un control deslizante que recorre las sesiones. -->
+  <!-- Para lectores de pantalla y teclado funciona como un control deslizante que recorre los puntos. -->
   <div
     class="lienzo"
     role="slider"
     tabindex="0"
-    aria-label={`${titulo}: sesión`}
+    aria-label={`${titulo}: ${nombrePunto}`}
     aria-valuemin={1}
     aria-valuemax={grafico.puntos.length}
     aria-valuenow={indice + 1}

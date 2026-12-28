@@ -3,6 +3,7 @@ import json
 """Pruebas de la pantalla con AppTest (viene con Streamlit): corre app.py sin navegador."""
 
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -241,6 +242,23 @@ def test_agregar_ejercicio_provisional_y_proponerlo(app):
     assert len(propuestas) == 1
     assert propuestas[0].proto.url.startswith("https://github.com/matenilg/proyecto-gym/issues/new?")
     assert any(o.startswith("🆕 Remo Meadows") for o in nombres_en_selector(app))
+
+
+def test_proponer_en_modo_fuerza_usa_el_rango_original(app):
+    caja = _expander_agregar(app)
+    next(t for t in caja.text_input if t.label == "Nombre").input("Remo Meadows")
+    next(b for b in caja.button if b.label == "Agregar").click().run()
+    con = db.conectar("gym.db")
+    nuevo = db.id_de_ejercicio(con, "Remo Meadows")
+    original = next(
+        (e["rep_min"], e["rep_max"]) for e in db.listar_ejercicios(con) if e["id"] == nuevo)
+    db.cambiar_modo(con, nuevo, "fuerza")
+    con.close()
+    app.run()
+    assert not app.exception
+    (propuesta,) = [b for b in app.get("link_button") if b.proto.label == "📨 Proponer"]
+    cuerpo = parse_qs(urlparse(propuesta.proto.url).query)["body"][0]
+    assert f'"rep_min": {original[0]}, "rep_max": {original[1]}' in cuerpo
 
 
 def test_agregar_ejercicio_repetido_muestra_error(app):

@@ -463,8 +463,10 @@ with opciones:
                    "Luego, en una sesión con Claude, se acepta o se rechaza.")
     for provisional in provisionales:
         st.write(f"🆕 {provisional['nombre']}")
-        datos = {k: provisional[k] for k in ("nombre", "rep_min", "rep_max", "incremento_kg",
-                                             "unidad_ingreso", "mancuernas", "tipo", "grupo")}
+        datos = {k: provisional[k] for k in ("nombre", "incremento_kg", "unidad_ingreso",
+                                             "mancuernas", "tipo", "grupo")}
+        # El rango original, no el del modo elegido: configuracion.py carga todo en hipertrofia.
+        datos["rep_min"], datos["rep_max"] = provisional["rep_min_config"], provisional["rep_max_config"]
         if provisional["suma_peso_corporal"]:
             datos["suma_peso_corporal"] = True
         col_proponer, col_borrar = st.columns(2)

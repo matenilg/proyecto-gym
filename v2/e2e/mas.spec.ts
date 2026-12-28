@@ -52,6 +52,38 @@ test("peso corporal: guardar, reemplazar el del mismo día, ver el cambio y borr
   await expect(seccion).toContainText("Último: 63,8 kg (01/12/2026)");
 });
 
+test("peso corporal: el gráfico aparece desde 2 registros, muestra el valor al tocar y sigue los cambios", async ({
+  page,
+}) => {
+  await abrir(page);
+  await irA(page, "Más");
+  const seccion = page.getByRole("region", { name: "Peso corporal" });
+  const grafico = page.getByRole("region", { name: "Evolución del peso" });
+  const registrar = async (fecha: string, peso: string) => {
+    await seccion.getByLabel("Fecha").fill(fecha);
+    await seccion.getByLabel("Peso (kg)").fill(peso);
+    await seccion.getByRole("button", { name: "Guardar peso" }).click();
+    await expect(seccion.getByRole("status")).toContainText("guardado");
+  };
+
+  await registrar("2026-12-01", "63.8");
+  await expect(grafico).toHaveCount(0); // con uno solo no hay evolución
+  await registrar("2026-12-20", "64.2");
+  await expect(grafico.locator("circle")).toHaveCount(2);
+  await expect(grafico).toContainText("20/12/2026: 64,2 kg"); // parte en el último
+
+  const puntos = grafico.getByRole("slider", { name: "Evolución del peso: registro" });
+  await puntos.tap({ position: { x: 50, y: 90 } }); // cerca del primer punto, no encima
+  await expect(grafico).toContainText("01/12/2026: 63,8 kg");
+
+  // Nada se sale del ancho del teléfono.
+  const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(sobra).toBeLessThanOrEqual(0);
+
+  await seccion.getByRole("button", { name: "Borrar el del 20/12/2026" }).click();
+  await expect(grafico).toHaveCount(0);
+});
+
 test("al restaurar un respaldo, el peso corporal que se ve es el del respaldo", async ({ page }) => {
   await abrir(page);
   await irA(page, "Más");
