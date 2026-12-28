@@ -1,5 +1,9 @@
 import json
 import re
+import shutil
+import subprocess
+
+import pytest
 
 from construir_web import ARCHIVOS, construir_html, leer_archivos
 
@@ -86,3 +90,30 @@ def test_los_iconos_existen():
 def test_service_worker_guarda_para_usar_sin_internet():
     assert 'addEventListener("fetch"' in SERVICE_WORKER
     assert "caches.match" in SERVICE_WORKER and "cache.put" in SERVICE_WORKER
+
+
+# Un navegador de mentira: lo justo para ejecutar el «activate» del service worker en Node.
+SIMULADOR = """
+const nombres = new Set(JSON.parse(process.argv[1]));
+const eventos = {};
+globalThis.caches = { keys: async () => [...nombres], delete: async (n) => nombres.delete(n) };
+globalThis.self = { addEventListener: (tipo, f) => { eventos[tipo] = f; }, clients: { claim: async () => {} } };
+%s
+let tarea;
+eventos.activate({ waitUntil: (promesa) => { tarea = promesa; } });
+tarea.then(() => console.log(JSON.stringify([...nombres])));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="necesita Node.js (el mismo de la v2)")
+def test_service_worker_borra_solo_los_caches_de_la_v1():
+    de_la_v2 = "workbox-precache-v2-https://matenilg.github.io/proyecto-gym/v2/"
+    antes = ["fornnido-v1", "fornnido-v1-anterior", de_la_v2, "otra-app"]
+    resultado = subprocess.run(["node", "-e", SIMULADOR % SERVICE_WORKER, json.dumps(antes)],
+                               capture_output=True, text=True, encoding="utf-8", check=True)
+    assert json.loads(resultado.stdout) == ["fornnido-v1", de_la_v2, "otra-app"]
+
+
+def test_docs_tiene_el_service_worker_actual():
+    publicado = (DOCS / "sw.js").read_text(encoding="utf-8")
+    assert publicado == SERVICE_WORKER, "Ejecuta construir_web.py y haz commit de docs/"

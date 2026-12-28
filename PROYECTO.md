@@ -182,6 +182,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Gráficos con Altair (`graficos.py`): eje ajustado a los datos, fechas dd/mm (máximo 4 rótulos), línea lava con puntos y detalle al tocar un punto.
   - Texto del modo en una línea; el tipo y la fuente quedan en el ícono (?).
   - Aviso de estancamiento sin la palabra repetida.
+- [x] Service worker de la v1 (28-12-2026): al actualizarse borra solo sus propios cachés. Antes borraba también los de la v2, que no abría sin internet hasta volver a abrirla con conexión. Reproducido y corregido en Chromium. Debe estar en `main` antes de publicar la v2 (paso 6).
 - [ ] Mejoras chicas de la revisión del 27-12-2026 que quedaron sin hacer (opcionales):
   - Importar notas: sugerir el nombre parecido si uno no existe («¿Quisiste decir…?»).
   - Agregar ejercicio: mostrar «Mancuernas» solo si el equipo es Mancuernas (hoy se ve siempre por una limitación de los formularios).
@@ -220,6 +221,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Nube de Claude (claude.ai/code, 27-12-2026): se usa solo para **ensamblar** pendientes ya definidos; las decisiones y el diseño se conversan en el PC. Los aprendizajes de la nube van a un buzón (`nube/aprendizajes_pendientes.md`) que el PC pasa a `Aprendizajes.md` y borra. Como el repositorio es público y el historial guarda todo, el buzón lleva solo contenido técnico. La memoria de Claude no pasa por el buzón. La nube trabaja en ramas; yo las junto desde el PC.
   - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
   - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.
+  - Cachés de la v1 y la v2 (28-12-2026, decisión del usuario): comparten dominio, así que la v1 solo borra los que empiezan con `fornnido-v1`. El nombre del caché no cambia, para no descargar todo de nuevo; ligarlo a la versión de stlite queda para cuando se actualice stlite.
 
 - **Fase 3 (27-12-2026):**
   - Temporizador en JavaScript (componente v2 de Streamlit, sin iframe), con la hora de término guardada en el teléfono. Parte en el **mínimo** del descanso del modo. Se probó en el PC y en la versión stlite.
