@@ -164,6 +164,8 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
 - [x] Revisar: bajar de peso cuenta como "sin mejora", así que después de bajar podría marcarse estancamiento antes de tiempo.
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
+- [x] Nube: `nube/preparar.sh` funciona de principio a fin con el Chromium que ya trae la máquina (28-12-2026).
+- [x] Nube: el entorno «proyecto-gym» corre `nube/preparar.sh` solo; comprobado en una sesión nueva (28-12-2026).
 - [ ] Fase 3, por probar en el teléfono:
   - El temporizador vibra al llegar a 0 y se ve fijo abajo.
   - La pantalla no se apaga durante el descanso.
@@ -198,6 +200,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - TypeScript 6.0 en vez de 7: `svelte-check` solo tiene soporte experimental de la 7. Se cambia cuando sea estable.
   - Biome no ve el uso de variables en el HTML de los `.svelte`: ahí se apagan 4 reglas, que `svelte-check` ya cubre.
   - Playwright usa el Edge instalado en el PC (no descarga otro navegador); en GitHub Actions usa Chromium.
+  - En la nube de Claude, Playwright usa el Chromium que ya trae la máquina (`/opt/pw-browsers/chromium`), porque su red bloquea la descarga (28-12-2026). No es la versión exacta que pide Playwright: GitHub Actions, que sí usa la exacta, es la prueba definitiva.
   - Capacitor: identificador de la app `io.github.matenilg.fornnido`. Una vez publicado en Android no se cambia.
   - GitHub Actions solo prueba (v1 y v2). Cómo publicar la v2 se decide en el paso 6.
   - `equipo.ts`: los nombres de equipo ("Barra", "Mancuernas", ...) y de tipo ("compuesto", "aislado") son tipos cerrados: un nombre mal escrito es error al revisar tipos, no un bug silencioso.

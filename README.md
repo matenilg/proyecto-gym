@@ -91,7 +91,7 @@ Proyecto-Gym/
 │
 ├── nube/                  Trabajo en la nube de Claude (claude.ai/code): solo para hacer pendientes ya definidos.
 │   ├── LEEME.md           Cómo se usa la nube y el buzón.
-│   ├── preparar.sh        Instala Python, npm y Chromium al iniciar cada sesión en la nube.
+│   ├── preparar.sh        Instala las librerías de Python y npm al iniciar cada sesión en la nube (usa el Chromium que ya trae).
 │   └── aprendizajes_pendientes.md  Buzón (aparece solo tras una sesión en la nube; se vacía en el PC). Solo contenido técnico.
 │
 ├── .github/workflows/pruebas.yml  GitHub Actions: corre las pruebas de v1 y v2 en cada push.
