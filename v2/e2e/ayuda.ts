@@ -17,6 +17,8 @@ export async function irA(page: Page, pestana: "Registrar" | "Progreso" | "Más"
 export async function restaurarRespaldoV1(page: Page) {
   await irA(page, "Más");
   await page.getByText("Restaurar respaldo").locator("input").setInputFiles(RESPALDO_V1);
+  await page.getByRole("checkbox", { name: "Entiendo que reemplaza mis datos actuales" }).check();
+  await page.getByRole("button", { name: "Restaurar", exact: true }).click();
   await expect(page.getByRole("status")).toHaveText("✅ Respaldo restaurado.");
 }
 
