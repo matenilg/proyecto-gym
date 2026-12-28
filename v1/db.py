@@ -288,13 +288,15 @@ def listar_ejercicios(conexion) -> list[dict]:
     filas = conexion.execute(
         f"""SELECT e.id, e.nombre, {_REP_MIN}, {_REP_MAX}, COALESCE(e.incremento_propio, e.incremento_kg),
                   e.unidad_ingreso, e.tipo, e.grupo, e.mancuernas, e.suma_peso_corporal, e.video, e.provisional,
-                  e.incremento_propio, e.incremento_kg, m.nombre, e.modo_propio_id, e.de_base
+                  e.incremento_propio, e.incremento_kg, m.nombre, e.modo_propio_id, e.de_base,
+                  e.rep_min, e.rep_max
            FROM ejercicios AS e {_MODO_EFECTIVO} ORDER BY e.id"""
     ).fetchall()
     columnas = ["id", "nombre", "rep_min", "rep_max", "incremento_kg", "unidad_ingreso", "tipo", "grupo",
                 "mancuernas", "suma_peso_corporal", "video", "provisional",
                 "incremento_propio", "incremento_config",  # incremento_kg = el que se usa
-                "modo", "modo_propio_id", "de_base"]  # rep_min/rep_max = los del modo que manda
+                "modo", "modo_propio_id", "de_base",  # rep_min/rep_max = los del modo que manda
+                "rep_min_config", "rep_max_config"]  # el rango original del ejercicio, aunque ahora use otro modo
     return [dict(zip(columnas, fila)) for fila in filas]
 
 

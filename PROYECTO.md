@@ -187,7 +187,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Texto del modo en una línea; el tipo y la fuente quedan en el ícono (?).
   - Aviso de estancamiento sin la palabra repetida.
 - [x] Service worker de la v1 (28-12-2026): al actualizarse borra solo sus propios cachés. Antes borraba también los de la v2, que no abría sin internet hasta volver a abrirla con conexión. Reproducido y corregido en Chromium. Debe estar en `main` antes de publicar la v2 (paso 6).
-- [ ] Error en la v1 (la v2 ya lo evita): «Proponer» un ejercicio provisional que está en modo fuerza escribe el rango de fuerza (3–6) en la línea. Si se pega así en `configuracion.py`, la v1 no abre, porque ahí todo se carga en hipertrofia (6–12). Mientras no se corrija: volverlo a hipertrofia antes de proponer.
+- [x] «Proponer» en la v1 (28-12-2026): un ejercicio provisional en modo fuerza se propone con su rango original (ej. 8–12) y no con el de fuerza (3–6), que impedía abrir la v1 al pegarlo en `configuracion.py`. La propuesta no dice que está en fuerza, pero ese modo sigue guardado en el teléfono al aceptarlo. Total: 244 pruebas pasan.
 - [ ] Mejoras chicas de la revisión del 27-12-2026 que quedaron sin hacer (opcionales):
   - Importar notas: sugerir el nombre parecido si uno no existe («¿Quisiste decir…?»).
   - Agregar ejercicio: mostrar «Mancuernas» solo si el equipo es Mancuernas (hoy se ve siempre por una limitación de los formularios).
