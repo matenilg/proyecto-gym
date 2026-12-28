@@ -12,6 +12,11 @@ python3 -m venv .venv
 # v2: librerías de npm (versiones exactas de package-lock.json) y Chromium para las pruebas en navegador.
 cd v2
 npm ci --no-audit --no-fund
-npx playwright install --with-deps chromium
+# La nube ya trae Chromium y su red bloquea la descarga; solo se baja si la máquina no lo tiene.
+if [ -x /opt/pw-browsers/chromium ]; then
+  echo "Chromium: se usa el que ya trae la nube."
+else
+  npx playwright install --with-deps chromium
+fi
 
 echo "Listo: v1 (.venv) y v2 (node_modules + Chromium)."
