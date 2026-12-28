@@ -128,7 +128,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - [x] Calentamiento (series tocables antes de la primera serie, 60/90 s de descanso) y temporizador fijo abajo: vibra al terminar (una vez), −30/+30/Saltar, sobrevive a recargar, pantalla encendida mientras corre.
   - [x] Progreso (28-12-2026): peso (o lastre), repeticiones totales y 1RM estimado por ejercicio, en tres gráficos separados; al tocar un punto se ven la fecha con año y el valor; «Ver como tabla». Desde 2 sesiones.
   - [x] Más (28-12-2026): peso corporal, importar desde notas, opciones del ejercicio (salto y modo), agregar / proponer / borrar ejercicios provisionales, y confirmación al restaurar un respaldo.
-  - [ ] Gráfico del peso corporal en Más: Progreso ya está, así que se puede hacer con su mismo componente (`Grafico.svelte`).
+  - [x] Gráfico del peso corporal en Más (28-12-2026): tarjeta «Evolución del peso», con el mismo componente de Progreso (`Grafico.svelte`). Desde 2 registros.
   Incluye, de la lógica: `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
 - [ ] 6. Uso sin internet y publicación en `/v2`.
 - [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
@@ -225,7 +225,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - «Press militar con barra» pasa a «Press militar» (mismo salto de barra), para distinguirlo de «Press militar en máquina».
   - «Pájaros» pasan a llamarse *reverse fly* (en máquina, con mancuernas, en polea). Los cambios de nombre van en `RENOMBRADOS` (`v1/configuracion.py`): al abrir, la app renombra el ejercicio guardado y conserva su id, series y ajustes, sin dejar el nombre viejo sobrando.
   - Nube de Claude (claude.ai/code, 27-12-2026): se usa solo para **ensamblar** pendientes ya definidos; las decisiones y el diseño se conversan en el PC. Los aprendizajes de la nube van a un buzón (`nube/aprendizajes_pendientes.md`) que el PC pasa a `Aprendizajes.md` y borra. Como el repositorio es público y el historial guarda todo, el buzón lleva solo contenido técnico. La memoria de Claude no pasa por el buzón. La nube trabaja en ramas; yo las junto desde el PC.
-  - Pantalla Más de la v2 (decisión del usuario, 28-12-2026): las opciones del ejercicio van en Más y no en Registrar, para no cargar la pantalla que se usa entre series. Tienen su propio buscador, que parte en el último ejercicio usado; elegir otro ahí no cambia el de Registrar. El gráfico del peso corporal espera a Progreso.
+  - Pantalla Más de la v2 (decisión del usuario, 28-12-2026): las opciones del ejercicio van en Más y no en Registrar, para no cargar la pantalla que se usa entre series. Tienen su propio buscador, que parte en el último ejercicio usado; elegir otro ahí no cambia el de Registrar. El gráfico del peso corporal usa el mismo componente que Progreso: muestra todos los registros, siempre en kg, y no tiene vista de tabla porque Más ya es larga (el detalle al tocar da cada valor).
   - Restaurar en la v2 revisa el archivo y exige marcar una confirmación, como la v1.
   - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
   - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.

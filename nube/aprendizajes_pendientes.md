@@ -85,3 +85,21 @@ estimado. Los dibuja un componente propio (`v2/src/componentes/Grafico.svelte`),
 3. `CASE WHEN condicion THEN a ELSE b END` es un `if/else` dentro de un `SELECT`.
 4. Escribir la prueba y comprobar que **falla** con el código viejo. Si pasa antes del arreglo, no prueba nada.
 5. Después de cambiar la v1, correr `construir_web.py`: el teléfono usa la copia que está en `docs/`.
+
+## 28-12-2026 · Gráfico del peso corporal en la v2 (reutilizar un componente)
+
+**Qué se hizo.** En Más, debajo de Peso corporal, aparece la tarjeta «Evolución del peso» desde 2 registros. La
+dibuja el mismo `Grafico.svelte` de Progreso.
+
+**El concepto detrás.** Reutilizar un componente es como llamar a una función con otros argumentos.
+- `Grafico` no sabe de ejercicios ni de peso corporal: solo recibe una lista de `{ fecha, valor }`. Por eso sirve
+  para los dos casos. Quien lo usa convierte sus datos a esa forma.
+- Lo único atado a Progreso era la palabra «sesión» del lector de pantalla. Se volvió un parámetro con valor por
+  defecto (`nombrePunto = "sesión"`), igual que en Python: lo que ya funcionaba no hay que tocarlo.
+- `puntos` es `$derived` del historial: al guardar o borrar, el gráfico se rehace solo.
+
+**Cómo hacerlo yo.**
+1. Convertir los datos: `historial.map(([f, valor]) => ({ fecha: f, valor }))`. En Python sería
+   `[{"fecha": f, "valor": v} for f, v in historial]`.
+2. Mostrarlo solo si hay 2 puntos o más, con `{#if puntos.length >= 2}`.
+3. Ejercicio: en `PesoCorporal.svelte`, cambiar el 2 por un 3 y ver qué prueba falla y qué mensaje da.
