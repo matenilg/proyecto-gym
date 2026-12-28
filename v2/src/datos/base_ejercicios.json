@@ -1,5 +1,5 @@
 {
-  "version": "9529e9649569",
+  "version": "47eb3ca1c927",
   "base": [
     {
       "nombre": "Abdominal declinado",
@@ -452,24 +452,6 @@
       "mancuernas": 0
     },
     {
-      "nombre": "Pájaro con mancuernas",
-      "nombreEn": "Reverse Flyes",
-      "musculo": "hombros",
-      "grupo": "pull",
-      "tipo": "aislado",
-      "equipo": "Mancuernas",
-      "mancuernas": 2
-    },
-    {
-      "nombre": "Pájaro en polea",
-      "nombreEn": "Cable Rear Delt Fly",
-      "musculo": "hombros",
-      "grupo": "pull",
-      "tipo": "aislado",
-      "equipo": "Polea o máquina",
-      "mancuernas": 0
-    },
-    {
       "nombre": "Remo al mentón con barra",
       "nombreEn": "Upright Barbell Row",
       "musculo": "hombros",
@@ -504,6 +486,24 @@
       "tipo": "compuesto",
       "equipo": "Mancuernas",
       "mancuernas": 2
+    },
+    {
+      "nombre": "Reverse fly con mancuernas",
+      "nombreEn": "Reverse Flyes",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Mancuernas",
+      "mancuernas": 2
+    },
+    {
+      "nombre": "Reverse fly en polea",
+      "nombreEn": "Cable Rear Delt Fly",
+      "musculo": "hombros",
+      "grupo": "pull",
+      "tipo": "aislado",
+      "equipo": "Polea o máquina",
+      "mancuernas": 0
     },
     {
       "nombre": "Rotación externa en polea",

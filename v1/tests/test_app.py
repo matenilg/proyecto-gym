@@ -151,6 +151,25 @@ def test_filtro_upper_y_lower(app):
     assert "Sentadilla búlgara" in lower and "Crunch en polea" in lower
     assert "Press de banca" not in lower
 
+def _buscador(app):
+    return next(t for t in app.text_input if t.label == "🔎 Buscar ejercicio")
+
+
+def test_buscar_ejercicio_sin_tildes(app):
+    _buscador(app).set_value("curl nordico").run()
+    assert not app.exception
+    assert nombres_en_selector(app) == ["Curl nórdico"]
+    assert app.get("button_group")[0].value == "Todos"
+    _buscador(app).set_value("REVERSE FLY").run()
+    assert nombres_en_selector(app) == ["Reverse fly con mancuernas", "Reverse fly en máquina", "Reverse fly en polea"]
+
+
+def test_buscar_sin_resultados_avisa(app):
+    _buscador(app).set_value("zzz").run()
+    assert not app.exception
+    assert "Ningún ejercicio coincide" in app.info[0].value
+
+
 # ---------- Fase 2: peso corporal y 1RM ----------
 
 def test_guardar_peso_corporal_desde_la_pantalla(app):

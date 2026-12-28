@@ -122,7 +122,7 @@ EJERCICIOS = [
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "compuesto", "grupo": "pull"},
     {"nombre": "Face pull", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado", "grupo": "pull"},
-    {"nombre": "Pájaros en máquina", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
+    {"nombre": "Reverse fly en máquina", "rep_min": 10, "rep_max": 12, "incremento_kg": INC_POLEA_MAQUINA,
      "unidad_ingreso": "lb", "mancuernas": 0, "tipo": "aislado", "grupo": "pull"},
     {"nombre": "Curl con barra", "rep_min": 8, "rep_max": 12, "incremento_kg": INC_BARRA,
      "unidad_ingreso": "kg", "mancuernas": 0, "tipo": "aislado", "grupo": "pull"},
@@ -186,7 +186,7 @@ VIDEOS = {
     "Remo con mancuerna a una mano": "https://www.youtube.com/watch?v=Vvnw0EYAlgc",
     "Remo en máquina con pecho apoyado": "https://www.youtube.com/watch?v=S9nhkP0A7Fg",
     "Face pull": "https://www.youtube.com/watch?v=xiyvM5O11Dc",
-    "Pájaros en máquina": "https://www.youtube.com/watch?v=m75WN7wzNMI",  # en inglés
+    "Reverse fly en máquina": "https://www.youtube.com/watch?v=m75WN7wzNMI",  # en inglés
     "Curl bayesiano": "https://www.youtube.com/watch?v=6EhVR7cItto",
     "Curl con barra": "https://www.youtube.com/watch?v=z5RwgAMUEQo",
     "Curl martillo": "https://www.youtube.com/watch?v=mPvlpDWIoDA",
@@ -229,12 +229,22 @@ def filtrar_ejercicios(ejercicios: list[dict], tipo_dia: str) -> list[dict]:
     return sorted(visibles, key=lambda ejercicio: _sin_tildes(ejercicio["nombre"]))
 
 
+# Ejercicios que cambiaron de nombre (tuyos o de la base): al abrir, la app renombra el que ya está guardado
+# en vez de crear otro. Así no queda el nombre viejo sobrando en la lista. Nombre viejo -> nombre nuevo.
+RENOMBRADOS = {
+    "Pájaros en máquina": "Reverse fly en máquina",  # 27-12-2026: «pájaros» se entiende menos que el nombre en inglés
+    "Pájaro con mancuernas": "Reverse fly con mancuernas",
+    "Pájaro en polea": "Reverse fly en polea",
+}
+
+
 def cargar_configuracion(conexion) -> None:
     """Crea las tablas y carga (o actualiza) los modos, tus ejercicios y la base grande."""
     db.crear_tablas(conexion)
     for modo in MODOS:
         db.guardar_modo(conexion, **modo)
     modo_id = db.id_del_modo(conexion, MODO_HIPERTROFIA["nombre"])  # los ejercicios parten en hipertrofia
+    db.renombrar_ejercicios(conexion, RENOMBRADOS)  # antes de cargar: si no, el nuevo nombre crearía otro
     for ejercicio in EJERCICIOS:
         db.guardar_ejercicio(conexion, modo_id=modo_id, video=VIDEOS.get(ejercicio["nombre"]), **ejercicio)
     # Fase 3: la base grande, en orden alfabético junto a los tuyos. Import aquí adentro porque

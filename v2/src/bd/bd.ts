@@ -496,6 +496,19 @@ export function borrarEjercicioProvisional(bd: BD, ejercicioId: number): void {
 }
 
 /**
+ * Cambia el nombre de los ejercicios guardados (viejo -> nuevo), conservando su id, series y ajustes.
+ * Si el nombre nuevo ya existe, no hace nada con ese par (no se juntan dos ejercicios).
+ */
+export function renombrarEjercicios(bd: BD, renombrados: Record<string, string>): void {
+  for (const [viejo, nuevo] of Object.entries(renombrados)) {
+    bd.exec(
+      "UPDATE ejercicios SET nombre = ? WHERE nombre = ? AND NOT EXISTS (SELECT 1 FROM ejercicios WHERE nombre = ?)",
+      { bind: [nuevo, viejo, nuevo] },
+    );
+  }
+}
+
+/**
  * Limpieza de la base: borra los ejercicios que vinieron de la base y ya no están en ella, CON sus series.
  * Decisión del usuario (27-12-2026, opción B): no se conservan. Nunca toca tus 38 ni los provisionales.
  * Sin transacción propia: la abre quien la llama, junto con el resto de la carga. Devuelve los nombres borrados.

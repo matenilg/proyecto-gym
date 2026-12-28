@@ -63,6 +63,8 @@ test("el filtro del día cambia la lista y el buscador encuentra sin tildes", as
   await page.getByRole("searchbox", { name: "Buscar ejercicio" }).fill("bulgara");
   const lista = page.getByRole("dialog").getByRole("button");
   await expect(lista.filter({ hasText: "Sentadilla búlgara" }).first()).toBeVisible();
+  await page.getByRole("searchbox", { name: "Buscar ejercicio" }).fill("curl nordico");
+  await expect(lista.filter({ hasText: "Curl nórdico" })).toHaveCount(1);
   await page.getByRole("searchbox", { name: "Buscar ejercicio" }).fill("press de banca");
   await expect(page.getByRole("dialog")).toContainText("Ningún ejercicio coincide"); // banca es Upper
 });

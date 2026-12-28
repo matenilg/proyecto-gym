@@ -16,7 +16,7 @@ from calentamiento import descanso_despues, series_calentamiento
 from configuracion import GRUPOS_POR_DIA, cargar_configuracion, filtrar_ejercicios
 from datos_ejemplo import cargar_datos_ejemplo
 from graficos import grafico_linea
-from importar_notas import RIR_POR_DEFECTO, importar, interpretar
+from importar_notas import RIR_POR_DEFECTO, importar, interpretar, normalizar
 from metricas import hora_local, progreso_1rm, resumen_horario
 from nuevo_ejercicio import (EQUIPOS, GRUPOS, armar_ejercicio, equipo_de, normalizar_video, url_propuesta,
                              validar)
@@ -147,6 +147,13 @@ tipo_dia = st.segmented_control(
     "Día", list(GRUPOS_POR_DIA), default="Todos", required=True, key=f"{base}_tipo_dia",
 )
 visibles = filtrar_ejercicios(list(ejercicios.values()), tipo_dia)
+# El buscador del selector de Streamlit no ignora tildes («nordico» no encuentra «nórdico»): este sí.
+buscado = normalizar(st.text_input("🔎 Buscar ejercicio", key=f"{base}_buscar", placeholder="ej. curl nordico"))
+if buscado:
+    visibles = [e for e in visibles if buscado in normalizar(e["nombre"])]
+    if not visibles:
+        st.info("Ningún ejercicio coincide con la búsqueda (ni con el filtro del día).")
+        st.stop()
 # Abre en el último ejercicio que usaste (se guarda en la base, como «Mostrar pesos en»).
 ids_visibles = [e["id"] for e in visibles]
 clave_selector = f"{base}_ejercicio"

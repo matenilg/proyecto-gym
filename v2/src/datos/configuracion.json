@@ -304,7 +304,7 @@
     },
     {
       "sumaPesoCorporal": false,
-      "nombre": "Pájaros en máquina",
+      "nombre": "Reverse fly en máquina",
       "repMin": 10,
       "repMax": 12,
       "incrementoKg": 4.535923700000001,
@@ -483,6 +483,11 @@
       "video": "https://www.youtube.com/watch?v=Omi_cqR3xzI"
     }
   ],
+  "renombrados": {
+    "Pájaros en máquina": "Reverse fly en máquina",
+    "Pájaro con mancuernas": "Reverse fly con mancuernas",
+    "Pájaro en polea": "Reverse fly en polea"
+  },
   "gruposPorDia": {
     "Upper": [
       "core",

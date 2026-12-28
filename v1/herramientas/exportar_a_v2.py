@@ -18,7 +18,7 @@ V1 = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(V1))  # para importar los módulos de la v1 al ejecutarlo como script
 
 from base_ejercicios_datos import BASE, VERSION  # noqa: E402
-from configuracion import EJERCICIOS, GRUPOS_POR_DIA, MODOS, VIDEOS  # noqa: E402
+from configuracion import EJERCICIOS, GRUPOS_POR_DIA, MODOS, RENOMBRADOS, VIDEOS  # noqa: E402
 
 DESTINO = V1.parent / "v2" / "src" / "datos"
 
@@ -42,6 +42,7 @@ def configuracion() -> dict:
     return {
         "modos": [con_claves_camel(modo) for modo in MODOS],
         "ejercicios": ejercicios,
+        "renombrados": RENOMBRADOS,
         "gruposPorDia": {dia: sorted(grupos) if grupos else None for dia, grupos in GRUPOS_POR_DIA.items()},
     }
 

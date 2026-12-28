@@ -3,7 +3,7 @@
 // importar (v1/importar_notas.py). Se usa savepoint (una transacción que se puede anidar): todo se
 // guarda junto al final, o nada si algo falla, y es mucho más rápido que guardar fila por fila.
 import { BASE, comoEjercicio, disponibles, type EjercicioBase, VERSION, videoDe } from "../logica/baseEjercicios";
-import { EJERCICIOS, type EjercicioConfigurado, MODOS, type Modo } from "../logica/configuracion";
+import { EJERCICIOS, type EjercicioConfigurado, MODOS, type Modo, RENOMBRADOS } from "../logica/configuracion";
 import type { Registro } from "../logica/importarNotas";
 import {
   type BD,
@@ -17,6 +17,7 @@ import {
   leerAjuste,
   listarEjercicios,
   registrarSerie,
+  renombrarEjercicios,
   seriesDeSesion,
   sesionDeFecha,
 } from "./bd";
@@ -50,13 +51,18 @@ export function cargarBase(bd: BD, modoId: number, base: EjercicioBase[] = BASE,
 /** Crea las tablas y carga (o actualiza) los modos, tus ejercicios y la base grande. Se llama al abrir la app. */
 export function cargarConfiguracion(
   bd: BD,
-  config: { modos: Modo[]; ejercicios: EjercicioConfigurado[] } = { modos: MODOS, ejercicios: EJERCICIOS },
+  config: { modos: Modo[]; ejercicios: EjercicioConfigurado[]; renombrados?: Record<string, string> } = {
+    modos: MODOS,
+    ejercicios: EJERCICIOS,
+    renombrados: RENOMBRADOS,
+  },
 ): void {
   crearTablas(bd);
   bd.savepoint(() => {
     for (const modo of config.modos) guardarModo(bd, modo);
     const modoId = idDelModo(bd, "hipertrofia"); // los ejercicios parten en hipertrofia
     if (modoId === null) throw new Error("Falta el modo hipertrofia en la configuración.");
+    renombrarEjercicios(bd, config.renombrados ?? {}); // antes de cargar: si no, el nombre nuevo crearía otro
     for (const e of config.ejercicios) guardarEjercicio(bd, { ...e, modoId });
     cargarBase(bd, modoId);
   });

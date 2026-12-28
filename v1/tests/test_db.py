@@ -309,3 +309,21 @@ def test_migracion_agrega_modo_propio_y_descanso_en_segundos():
     assert fila["modo_propio_id"] is None and fila["modo"]  # sigue en su modo de siempre
     assert db.parametros_del_modo(con, fila["id"])["descanso_seg"] is None  # hasta que se recargue el modo
     con.close()
+
+
+def test_renombrar_conserva_el_ejercicio_y_no_junta_dos():
+    from nuevo_ejercicio import armar_ejercicio
+    con = db.conectar(":memory:")
+    db.crear_tablas(con)
+    from configuracion import MODO_HIPERTROFIA
+    db.guardar_modo(con, **MODO_HIPERTROFIA)
+    modo = db.id_del_modo(con, "hipertrofia")
+    viejo = db.guardar_ejercicio(con, modo_id=modo, **armar_ejercicio("Pájaros en máquina", "pull", "aislado",
+                                                                     "Polea o máquina", 2, 10, 12))
+    otro = db.guardar_ejercicio(con, modo_id=modo, **armar_ejercicio("Curl", "pull", "aislado",
+                                                                    "Polea o máquina", 2, 10, 12))
+    db.renombrar_ejercicios(con, {"Pájaros en máquina": "Reverse fly en máquina", "Curl": "Reverse fly en máquina"})
+    assert db.id_de_ejercicio(con, "Reverse fly en máquina") == viejo  # mismo id: conserva series y ajustes
+    assert db.id_de_ejercicio(con, "Curl") == otro  # el nombre nuevo ya existía: no se toca
+    db.renombrar_ejercicios(con, {"Pájaros en máquina": "Reverse fly en máquina"})  # volver a correrlo no hace nada
+    assert len(db.listar_ejercicios(con)) == 2

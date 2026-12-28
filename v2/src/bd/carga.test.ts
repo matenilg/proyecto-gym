@@ -1,7 +1,7 @@
 // Mismos casos que la carga en v1/tests/test_configuracion.py, test_base_ejercicios.py y test_importar_notas.py.
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { BASE, disponibles } from "../logica/baseEjercicios";
-import { EJERCICIOS } from "../logica/configuracion";
+import { EJERCICIOS, MODOS } from "../logica/configuracion";
 import { GRUPOS } from "../logica/equipo";
 import { interpretar } from "../logica/importarNotas";
 import { armarEjercicio } from "../logica/nuevoEjercicio";
@@ -147,6 +147,23 @@ describe("la base grande", () => {
     expect(bd.idDeEjercicio(con, "Curl Zottman")).toBeNull();
     expect(contar("series")).toBe(2); // banca y el provisional siguen
     expect(bd.idDeEjercicio(con, "Curl Zottman inventado")).toBe(provisional);
+  });
+});
+
+describe("ejercicios renombrados", () => {
+  test("una base guardada con el nombre viejo queda con el nuevo, el mismo id y sin el viejo sobrando", () => {
+    const viejo = baseVacia();
+    const conNombreViejo = EJERCICIOS.map((e) =>
+      e.nombre === "Reverse fly en máquina" ? { ...e, nombre: "Pájaros en máquina" } : e,
+    );
+    cargarConfiguracion(viejo, { modos: MODOS, ejercicios: conNombreViejo });
+    const id = bd.idDeEjercicio(viejo, "Pájaros en máquina");
+    expect(id).not.toBeNull();
+    cargarConfiguracion(viejo); // la versión nueva de la app
+    expect(bd.idDeEjercicio(viejo, "Reverse fly en máquina")).toBe(id);
+    expect(bd.idDeEjercicio(viejo, "Pájaros en máquina")).toBeNull();
+    expect(bd.listarEjercicios(viejo).filter((e) => !e.deBase)).toHaveLength(38);
+    viejo.close();
   });
 });
 

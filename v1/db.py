@@ -447,6 +447,19 @@ def borrar_ejercicio_provisional(conexion, ejercicio_id) -> None:
     conexion.commit()
 
 
+def renombrar_ejercicios(conexion, renombrados: dict[str, str]) -> None:
+    """Cambia el nombre de los ejercicios guardados (viejo -> nuevo), conservando su id, series y ajustes.
+
+    Si el nombre nuevo ya existe, no hace nada con ese par (no se juntan dos ejercicios).
+    """
+    for viejo, nuevo in renombrados.items():
+        conexion.execute(
+            "UPDATE ejercicios SET nombre = ? WHERE nombre = ? AND NOT EXISTS (SELECT 1 FROM ejercicios WHERE nombre = ?)",
+            (nuevo, viejo, nuevo),
+        )
+    conexion.commit()
+
+
 def borrar_ejercicios_de_base(conexion, nombres_que_quedan: list[str]) -> list[str]:
     """Limpieza de la base: borra los ejercicios que vinieron de la base y ya no están en ella, CON sus series.
 

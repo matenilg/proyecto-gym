@@ -24,6 +24,8 @@ export type EjercicioConfigurado = Ejercicio & { video: string | null };
 // Forma declarada del JSON; configuracion.test.ts verifica que se cumpla.
 export const MODOS = datos.modos as Modo[];
 export const EJERCICIOS = datos.ejercicios as EjercicioConfigurado[];
+/** Ejercicios que cambiaron de nombre (viejo -> nuevo): al abrir se renombra el guardado en vez de crear otro. */
+export const RENOMBRADOS = datos.renombrados as Record<string, string>;
 export const GRUPOS_POR_DIA = datos.gruposPorDia as Record<string, Grupo[] | null>; // null = todos
 
 /** Los ejercicios que corresponden a ese tipo de día, en orden alfabético (sin importar tildes). */
