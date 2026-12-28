@@ -1,6 +1,7 @@
 <!-- Más → Peso corporal (opcional): un registro por día, con su propia fecha (no la de la sesión). -->
 <script lang="ts">
 import type { BaseRemota } from "../../bd/cliente";
+import Grafico from "../../componentes/Grafico.svelte";
 import { fechaParaMostrar, hoy } from "../../logica/fechas";
 import {
   cambioDesdeElPrimero,
@@ -21,6 +22,7 @@ let peso = $state<number | null>(null); // null = campo vacío
 let mensaje = $state("");
 const yaRegistrado = $derived(historial.some(([f]) => f === fecha));
 const cambio = $derived(cambioDesdeElPrimero(historial));
+const puntos = $derived(historial.map(([f, valor]) => ({ fecha: f, valor })));
 
 async function cargar() {
   historial = await base.historialPesoCorporal();
@@ -77,6 +79,11 @@ async function borrar() {
   </form>
   {#if mensaje}<p role="status">{mensaje}</p>{/if}
 </section>
+
+<!-- Desde 2 registros: con uno solo no hay evolución que mostrar. Siempre en kg, como el registro. -->
+{#if puntos.length >= 2}
+  <Grafico titulo="Evolución del peso" unidad="kg" nombrePunto="registro" {puntos} />
+{/if}
 
 <style>
   h2 { font-size: 1.05rem; }
