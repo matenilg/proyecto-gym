@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { serie } from "../logica/progresion";
 import * as bd from "./bd";
 import { cargarConfiguracion } from "./carga";
-import { datosParaRegistrar } from "./consultas";
+import { datosParaProgreso, datosParaRegistrar } from "./consultas";
 import { baseVacia } from "./enMemoria";
 
 let con: bd.BD;
@@ -47,5 +47,32 @@ describe("datos para Registrar", () => {
   });
   test("ejercicio inexistente da error", () => {
     expect(() => datosParaRegistrar(con, 99999, "2026-12-27")).toThrow(/No existe/);
+  });
+});
+
+describe("datos para Progreso", () => {
+  test("una fila por sesión: peso, repeticiones totales y 1RM de la mejor serie", () => {
+    registrar("2026-12-26", [[65, 8, 2]]);
+    registrar("2026-12-22", [
+      [60, 10, 2],
+      [60, 9, 1],
+    ]);
+    const { sesiones } = datosParaProgreso(con, banca);
+    expect(sesiones.map(({ fecha, pesoKg, repsTotal }) => [fecha, pesoKg, repsTotal])).toEqual([
+      ["2026-12-22", 60, 19],
+      ["2026-12-26", 65, 8],
+    ]);
+    expect(sesiones[0]?.e1rmKg).toBeCloseTo(84); // 60 x (1 + 12/30)
+  });
+  test("dominadas: sin peso corporal registrado no hay 1RM; con él, se suma al lastre", () => {
+    const pullUp = bd.idDeEjercicio(con, "Pull-up") ?? -1;
+    bd.registrarSerie(con, bd.sesionDeFecha(con, "2026-12-22"), pullUp, 0, 8, 2, null);
+    expect(datosParaProgreso(con, pullUp).sesiones[0]?.e1rmKg).toBeNull();
+    bd.guardarPesoCorporal(con, "2026-12-20", 60);
+    expect(datosParaProgreso(con, pullUp).sesiones[0]?.e1rmKg).toBeCloseTo(80); // 60 x (1 + 10/30)
+  });
+  test("sin series, lista vacía; ejercicio inexistente, error", () => {
+    expect(datosParaProgreso(con, banca).sesiones).toEqual([]);
+    expect(() => datosParaProgreso(con, 99999)).toThrow(/No existe/);
   });
 });
