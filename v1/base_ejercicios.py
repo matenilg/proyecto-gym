@@ -37,11 +37,13 @@ def cargar_base(conexion, modo_id: int, base: list[dict] = BASE, version: str = 
     """Agrega a la base de datos los ejercicios de la base que aún no están. Devuelve cuántos agregó.
 
     Solo trabaja si la versión de la base cambió (se anota en `ajustes`): así no reescribe
-    cientos de ejercicios cada vez que se abre la app. Nunca toca los que ya existen
-    (tus 38, los provisionales, ni lo que ajustaste en la app: unidad, salto o modo).
+    cientos de ejercicios cada vez que se abre la app. Nunca toca tus 38 ni los provisionales.
+    Los de la base que siguen en ella se conservan con lo que ajustaste (unidad, salto o modo);
+    los que salieron de la base se borran con sus series (db.borrar_ejercicios_de_base).
     """
     if db.leer_ajuste(conexion, "version_base", "") == version:
         return 0
+    db.borrar_ejercicios_de_base(conexion, [e["nombre"] for e in base])
     existentes = [e["nombre"] for e in db.listar_ejercicios(conexion)]
     nuevos = disponibles(existentes, base)
     for ejercicio_base in nuevos:

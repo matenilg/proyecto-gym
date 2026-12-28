@@ -93,7 +93,7 @@ TRADUCCIONES = {
     "Bodyweight Walking Lunge": "Zancada caminando sin peso",
     "Box Squat": "Sentadilla al cajón",
     "Butt Lift (Bridge)": "Puente de glúteo",
-    "Butterfly": "Mariposa (pec deck)",
+    "Butterfly": "Pec deck",
     "Cable Chest Press": "Press de pecho en polea",
     "Cable Crossover": "Cruce de poleas",
     "Cable Crunch": "Abdominal en polea",
@@ -122,7 +122,7 @@ TRADUCCIONES = {
     "Calf Raise On A Dumbbell": "Pantorrilla sobre mancuerna",
     "Calf-Machine Shoulder Shrug": "Encogimiento en máquina de pantorrilla",
     "Chair Squat": "Sentadilla a la silla",
-    "Chin-Up": "Dominada supina (chin-up)",
+    "Chin-Up": "Chin-up",
     "Close-Grip Barbell Bench Press": "Press de banca agarre cerrado",
     "Close-Grip Dumbbell Press": "Press cerrado con mancuernas",
     "Close-Grip EZ Bar Curl": "Curl con barra Z agarre cerrado",
@@ -134,9 +134,9 @@ TRADUCCIONES = {
     "Cross Body Hammer Curl": "Curl martillo cruzado",
     "Cross-Body Crunch": "Abdominal cruzado",
     "Crunch - Hands Overhead": "Abdominal con brazos estirados",
-    "Crunches": "Abdominales (crunch)",
+    "Crunches": "Crunch en el suelo",
     "Cuban Press": "Press cubano",
-    "Dead Bug": "Bicho muerto (dead bug)",
+    "Dead Bug": "Dead bug",
     "Decline Barbell Bench Press": "Press declinado con barra",
     "Decline Close-Grip Bench To Skull Crusher": "Press cerrado declinado a rompecráneos",
     "Decline Crunch": "Abdominal declinado",
@@ -179,7 +179,7 @@ TRADUCCIONES = {
     "Dumbbell Step Ups": "Subida al cajón con mancuernas",
     "Dumbbell Tricep Extension -Pronated Grip": "Extensión de tríceps con mancuernas agarre prono",
     "EZ-Bar Curl": "Curl con barra Z",
-    "EZ-Bar Skullcrusher": "Rompecráneos con barra Z",
+    "EZ-Bar Skullcrusher": "Press francés con barra Z",
     "Elbow to Knee": "Codo a rodilla",
     "Elevated Back Lunge": "Zancada atrás elevada",
     "Elevated Cable Rows": "Remo en polea elevado",
@@ -493,6 +493,44 @@ EQUIVALE_A_TUYO = {
     "Cable Crunch": "Crunch en polea",
 }
 
+# La base limpia (27-12-2026, revisada por el usuario): un ejercicio por movimiento y equipo.
+# Salen los duplicados (de tus 38 o entre sí), las variantes (agarre, a una mano, alterno, sentado/de pie,
+# Smith de algo que ya está) y lo poco común. Lo que salió se puede agregar a mano con «Agregar ejercicio».
+# TRADUCCIONES se conserva completo: sirve si algún día se quiere rescatar uno.
+QUEDAN = {
+    # abdominales
+    "Crunches", "Reverse Crunch", "Decline Crunch", "Hanging Leg Raise", "Plank", "Side Bridge", "Russian Twist",
+    "Barbell Ab Rollout - On Knees", "Standing Cable Wood Chop", "Pallof Press", "Dumbbell Side Bend", "Dead Bug",
+    # abductores / antebrazos
+    "Thigh Abductor", "Seated Palm-Up Barbell Wrist Curl", "Seated Palms-Down Barbell Wrist Curl",
+    # bíceps
+    "EZ-Bar Curl", "Dumbbell Bicep Curl", "Preacher Curl", "Machine Preacher Curls", "Concentration Curls",
+    "Spider Curl", "Standing Biceps Cable Curl", "Cable Hammer Curls - Rope Attachment", "Reverse Barbell Curl",
+    # cuádriceps
+    "Front Barbell Squat", "Smith Machine Squat", "Dumbbell Squat", "Plie Dumbbell Squat", "Dumbbell Step Ups",
+    "Barbell Lunge",
+    # dorsales / espalda media
+    "Chin-Up", "Close-Grip Front Lat Pulldown", "Bent Over Two-Arm Long Bar Row", "Dumbbell Incline Row",
+    "Leverage High Row",
+    # glúteos
+    "Barbell Deadlift", "One-Legged Cable Kickback", "Pull Through",
+    # hombros
+    "Arnold Dumbbell Press", "Machine Shoulder (Military) Press", "Smith Machine Overhead Shoulder Press",
+    "Front Dumbbell Raise", "Reverse Flyes", "Cable Rear Delt Fly", "Upright Barbell Row", "External Rotation with Cable",
+    # isquiotibiales
+    "Good Morning", "Sumo Deadlift", "Natural Glute Ham Raise",
+    # pantorrillas
+    "Seated Calf Raise", "Calf Press On The Leg Press Machine",
+    # pecho
+    "Dumbbell Bench Press", "Dumbbell Flyes", "Butterfly", "Decline Barbell Bench Press", "Smith Machine Bench Press",
+    "Smith Machine Incline Bench Press", "Pushups",
+    # trapecios
+    "Barbell Shrug", "Dumbbell Shrug",
+    # tríceps
+    "Close-Grip Barbell Bench Press", "EZ-Bar Skullcrusher", "Tricep Dumbbell Kickback", "Bench Dips",
+}
+
+
 # Correcciones donde los datos de la fuente no calzan con cómo se entrena (grupo push/pull/legs/core).
 GRUPO_FORZADO = {
     "Face Pull": "pull", "Bent Over Low-Pulley Side Lateral": "pull", "Cable Rear Delt Fly": "pull",
@@ -536,9 +574,12 @@ def convertir(ejercicio: dict) -> dict:
 def main() -> None:
     with urllib.request.urlopen(URL, timeout=60) as respuesta:
         fuente = json.load(respuesta)
-    elegidos = [e for e in fuente if e["name"] in TRADUCCIONES and e["name"] not in EQUIVALE_A_TUYO
-                and e.get("equipment") in EQUIPO]
-    faltan = (set(TRADUCCIONES) - set(EQUIVALE_A_TUYO)) - {e["name"] for e in elegidos}
+    if QUEDAN - set(TRADUCCIONES) or QUEDAN & set(EQUIVALE_A_TUYO):
+        sys.exit(f"QUEDAN tiene nombres sin traducción o equivalentes a uno tuyo: {sorted(QUEDAN - set(TRADUCCIONES))}")
+    todos = [e for e in fuente if e["name"] in TRADUCCIONES and e["name"] not in EQUIVALE_A_TUYO
+             and e.get("equipment") in EQUIPO]
+    elegidos = [e for e in todos if e["name"] in QUEDAN]
+    faltan = (set(TRADUCCIONES) - set(EQUIVALE_A_TUYO)) - {e["name"] for e in todos}
     if set(EQUIVALE_A_TUYO) - set(TRADUCCIONES):
         sys.exit(f"Equivalencias sin traducción: {sorted(set(EQUIVALE_A_TUYO) - set(TRADUCCIONES))}")
     if faltan:

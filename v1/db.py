@@ -447,6 +447,22 @@ def borrar_ejercicio_provisional(conexion, ejercicio_id) -> None:
     conexion.commit()
 
 
+def borrar_ejercicios_de_base(conexion, nombres_que_quedan: list[str]) -> list[str]:
+    """Limpieza de la base: borra los ejercicios que vinieron de la base y ya no están en ella, CON sus series.
+
+    Decisión del usuario (27-12-2026, opción B): no se conservan. Nunca toca tus 38 ni los provisionales.
+    No hace commit (lo hace quien la llama, junto con el resto de la carga). Devuelve los nombres borrados.
+    """
+    from nuevo_ejercicio import clave
+    quedan = {clave(n) for n in nombres_que_quedan}
+    filas = conexion.execute("SELECT id, nombre FROM ejercicios WHERE de_base = 1 AND provisional = 0").fetchall()
+    salen = [(i, n) for i, n in filas if clave(n) not in quedan]
+    for ejercicio_id, _ in salen:
+        conexion.execute("DELETE FROM series WHERE ejercicio_id = ?", (ejercicio_id,))
+        conexion.execute("DELETE FROM ejercicios WHERE id = ?", (ejercicio_id,))
+    return [n for _, n in salen]
+
+
 # ---------- Hora de la sesión ----------
 
 def horas_de_fecha(conexion, fecha: str) -> list[str]:

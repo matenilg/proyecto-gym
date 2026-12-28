@@ -4,6 +4,7 @@ import { BASE, disponibles } from "../logica/baseEjercicios";
 import { EJERCICIOS } from "../logica/configuracion";
 import { GRUPOS } from "../logica/equipo";
 import { interpretar } from "../logica/importarNotas";
+import { armarEjercicio } from "../logica/nuevoEjercicio";
 import { serie } from "../logica/progresion";
 import { clave } from "../logica/textos";
 import * as bd from "./bd";
@@ -119,6 +120,33 @@ describe("la base grande", () => {
     } as const;
     expect(cargarBase(con, bd.idDelModo(con, "hipertrofia") ?? -1, [...BASE, extra], "otra")).toBe(1);
     expect(bd.listarEjercicios(con).find((e) => e.id === curl)?.unidadIngreso).toBe("kg");
+  });
+  test("una base nueva borra lo que salió, con sus series, y nunca lo tuyo ni los provisionales", () => {
+    const modoId = bd.idDelModo(con, "hipertrofia") ?? -1;
+    const sale = {
+      nombre: "Curl Zottman",
+      nombreEn: "Zottman Curl",
+      musculo: "bíceps",
+      grupo: "pull",
+      tipo: "aislado",
+      equipo: "Mancuernas",
+      mancuernas: 2,
+    } as const;
+    cargarBase(con, modoId, [...BASE, sale], "con Zottman");
+    const zottman = bd.idDeEjercicio(con, "Curl Zottman") ?? -1;
+    const provisional = bd.guardarEjercicio(con, {
+      ...armarEjercicio("Curl Zottman inventado", "pull", "aislado", "Mancuernas", 2, 10, 12),
+      modoId,
+      provisional: true,
+    });
+    const sesion = bd.crearSesion(con, "2026-12-20");
+    for (const id of [zottman, banca(), provisional]) bd.registrarSerie(con, sesion, id, 20, 10, 2);
+
+    cargarBase(con, modoId, BASE, "limpia"); // Zottman salió de la base
+
+    expect(bd.idDeEjercicio(con, "Curl Zottman")).toBeNull();
+    expect(contar("series")).toBe(2); // banca y el provisional siguen
+    expect(bd.idDeEjercicio(con, "Curl Zottman inventado")).toBe(provisional);
   });
 });
 

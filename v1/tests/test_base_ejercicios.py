@@ -7,8 +7,8 @@ from configuracion import EJERCICIOS
 from nuevo_ejercicio import EQUIPOS, GRUPOS, armar_ejercicio, clave, normalizar_video, validar
 
 
-def test_la_base_es_grande_y_sin_nombres_repetidos():
-    assert len(BASE) >= 400
+def test_la_base_limpia_y_sin_nombres_repetidos():
+    assert len(BASE) == 64  # la lista revisada (QUEDAN en herramientas/generar_base_ejercicios.py)
     assert len({clave(e["nombre"]) for e in BASE}) == len(BASE)
 
 
@@ -92,3 +92,32 @@ def test_las_equivalencias_apuntan_a_tus_ejercicios_y_no_estan_en_la_base():
     from herramientas.generar_base_ejercicios import EQUIVALE_A_TUYO
     assert set(EQUIVALE_A_TUYO.values()) <= {e["nombre"] for e in EJERCICIOS}
     assert not {e["nombre_en"] for e in BASE} & set(EQUIVALE_A_TUYO)
+
+
+def test_los_nombres_quedan_sin_parentesis_y_con_los_que_elegiste():
+    nombres = {e["nombre"] for e in BASE}
+    assert not any("(" in n for n in nombres)
+    assert {"Crunch en el suelo", "Pec deck", "Chin-up", "Dead bug", "Press francés con barra Z"} <= nombres
+    assert "Crunch en polea" in [e["nombre"] for e in EJERCICIOS]  # el tuyo sigue: quedan las dos variantes
+
+
+def test_una_base_nueva_borra_lo_que_salio_con_sus_series_y_nunca_lo_tuyo(conexion):
+    modo_id = db.id_del_modo(conexion, "hipertrofia")
+    sale = {"nombre": "Curl Zottman", "nombre_en": "Zottman Curl", "musculo": "bíceps", "grupo": "pull",
+            "tipo": "aislado", "equipo": "Mancuernas", "mancuernas": 2}
+    cargar_base(conexion, modo_id, base=BASE + [sale], version="con Zottman")
+    zottman = db.id_de_ejercicio(conexion, "Curl Zottman")
+    banca = db.id_de_ejercicio(conexion, "Press de banca")
+    provisional = db.guardar_ejercicio(conexion, modo_id=modo_id, provisional=True,
+                                       **armar_ejercicio("Curl Zottman inventado", "pull", "aislado", "Mancuernas", 2, 10, 12))
+    sesion = db.crear_sesion(conexion, "2026-12-20")
+    for ejercicio_id in (zottman, banca, provisional):
+        db.registrar_serie(conexion, sesion, ejercicio_id, 20, 10, 2)
+
+    cargar_base(conexion, modo_id, base=BASE, version="limpia")  # Zottman salió de la base
+
+    assert db.id_de_ejercicio(conexion, "Curl Zottman") is None
+    assert conexion.execute("SELECT count(*) FROM series WHERE ejercicio_id = ?", (zottman,)).fetchone()[0] == 0
+    assert conexion.execute("SELECT count(*) FROM series").fetchone()[0] == 2  # banca y el provisional siguen
+    assert db.id_de_ejercicio(conexion, "Curl Zottman inventado") == provisional
+    assert len(db.listar_ejercicios(conexion)) == 38 + len(disponibles([e["nombre"] for e in EJERCICIOS])) + 1

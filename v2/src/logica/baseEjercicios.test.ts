@@ -8,7 +8,8 @@ import { clave } from "./textos";
 
 describe("la base", () => {
   test("es grande y sin nombres repetidos", () => {
-    expect(BASE.length).toBeGreaterThanOrEqual(400);
+    expect(BASE).toHaveLength(64); // la lista revisada (QUEDAN en v1/herramientas/generar_base_ejercicios.py)
+    expect(BASE.some((e) => e.nombre.includes("("))).toBe(false);
     expect(new Set(BASE.map((e) => clave(e.nombre))).size).toBe(BASE.length);
     expect(VERSION).toMatch(/^[0-9a-f]{12}$/);
   });

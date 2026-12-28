@@ -7,6 +7,7 @@ import { EJERCICIOS, type EjercicioConfigurado, MODOS, type Modo } from "../logi
 import type { Registro } from "../logica/importarNotas";
 import {
   type BD,
+  borrarEjerciciosDeBase,
   buscarSesion,
   crearTablas,
   guardarAjuste,
@@ -27,11 +28,17 @@ import {
  */
 export function cargarBase(bd: BD, modoId: number, base: EjercicioBase[] = BASE, version: string = VERSION): number {
   if (leerAjuste(bd, "version_base", "") === version) return 0;
-  const nuevos = disponibles(
-    listarEjercicios(bd).map((e) => e.nombre),
-    base,
-  );
+  let nuevos: EjercicioBase[] = [];
   bd.savepoint(() => {
+    // Lo que salió de la base se borra con sus series (decisión del usuario); lo que sigue no se toca.
+    borrarEjerciciosDeBase(
+      bd,
+      base.map((e) => e.nombre),
+    );
+    nuevos = disponibles(
+      listarEjercicios(bd).map((e) => e.nombre),
+      base,
+    );
     for (const e of nuevos) {
       guardarEjercicio(bd, { ...comoEjercicio(e), modoId, video: videoDe(e.nombre), deBase: true });
     }

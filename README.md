@@ -28,7 +28,7 @@ Proyecto-Gym/
 │   ├── temporizador.py    Temporizador de descanso (JavaScript dentro de la página).
 │   ├── calentamiento.py   Series de calentamiento sugeridas (lógica pura).
 │   ├── base_ejercicios.py Carga la base grande en la app y arma el link del video.
-│   ├── base_ejercicios_datos.py  Los 400 ejercicios traducidos. GENERADO: no editar a mano.
+│   ├── base_ejercicios_datos.py  Los 64 ejercicios de la base limpia, traducidos. GENERADO: no editar a mano.
 │   ├── nuevo_ejercicio.py Agregar ejercicios desde la app: validar y armar la propuesta.
 │   ├── importar_notas.py  Lee el texto pegado desde la app de notas y lo guarda.
 │   ├── construir_web.py   Arma ../docs/ (la app del teléfono): página, manifiesto y service worker.

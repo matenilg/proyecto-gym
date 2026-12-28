@@ -6,6 +6,7 @@
 import type { Database } from "@sqlite.org/sqlite-wasm";
 import type { Grupo, TipoEjercicio } from "../logica/equipo";
 import type { ConfigEjercicio, Serie, Sesion } from "../logica/progresion";
+import { clave } from "../logica/textos";
 import type { Unidad } from "../logica/unidades";
 
 export type BD = Database;
@@ -492,6 +493,24 @@ export function borrarEjercicioProvisional(bd: BD, ejercicioId: number): void {
     bd.exec("DELETE FROM series WHERE ejercicio_id = ?", { bind: [ejercicioId] });
     bd.exec("DELETE FROM ejercicios WHERE id = ?", { bind: [ejercicioId] });
   });
+}
+
+/**
+ * Limpieza de la base: borra los ejercicios que vinieron de la base y ya no están en ella, CON sus series.
+ * Decisión del usuario (27-12-2026, opción B): no se conservan. Nunca toca tus 38 ni los provisionales.
+ * Sin transacción propia: la abre quien la llama, junto con el resto de la carga. Devuelve los nombres borrados.
+ */
+export function borrarEjerciciosDeBase(bd: BD, nombresQueQuedan: string[]): string[] {
+  const quedan = new Set(nombresQueQuedan.map(clave));
+  const salen = bd
+    .selectArrays("SELECT id, nombre FROM ejercicios WHERE de_base = 1 AND provisional = 0")
+    .map(([id, nombre]) => [Number(id), String(nombre)] as const)
+    .filter(([, nombre]) => !quedan.has(clave(nombre)));
+  for (const [id] of salen) {
+    bd.exec("DELETE FROM series WHERE ejercicio_id = ?", { bind: [id] });
+    bd.exec("DELETE FROM ejercicios WHERE id = ?", { bind: [id] });
+  }
+  return salen.map(([, nombre]) => nombre);
 }
 
 // ---------- Hora de la sesión ----------

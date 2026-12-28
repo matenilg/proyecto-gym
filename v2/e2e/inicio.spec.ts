@@ -9,7 +9,7 @@ test("abre en Registrar con la fecha de hoy (con año) y tus ejercicios cargados
   await irA(page, "Más");
   const resumen = page.getByTestId("resumen");
   await expect(resumen).toHaveText(/^\d+ ejercicios · 0 series guardadas$/);
-  expect(Number((await resumen.textContent())?.split(" ")[0])).toBeGreaterThan(400); // tus 38 + la base
+  await expect(resumen).toHaveText(/^102 ejercicios/); // tus 38 + los 64 de la base limpia
 });
 
 test("es instalable: tiene manifiesto con nombre e íconos", async ({ page, request }) => {
