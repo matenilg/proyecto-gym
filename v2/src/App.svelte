@@ -6,6 +6,7 @@ import Temporizador from "./componentes/Temporizador.svelte";
 import { descanso } from "./estado/descanso.svelte";
 import { fechaParaMostrar, hoy } from "./logica/fechas";
 import Mas from "./pantallas/Mas.svelte";
+import Progreso from "./pantallas/Progreso.svelte";
 import Registrar from "./pantallas/Registrar.svelte";
 
 const { needRefresh: hayVersionNueva, updateServiceWorker } = useRegisterSW();
@@ -59,7 +60,7 @@ iniciar();
   {:else if pestana === "registrar"}
     {#key version}<Registrar base={abierta.base} {fecha} />{/key}
   {:else if pestana === "progreso"}
-    <p class="tenue">📈 Los gráficos de progreso llegan en el siguiente paso.</p>
+    <Progreso base={abierta.base} />
   {:else}
     <Mas {abierta} {persistente} alCambiar={() => version++} />
   {/if}

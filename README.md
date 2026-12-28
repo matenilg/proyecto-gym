@@ -55,12 +55,12 @@ Proyecto-Gym/
 │   │   ├── respaldo.ts    Validar un respaldo .db antes de restaurarlo.
 │   │   ├── trabajador.ts  El worker: abre la base en el almacenamiento del navegador (OPFS) y atiende pedidos.
 │   │   ├── cliente.ts     Lo que usan las pantallas: await base.listarEjercicios(), etc.
-│   │   ├── consultas.ts   Lo que necesita cada pantalla en un solo viaje al worker (datosParaRegistrar).
+│   │   ├── consultas.ts   Lo que necesita cada pantalla en un solo viaje al worker (datosParaRegistrar, datosParaProgreso).
 │   │   └── enMemoria.ts   Base en memoria para las pruebas (nunca toca datos reales).
 │   ├── src/App.svelte     Estructura: cabecera con la fecha, pestañas abajo (Registrar, Progreso, Más).
 │   ├── src/estilos.css    Paleta y estilos comunes (carbón, bronce, lava, brasa).
-│   ├── src/pantallas/     Una pestaña por archivo: Registrar.svelte, Mas.svelte.
-│   ├── src/componentes/   Piezas reutilizables: Contador (− número +), SelectorEjercicio (lista con buscador), Temporizador.
+│   ├── src/pantallas/     Una pestaña por archivo: Registrar.svelte, Progreso.svelte, Mas.svelte.
+│   ├── src/componentes/   Piezas reutilizables: Contador (− número +), SelectorEjercicio (lista con buscador), Temporizador, Grafico (línea en SVG).
 │   ├── src/estado/        Datos compartidos entre pantallas (descanso en curso, calentamiento hecho).
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
 │   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.

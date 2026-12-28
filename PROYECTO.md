@@ -126,7 +126,8 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
 - [ ] 5. Pantallas (boceto aprobado el 27-12-2026: pestañas Registrar / Progreso / Más, buscador de ejercicios, botones −/+, fechas con año).
   - [x] Registrar con la sugerencia: filtro del día (se recuerda), buscador sin tildes, último ejercicio usado, sugerencia con «Última vez» y año, formulario −/+ (salta según el equipo), unidad kg/lb por ejercicio, RIR 0–4+, series del día, borrar la última, hora de la sesión, aviso de día atrasado. Más: «Mostrar pesos en» y respaldo.
   - [x] Calentamiento (series tocables antes de la primera serie, 60/90 s de descanso) y temporizador fijo abajo: vibra al terminar (una vez), −30/+30/Saltar, sobrevive a recargar, pantalla encendida mientras corre.
-  - [ ] Progreso (gráficos), peso corporal, importar desde notas, ⚙️ opciones del ejercicio (salto, modo, agregar ejercicio).
+  - [x] Progreso (28-12-2026): peso (o lastre), repeticiones totales y 1RM estimado por ejercicio, en tres gráficos separados; al tocar un punto se ven la fecha con año y el valor; «Ver como tabla». Desde 2 sesiones.
+  - [ ] Peso corporal, importar desde notas, ⚙️ opciones del ejercicio (salto, modo, agregar ejercicio).
   Incluye, de la lógica: `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
 - [ ] 6. Uso sin internet y publicación en `/v2`.
 - [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
@@ -220,6 +221,8 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Nube de Claude (claude.ai/code, 27-12-2026): se usa solo para **ensamblar** pendientes ya definidos; las decisiones y el diseño se conversan en el PC. Los aprendizajes de la nube van a un buzón (`nube/aprendizajes_pendientes.md`) que el PC pasa a `Aprendizajes.md` y borra. Como el repositorio es público y el historial guarda todo, el buzón lleva solo contenido técnico. La memoria de Claude no pasa por el buzón. La nube trabaja en ramas; yo las junto desde el PC.
   - Orden de carpetas: `v1/` (todo lo de Python), `v2/`, `docs/` (lo publica GitHub Pages; el nombre no se puede cambiar) y `documentacion/` (fuentes y planes). En la raíz quedan solo PROYECTO, README, CLAUDE y Aprendizajes. Al retirar la v1 se borra `v1/` completa.
   - En el PC, `gym.db` vive en `v1/` y la app se abre desde ahí (`cd v1`). En el teléfono no cambió nada: `docs/index.html` salió idéntico tras la mudanza.
+  - Gráficos de la v2 (decisión del usuario, 28-12-2026): SVG propio (`Grafico.svelte` + `logica/graficos.ts`), sin librería: son líneas simples con pocos puntos. Descartada: uPlot.
+  - Progreso abre en el último ejercicio registrado, pero lo que se elige ahí (ejercicio y filtro del día) no se guarda: mirar el progreso de otro ejercicio no cambia el que estás registrando.
 
 - **Fase 3 (27-12-2026):**
   - Temporizador en JavaScript (componente v2 de Streamlit, sin iframe), con la hora de término guardada en el teléfono. Parte en el **mínimo** del descanso del modo. Se probó en el PC y en la versión stlite.

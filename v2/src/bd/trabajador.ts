@@ -46,6 +46,7 @@ const conBase = {
   borrarEjercicioProvisional: bd.borrarEjercicioProvisional,
   importarNotas: carga.importar,
   datosParaRegistrar: consultas.datosParaRegistrar,
+  datosParaProgreso: consultas.datosParaProgreso,
   contarSeries: (base: bd.BD) => Number(base.selectValue("SELECT COUNT(*) FROM series")),
 };
 
