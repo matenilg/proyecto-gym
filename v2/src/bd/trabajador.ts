@@ -56,6 +56,7 @@ export type Estado = { versionSqlite: string; archivo: string };
 
 export type Api = { [K in keyof typeof conBase]: SinBase<(typeof conBase)[K]> } & {
   estado: () => Estado;
+  esRespaldoValido: (datos: Uint8Array) => boolean;
   exportarRespaldo: () => Uint8Array;
   restaurarRespaldo: (datos: Uint8Array) => Promise<void>;
 };
@@ -87,6 +88,7 @@ async function iniciar(): Promise<Api> {
   ) as Api;
 
   api.estado = () => ({ versionSqlite: sqlite3.version.libVersion, archivo: ARCHIVO });
+  api.esRespaldoValido = (datos: Uint8Array) => esRespaldoValido(sqlite3, datos); // antes de pedir confirmación
   api.exportarRespaldo = () => pool.exportFile(ARCHIVO);
   api.restaurarRespaldo = async (datos: Uint8Array) => {
     if (!esRespaldoValido(sqlite3, datos)) throw new Error("El archivo no es un respaldo válido de esta app.");
