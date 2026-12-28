@@ -165,7 +165,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
 - [x] Medir carga en el teléfono: menos de 15 s. Aceptable (se abre al llegar al gym y se deja abierta).
 - [ ] Revisar incrementos al cambiarse de gym.
 - [x] Nube: `nube/preparar.sh` funciona de principio a fin con el Chromium que ya trae la máquina (28-12-2026).
-- [ ] Nube: confirmar en una sesión nueva que el entorno corre `nube/preparar.sh` solo.
+- [x] Nube: el entorno «proyecto-gym» corre `nube/preparar.sh` solo; comprobado en una sesión nueva (28-12-2026).
 - [ ] Fase 3, por probar en el teléfono:
   - El temporizador vibra al llegar a 0 y se ve fijo abajo.
   - La pantalla no se apaga durante el descanso.
