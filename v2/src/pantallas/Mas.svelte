@@ -1,8 +1,12 @@
-<!-- Pestaña Más: cómo mostrar los pesos, peso corporal y respaldo. Las secciones grandes están en mas/. -->
+<!-- Pestaña Más: cómo mostrar los pesos, peso corporal, importar notas, opciones de los ejercicios y respaldo. Las secciones grandes están en mas/. -->
 <script lang="ts">
+import type { EjercicioGuardado } from "../bd/bd";
 import type { BaseAbierta } from "../bd/cliente";
 import { nombreArchivo } from "../bd/respaldo";
 import { hoy } from "../logica/fechas";
+import AgregarEjercicio from "./mas/AgregarEjercicio.svelte";
+import ImportarNotas from "./mas/ImportarNotas.svelte";
+import OpcionesEjercicio from "./mas/OpcionesEjercicio.svelte";
 import PesoCorporal from "./mas/PesoCorporal.svelte";
 
 let { abierta, persistente, alCambiar }: { abierta: BaseAbierta; persistente: boolean | null; alCambiar: () => void } =
@@ -10,19 +14,21 @@ let { abierta, persistente, alCambiar }: { abierta: BaseAbierta; persistente: bo
 
 const OPCIONES_VISTA = ["Según el ejercicio", "kg", "lb"]; // los mismos textos que la v1 (se comparte el ajuste)
 let vista = $state("Según el ejercicio");
-let resumen = $state<{ ejercicios: number; series: number } | null>(null); // null mientras cuenta
+let ejercicios = $state.raw<EjercicioGuardado[]>([]); // una sola lista para todas las secciones
+let series = $state<number | null>(null); // null mientras cuenta
 let mensaje = $state("");
 let porRestaurar = $state.raw<{ nombre: string; datos: Uint8Array } | null>(null); // elegido, falta confirmar
 let confirmado = $state(false);
 let restauraciones = $state(0); // sube al restaurar: las secciones se vuelven a crear con los datos nuevos
 
 async function actualizar() {
-  const [ejercicios, series, guardada] = await Promise.all([
+  const [lista, cantidad, guardada] = await Promise.all([
     abierta.base.listarEjercicios(),
     abierta.base.contarSeries(),
     abierta.base.leerAjuste("vista_unidad", OPCIONES_VISTA[0] as string),
   ]);
-  resumen = { ejercicios: ejercicios.length, series };
+  ejercicios = lista;
+  series = cantidad;
   vista = OPCIONES_VISTA.includes(guardada) ? guardada : (OPCIONES_VISTA[0] as string);
 }
 actualizar();
@@ -91,11 +97,14 @@ async function restaurar() {
 
   {#key restauraciones}
     <PesoCorporal base={abierta.base} />
+    <ImportarNotas base={abierta.base} {ejercicios} alCambiar={actualizar} />
+    <OpcionesEjercicio base={abierta.base} {ejercicios} alCambiar={actualizar} />
+    <AgregarEjercicio base={abierta.base} {ejercicios} alCambiar={actualizar} />
   {/key}
 
   <section class="tarjeta" aria-label="Respaldo">
     <h2>Respaldo</h2>
-    <p data-testid="resumen">{resumen ? `${resumen.ejercicios} ejercicios · ${resumen.series} series guardadas` : "Contando…"}</p>
+    <p data-testid="resumen">{series === null ? "Contando…" : `${ejercicios.length} ejercicios · ${series} series guardadas`}</p>
     <button type="button" class="boton-principal" onclick={descargar}>⬇️ Descargar respaldo</button>
     <label class="boton-secundario archivo">
       ⬆️ Restaurar respaldo

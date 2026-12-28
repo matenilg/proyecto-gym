@@ -60,6 +60,7 @@ Proyecto-Gym/
 │   ├── src/App.svelte     Estructura: cabecera con la fecha, pestañas abajo (Registrar, Progreso, Más).
 │   ├── src/estilos.css    Paleta y estilos comunes (carbón, bronce, lava, brasa).
 │   ├── src/pantallas/     Una pestaña por archivo: Registrar.svelte, Mas.svelte.
+│   │   └── mas/           Secciones de Más: PesoCorporal, ImportarNotas, OpcionesEjercicio, AgregarEjercicio.
 │   ├── src/componentes/   Piezas reutilizables: Contador (− número +), SelectorEjercicio (lista con buscador), Temporizador.
 │   ├── src/estado/        Datos compartidos entre pantallas (descanso en curso, calentamiento hecho).
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
