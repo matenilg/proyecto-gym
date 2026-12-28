@@ -2,6 +2,8 @@
 <script lang="ts">
 import { useRegisterSW } from "virtual:pwa-register/svelte";
 import { abrirBase, type BaseAbierta, pedirAlmacenamientoPersistente } from "./bd/cliente";
+import Temporizador from "./componentes/Temporizador.svelte";
+import { descanso } from "./estado/descanso.svelte";
 import { fechaParaMostrar, hoy } from "./logica/fechas";
 import Mas from "./pantallas/Mas.svelte";
 import Registrar from "./pantallas/Registrar.svelte";
@@ -49,7 +51,7 @@ iniciar();
   </div>
 {/if}
 
-<main>
+<main class={{ "con-descanso": descanso.actual !== null }}>
   {#if error}
     <p class="tarjeta error" role="alert">{error}</p>
   {:else if !abierta}
@@ -68,6 +70,8 @@ iniciar();
     </button>
   {/if}
 </main>
+
+<Temporizador />
 
 <nav aria-label="Secciones">
   {#each PESTANAS as p}
@@ -89,6 +93,7 @@ iniciar();
     background: #6b3a12; color: var(--brasa); font-weight: 700;
   }
   main { max-width: 40rem; margin: 0 auto; padding: 1rem 1rem 6rem; }
+  main.con-descanso { padding-bottom: 14rem; } /* que el temporizador no tape lo último de la página */
   .error { background: #5c1f12; }
   nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; background: var(--tarjeta);

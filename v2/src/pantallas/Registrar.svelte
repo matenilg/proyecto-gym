@@ -5,9 +5,12 @@ import type { BaseRemota } from "../bd/cliente";
 import type { DatosRegistrar } from "../bd/consultas";
 import Contador from "../componentes/Contador.svelte";
 import SelectorEjercicio from "../componentes/SelectorEjercicio.svelte";
+import { calentamientoHecho, empezarDescanso } from "../estado/descanso.svelte";
+import { descansoDespues, seriesCalentamiento } from "../logica/calentamiento";
 import { filtrarEjercicios, GRUPOS_POR_DIA } from "../logica/configuracion";
 import { fechaParaMostrar, horaActual, hoy } from "../logica/fechas";
 import { resumenHorario } from "../logica/metricas";
+import { equipoDe } from "../logica/nuevoEjercicio";
 import { type Accion, resumenSesion } from "../logica/progresion";
 import { aKg, desdeKg, formatearPeso, type Unidad } from "../logica/unidades";
 
@@ -42,6 +45,25 @@ const horario = $derived(datos ? resumenHorario(datos.horas) : null);
 // Los datos en pantalla son del ejercicio elegido. Mientras llegan los de otro, no se muestra el formulario:
 // así nunca se guarda una serie en el ejercicio anterior ni se pisa lo que acabas de escribir.
 const listos = $derived(datos !== null && datos.ejercicio.id === elegido);
+// Calentamiento sugerido: solo antes de la primera serie del día, hacia el peso de trabajo del formulario.
+const calentamiento = $derived(
+  datos && datos.hoy.length === 0
+    ? seriesCalentamiento(
+        datos.iniciales.pesoKg,
+        datos.ejercicio.incrementoKg,
+        datos.ejercicio.repMin,
+        equipoDe(datos.ejercicio),
+        datos.ejercicio.tipo,
+      )
+    : [],
+);
+const hecha = (indice: number) => calentamientoHecho.has(marcaCalentamiento(indice));
+const marcaCalentamiento = (indice: number) => `${fecha}|${elegido}|${indice}`;
+
+function terminarCalentamiento(indice: number) {
+  calentamientoHecho.add(marcaCalentamiento(indice));
+  empezarDescanso(descansoDespues(indice, calentamiento.length)); // 60 s entre ellas, 90 s antes del trabajo
+}
 const estilo = $derived(datos?.sugerencia ? ESTILO[datos.sugerencia.accion] : null);
 
 // Al abrir: la lista, el filtro del día y el último ejercicio usado (se guardan en la base, como en la v1).
@@ -115,6 +137,7 @@ async function guardar() {
       esHoy ? horaActual() : null,
     );
     mostrarAviso("Serie guardada ✅");
+    empezarDescanso(datos.parametros.descansoSeg); // 3 min en compuestos, 2 en aislados (según el modo)
     await cargar(datos.ejercicio.id, fecha, vista);
   } finally {
     guardando = false;
@@ -173,6 +196,21 @@ function mostrarAviso(texto: string) {
     {:else}
       <section class="tarjeta sugerencia mantener" aria-label="Sugerencia">
         <p>Primera vez con este ejercicio: registra tus series y desde la próxima sesión habrá sugerencia.</p>
+      </section>
+    {/if}
+
+    {#if calentamiento.length > 0}
+      <section class="calentamiento" aria-label="Calentamiento">
+        <p class="tenue" title="Series de aproximación antes de la primera serie (no se registran). Fuente: Ribeiro 2020 (40 % y 80 % del peso de trabajo). Descanso: 1 min entre ellas y 1,5 min antes de la serie de trabajo (convención).">
+          🔥 Calentamiento: toca cada serie al terminarla para descansar
+        </p>
+        <div class="chips">
+          {#each calentamiento as [pesoKg, reps], indice}
+            <button type="button" class="chip" aria-pressed={hecha(indice)} onclick={() => terminarCalentamiento(indice)}>
+              {hecha(indice) ? "✅ " : ""}{datos.ejercicio.sumaPesoCorporal ? "sin lastre" : formatearPeso(pesoKg, unidadVista)} × {reps}
+            </button>
+          {/each}
+        </div>
       </section>
     {/if}
 
@@ -247,6 +285,7 @@ function mostrarAviso(texto: string) {
   .etiqueta { display: flex; justify-content: space-between; align-items: center; min-height: 2rem; }
   .unidades { display: flex; gap: 0.25rem; }
   .unidades .chip { padding: 0.15rem 0.55rem; font-size: 0.8rem; }
+  .calentamiento p { margin: 0 0 0.4rem; }
   .hoy ol { margin: 0.5rem 0; padding-left: 1.5rem; }
   .hoy li { padding: 0.15rem 0; }
   .aviso {

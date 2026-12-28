@@ -59,7 +59,8 @@ Proyecto-Gym/
 │   ├── src/App.svelte     Estructura: cabecera con la fecha, pestañas abajo (Registrar, Progreso, Más).
 │   ├── src/estilos.css    Paleta y estilos comunes (carbón, bronce, lava, brasa).
 │   ├── src/pantallas/     Una pestaña por archivo: Registrar.svelte, Mas.svelte.
-│   ├── src/componentes/   Piezas reutilizables: Contador (− número +), SelectorEjercicio (lista con buscador).
+│   ├── src/componentes/   Piezas reutilizables: Contador (− número +), SelectorEjercicio (lista con buscador), Temporizador.
+│   ├── src/estado/        Datos compartidos entre pantallas (descanso en curso, calentamiento hecho).
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
 │   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.
 │   ├── e2e/               Pruebas en navegador (Playwright); ayuda.ts: pasos comunes. datos/respaldo_v1.db: respaldo de prueba.
