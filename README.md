@@ -89,6 +89,11 @@ Proyecto-Gym/
 │   ├── PLAN_FASE4.md      Plan de la Fase 4: Fornnido v2 en TypeScript (la fase actual).
 │   └── planes/PLAN_FASE3.md  Plan de la Fase 3 (terminada). Se guarda como historial.
 │
+├── nube/                  Trabajo en la nube de Claude (claude.ai/code): solo para hacer pendientes ya definidos.
+│   ├── LEEME.md           Cómo se usa la nube y el buzón.
+│   ├── preparar.sh        Instala Python, npm y Chromium al iniciar cada sesión en la nube.
+│   └── aprendizajes_pendientes.md  Buzón (aparece solo tras una sesión en la nube; se vacía en el PC). Solo contenido técnico.
+│
 ├── .github/workflows/pruebas.yml  GitHub Actions: corre las pruebas de v1 y v2 en cada push.
 ├── .gitignore             Lo que Git no sube.
 ├── .gitattributes         Fin de línea LF en todos los archivos (evita las advertencias LF/CRLF).

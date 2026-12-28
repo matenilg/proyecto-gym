@@ -2,11 +2,24 @@
 
 ## Al empezar cada sesión
 
+0. En el PC: trae los cambios de GitHub (`git pull`). Si existe `nube/aprendizajes_pendientes.md`, agrega sus entradas al final de `Aprendizajes.md`, borra el buzón y haz un commit. Después avísame qué se hizo en la nube.
 1. Lee `PROYECTO.md`: tiene el objetivo, el alcance de la v1, las decisiones y los pendientes.
 2. Si algo del código contradice `PROYECTO.md`, avísame antes de cambiar nada.
 3. Al terminar una tarea, actualiza los pendientes y las decisiones de `PROYECTO.md`.
 4. Si se crea, mueve o borra un archivo o carpeta, actualiza el mapa de carpetas en `README.md`.
 5. Al terminar una tarea, agrega una entrada en `Aprendizajes.md` (qué se hizo, el concepto detrás y cómo hacerlo yo). Ese archivo no se sube a GitHub.
+
+## Sesiones en la nube (claude.ai/code)
+
+Estás en la nube si `Aprendizajes.md` no existe (no se sube a GitHub). Ahí:
+
+- Solo haces tareas que ya están como pendientes en `PROYECTO.md`, de la fase actual. No abres temas nuevos.
+- Si surge una decisión (diseño, opciones, algo que no está definido), pregúntame y espera. No decidas solo.
+- El plan corto antes de programar se mantiene, igual que en el PC.
+- La entrada de aprendizaje va al final de `nube/aprendizajes_pendientes.md` (créalo si no existe), con el mismo formato que `Aprendizajes.md`. El repositorio es público y el historial guarda todo: **solo contenido técnico**, nada personal.
+- `PROYECTO.md` y `README.md` se actualizan igual que en el PC.
+- Python está en `.venv/bin/python` (en el PC es `.venv\Scripts\python.exe`). Las pruebas en navegador usan Chromium.
+- Trabaja en una rama y súbela. No la juntes con `main`: eso lo reviso yo desde el PC.
 
 ## Sobre mí
 
