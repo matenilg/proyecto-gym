@@ -13,10 +13,10 @@ test("abre en Registrar con la fecha de hoy (con año) y tus ejercicios cargados
 });
 
 test("es instalable: tiene manifiesto con nombre e íconos", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("./");
   const enlace = await page.locator('link[rel="manifest"]').getAttribute("href");
   expect(enlace).toBeTruthy();
   const manifiesto = await (await request.get(enlace as string)).json();
-  expect(manifiesto.name).toBe("Fornnido");
+  expect(manifiesto.name).toBe("Fornnido v2");
   expect(manifiesto.icons).toHaveLength(3);
 });

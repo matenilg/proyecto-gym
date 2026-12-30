@@ -111,7 +111,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
 - [x] 2. Proyecto `v2/` con Vite, TypeScript y Vitest (avisados antes de instalar). La app armada pesa 3 KB y en el PC carga en ~0,15 s.
 - [x] 2b. Las 6 herramientas aprobadas por el usuario quedaron configuradas: Svelte, vite-plugin-pwa, Playwright, Capacitor (sin APK aún), Biome y GitHub Actions. `npm run todo` pasa completo.
 - [x] Orden del proyecto (27-12-2026): la v1 pasó a `v1/`, los documentos a `documentacion/`; raíz limpia.
-- [ ] 3. Traducir la lógica con sus pruebas:
+- [x] 3. Traducir la lógica con sus pruebas:
   - [x] `unidades`
   - [x] `progresion` (los 22 casos de la v1, más el redondeo igual a Python)
   - [x] `metricas` (1RM, peso corporal de referencia, hora y duración)
@@ -123,15 +123,16 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Probado de ida y vuelta: un respaldo hecho con la v1 entra a la v2, sobrevive a recargar, y el que descarga la v2 lo abre la v1 sin errores (5 series, peso corporal, integridad ok).
   - La página de la v2 muestra el estado de la base y los botones de respaldo. No escribe datos de prueba, porque en el teléfono serían tus datos reales.
   - Pendiente (lo hace el usuario): probar la v2 en el teléfono cuando esté publicada (paso 6).
-- [ ] 5. Pantallas (boceto aprobado el 27-12-2026: pestañas Registrar / Progreso / Más, buscador de ejercicios, botones −/+, fechas con año).
+- [x] 5. Pantallas (boceto aprobado el 27-12-2026: pestañas Registrar / Progreso / Más, buscador de ejercicios, botones −/+, fechas con año).
   - [x] Registrar con la sugerencia: filtro del día (se recuerda), buscador sin tildes, último ejercicio usado, sugerencia con «Última vez» y año, formulario −/+ (salta según el equipo), unidad kg/lb por ejercicio, RIR 0–4+, series del día, borrar la última, hora de la sesión, aviso de día atrasado. Más: «Mostrar pesos en» y respaldo.
   - [x] Calentamiento (series tocables antes de la primera serie, 60/90 s de descanso) y temporizador fijo abajo: vibra al terminar (una vez), −30/+30/Saltar, sobrevive a recargar, pantalla encendida mientras corre.
   - [x] Progreso (28-12-2026): peso (o lastre), repeticiones totales y 1RM estimado por ejercicio, en tres gráficos separados; al tocar un punto se ven la fecha con año y el valor; «Ver como tabla». Desde 2 sesiones.
   - [x] Más (28-12-2026): peso corporal, importar desde notas, opciones del ejercicio (salto y modo), agregar / proponer / borrar ejercicios provisionales, y confirmación al restaurar un respaldo.
   - [x] Gráfico del peso corporal en Más (28-12-2026): tarjeta «Evolución del peso», con el mismo componente de Progreso (`Grafico.svelte`). Desde 2 registros.
   Incluye, de la lógica: `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
-- [ ] 6. Uso sin internet y publicación en `/v2`.
-- [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
+- [x] 6. Uso sin internet y publicación en `/v2` (30-12-2026). `npm run publicar` arma la app en `docs/v2/` (como la v1, sin cambiar GitHub Pages). Se llama «Fornnido v2» mientras conviva con la v1. Las pruebas en navegador sirven la app en `/v2/`, y `sin_internet.spec.ts` comprueba que abre sin red (falla si se bloquea el service worker). El service worker de la v1 ya no atiende `v2/`. Probadas las dos juntas desde `docs/`: cada una con su caché y las dos abren sin internet.
+  - Pendiente (lo hace el usuario): abrir https://matenilg.github.io/proyecto-gym/v2/ en el teléfono, instalarla, abrirla en modo avión y restaurar un respaldo de la v1.
+- [ ] 7. Probar en el gym, pasar los datos y retirar la v1. Al retirarla, la v2 vuelve a llamarse «Fornnido» (`vite.config.ts`).
 
 ## Pendientes
 
@@ -175,6 +176,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
 - [ ] Fase 3, por revisar: fuentes 5 a 8 de `documentacion/FUENTES.md` (modo fuerza y calentamiento), marcar ✔.
 - [ ] Fase 3, revisar traducciones de la base grande si alguna suena rara. Se corrigen en `herramientas/generar_base_ejercicios.py` y se vuelve a generar.
 - [ ] Idea (otra fase): avisar con una notificación aunque la app esté en segundo plano (necesita permisos de notificación y el service worker).
+- [ ] Detalle v1 (visto el 30-12-2026, no es nuevo): en la primerísima visita, la página de la v1 no queda guardada (el service worker aún no la atiende). Sin internet abre recién después de una segunda visita con señal. No afecta a quien ya la tiene instalada, y la v1 se retira en el paso 7.
 - [ ] Detalle: al guardar la primera serie, los botones del calentamiento siguen visibles hasta la siguiente acción.
 - [x] La app abre en el último ejercicio que usaste (guardado en `ajustes`; si el filtro del día lo esconde, parte en el primero).
 - [ ] Revisar: los ejercicios de la base con peso corporal (abdominales, planchas) suman el peso corporal al 1RM, igual que dominadas y fondos. No afecta la progresión, solo ese gráfico.
@@ -210,6 +212,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - `horaLocal` de la v1 pasa a ser `fechaYHoraLocal`: en JavaScript el navegador ya sabe la zona horaria, así que por defecto la usa. El desfase manual queda solo para las pruebas.
   - Los datos de la v1 (tus 38 ejercicios, modos, grupos por día y la base de 64) pasan a la v2 como JSON con `v1/herramientas/exportar_a_v2.py`. `configuracion.py` sigue siendo la fuente de verdad mientras exista la v1, y una prueba de la v1 falla si los JSON quedan desactualizados. Al retirar la v1, los JSON pasan a ser la fuente.
   - `textos.ts` junta las funciones para comparar nombres sin tildes (`clave`, `normalizar`), que en la v1 estaban repetidas en dos archivos.
+  - **Publicación de la v2 (30-12-2026, propuesta de Claude; el usuario pidió empezar sin elegir otra):** se arma en `docs/v2/` y se sube con el commit, igual que la v1 (opción A). Se descartó publicar con un GitHub Action porque cambia cómo GitHub Pages publica `docs/`, incluida la v1. Mientras convivan, la v2 se llama «Fornnido v2», para no tener dos íconos iguales.
   - **Web primero, APK al final (decisión del usuario, 27-12-2026):** primero la app web instalable (actualizaciones automáticas, se prueba al instante). Cuando funcione, la APK con Capacitor y el mismo código; su ventaja principal es el aviso del temporizador con la pantalla bloqueada.
   - **SQLite: opción 1, la oficial `@sqlite.org/sqlite-wasm` con VFS "opfs-sahpool" (decisión del usuario, 27-12-2026).** La mantiene el equipo de SQLite, guarda cada cambio al instante como archivo en el almacenamiento privado del navegador (OPFS) y no requiere encabezados especiales (GitHub Pages no los permite). Limitación: una sola pestaña a la vez; la app lo avisa. Descartadas: sql.js (la base vive en memoria y hay que copiarla entera tras cada cambio), wa-sqlite (no es oficial, y sus ventajas no hacen falta) y Capacitor SQLite (solo sirve en la APK).
   - Toda la base corre dentro de un worker (OPFS solo existe ahí). `bd.ts` tiene las funciones sincrónicas, como `db.py`. La pantalla las llama con `await base.listarEjercicios()` a través de `cliente.ts`. Las pruebas usan las mismas funciones con una base en memoria en Node.

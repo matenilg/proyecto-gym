@@ -92,6 +92,7 @@ PLANTILLA = """<!DOCTYPE html>
 #   última versión; si no hay señal (o tarda más de 4 s), la copia guardada.
 # - Todo lo demás (stlite, Python, librerías desde el CDN): primero la copia guardada. Sus links
 #   incluyen la versión, así que nunca cambian: se descargan una vez y quedan en el teléfono.
+# - La carpeta v2/ no la atiende: es de la v2, que tiene su propio service worker.
 # - Al activarse borra solo los cachés de la v1. El navegador comparte los cachés entre todas las
 #   páginas del mismo dominio, y ahí también estará la v2: borrar los suyos la dejaría sin uso sin internet.
 SERVICE_WORKER = """// Archivo GENERADO por construir_web.py: no editar a mano.
@@ -151,6 +152,8 @@ self.addEventListener("fetch", (evento) => {
   const pedido = evento.request;
   const url = new URL(pedido.url);
   if (pedido.method !== "GET" || !url.protocol.startsWith("http")) return;
+  // La carpeta v2/ es de la v2, que tiene su propio service worker: la v1 no la toca.
+  if (url.origin === self.location.origin && url.pathname.startsWith(new URL("v2/", self.location).pathname)) return;
   evento.respondWith(url.origin === self.location.origin ? primeroInternet(pedido) : primeroGuardado(pedido));
 });
 """

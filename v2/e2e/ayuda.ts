@@ -5,7 +5,7 @@ export const RESPALDO_V1 = "e2e/datos/respaldo_v1.db"; // generado por v1/herram
 
 /** Abre la app y espera a que la base esté lista (aparece el selector de ejercicio). */
 export async function abrir(page: Page) {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("[aria-haspopup=dialog]")).toBeVisible();
 }
 

@@ -65,7 +65,8 @@ Proyecto-Gym/
 │   ├── src/estado/        Datos compartidos entre pantallas (descanso en curso, calentamiento hecho).
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
 │   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.
-│   ├── e2e/               Pruebas en navegador (Playwright); ayuda.ts: pasos comunes. datos/respaldo_v1.db: respaldo de prueba.
+│   ├── e2e/               Pruebas en navegador (Playwright), servidas en /v2/ como en GitHub Pages; ayuda.ts: pasos comunes.
+│   │                      sin_internet.spec.ts: abre sin red. datos/respaldo_v1.db: respaldo de prueba.
 │   ├── public/iconos/     Íconos de Fornnido (copia de docs/iconos).
 │   ├── index.html         Página de la v2.
 │   ├── package.json       Librerías y comandos (npm run ...). package-lock.json fija las versiones exactas.
@@ -77,13 +78,14 @@ Proyecto-Gym/
 │   ├── biome.json         Reglas de formato y revisión del código.
 │   │   Solo en el PC (se regeneran, no se suben):
 │   ├── node_modules/      Librerías instaladas por npm.
-│   └── dist/              La app armada (npm run build).
+│   └── dist/              La app armada para las pruebas (npm run build). La publicada va a ../docs/v2 (npm run publicar).
 │
 ├── docs/                  Lo que publica GitHub Pages (el nombre lo exige GitHub). TODO GENERADO: no editar a mano.
 │   ├── index.html         La app v1 del teléfono (v1/construir_web.py).
 │   ├── manifest.webmanifest  Nombre, ícono y colores para «Instalar app».
-│   ├── sw.js              Service worker: la app abre sin internet.
-│   └── iconos/            PNG del ícono (v1/diseno/generar_iconos.py).
+│   ├── sw.js              Service worker: la app abre sin internet. No atiende la carpeta v2/.
+│   ├── iconos/            PNG del ícono (v1/diseno/generar_iconos.py).
+│   └── v2/                La app v2 armada (cd v2; npm run publicar): https://matenilg.github.io/proyecto-gym/v2/
 │
 ├── documentacion/
 │   ├── FUENTES.md         Fuentes de los modos y del calentamiento (las 5 a 8, por revisar).

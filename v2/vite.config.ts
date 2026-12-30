@@ -13,8 +13,10 @@ export default defineConfig({
       registerType: "prompt", // con versión nueva, la app pregunta antes de recargar
       includeAssets: ["iconos/*.png"],
       manifest: {
-        name: "Fornnido",
-        short_name: "Fornnido",
+        // «v2» mientras conviva con la v1 en el teléfono (paso 7: vuelve a «Fornnido»).
+        name: "Fornnido v2",
+        short_name: "Fornnido v2",
+        id: "./", // identidad de la app instalada: la carpeta /v2/, distinta de la v1
         description: "Registro de entrenamiento con sugerencias explicables.",
         lang: "es",
         start_url: "./",

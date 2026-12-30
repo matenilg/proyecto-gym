@@ -38,6 +38,6 @@ test("rechaza un archivo que no es un respaldo", async ({ page }) => {
 test("avisa si la app ya está abierta en otra pestaña", async ({ page, context }) => {
   await abrir(page);
   const otra = await context.newPage();
-  await otra.goto("/");
+  await otra.goto("./");
   await expect(otra.getByRole("alert")).toContainText("ya está abierta en otra pestaña");
 });

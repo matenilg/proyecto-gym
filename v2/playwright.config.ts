@@ -17,11 +17,11 @@ export default defineConfig({
     ...devices["Pixel 7"],
     channel: conEdge ? "msedge" : undefined,
     launchOptions: enLaNube ? { executablePath: chromiumDeLaNube } : {},
-    baseURL: "http://localhost:4173",
+    baseURL: "http://localhost:4173/v2/", // la misma carpeta que en GitHub Pages; las pruebas abren "./"
   },
   webServer: {
-    command: "npm run build && npx vite preview --port 4173 --strictPort",
-    url: "http://localhost:4173",
+    command: "npm run build && npx vite preview --base /v2/ --port 4173 --strictPort",
+    url: "http://localhost:4173/v2/",
     reuseExistingServer: !enGitHub,
     timeout: 120_000,
   },

@@ -55,5 +55,7 @@ self.addEventListener("fetch", (evento) => {
   const pedido = evento.request;
   const url = new URL(pedido.url);
   if (pedido.method !== "GET" || !url.protocol.startsWith("http")) return;
+  // La carpeta v2/ es de la v2, que tiene su propio service worker: la v1 no la toca.
+  if (url.origin === self.location.origin && url.pathname.startsWith(new URL("v2/", self.location).pathname)) return;
   evento.respondWith(url.origin === self.location.origin ? primeroInternet(pedido) : primeroGuardado(pedido));
 });

@@ -114,6 +114,31 @@ def test_service_worker_borra_solo_los_caches_de_la_v1():
     assert json.loads(resultado.stdout) == ["fornnido-v1", de_la_v2, "otra-app"]
 
 
+# Otro navegador de mentira: manda un pedido al «fetch» y cuenta si la v1 lo respondió.
+SIMULADOR_FETCH = """
+const eventos = {};
+globalThis.self = { addEventListener: (tipo, f) => { eventos[tipo] = f; },
+                    location: new URL("https://matenilg.github.io/proyecto-gym/sw.js") };
+globalThis.fetch = async () => new Response("ok");
+globalThis.caches = { match: async () => undefined, open: async () => ({ put: async () => {} }) };
+%s
+const respondidos = [];
+for (const url of JSON.parse(process.argv[1])) {
+  eventos.fetch({ request: new Request(url), respondWith: () => respondidos.push(url) });
+}
+console.log(JSON.stringify(respondidos));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="necesita Node.js (el mismo de la v2)")
+def test_service_worker_no_atiende_la_carpeta_de_la_v2():
+    base = "https://matenilg.github.io/proyecto-gym/"
+    pedidos = [base, base + "index.html", base + "v2/", base + "v2/assets/app.js", base + "v2-no-es/x.js"]
+    resultado = subprocess.run(["node", "-e", SIMULADOR_FETCH % SERVICE_WORKER, json.dumps(pedidos)],
+                               capture_output=True, text=True, encoding="utf-8", check=True)
+    assert json.loads(resultado.stdout) == [base, base + "index.html", base + "v2-no-es/x.js"]
+
+
 def test_docs_tiene_el_service_worker_actual():
     publicado = (DOCS / "sw.js").read_text(encoding="utf-8")
     assert publicado == SERVICE_WORKER, "Ejecuta construir_web.py y haz commit de docs/"
