@@ -70,7 +70,6 @@ def test_manifiesto_instalable():
     manifiesto = construir_manifiesto()
     json.dumps(manifiesto)  # debe poder escribirse como JSON
     assert manifiesto["name"] == "Fornnido" and manifiesto["display"] == "standalone"
-    assert manifiesto["start_url"] == "./"  # relativo: funciona en /proyecto-gym/ de GitHub Pages
     # Chrome exige íconos de 192 y 512 px para ofrecer «Instalar app».
     tamanos = {icono["sizes"] for icono in manifiesto["icons"]}
     assert {"192x192", "512x512"} <= tamanos
@@ -85,6 +84,16 @@ def test_los_iconos_existen():
         assert cabecera[:8] == b"\x89PNG\r\n\x1a\n"
         ancho, alto = int.from_bytes(cabecera[16:20], "big"), int.from_bytes(cabecera[20:24], "big")
         assert (ancho, alto) == (tamano, tamano)
+
+
+def test_manifiesto_solo_es_dueno_de_su_pagina():
+    # Si el alcance fuera toda la carpeta ("./"), Android abriría /v2/ dentro de la app de la v1.
+    manifiesto = construir_manifiesto()
+    assert manifiesto["scope"] == "./index.html"
+    assert manifiesto["start_url"] == "./index.html"  # debe quedar dentro del alcance
+    # La «cédula» de la app instalada: la misma que tenía antes sin id (su start_url de entonces).
+    # Si cambiara, el teléfono la tomaría por otra app.
+    assert manifiesto["id"] == "/proyecto-gym/"
 
 
 def test_service_worker_guarda_para_usar_sin_internet():

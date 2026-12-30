@@ -135,9 +135,20 @@ async function primeroInternet(pedido) {
   try {
     return await conLimite(descarga, ESPERA_MAXIMA_MS);
   } catch {
-    const guardada = await caches.match(pedido, { ignoreSearch: true });
+    const guardada = await caches.match(pedido, { ignoreSearch: true }) || await paginaGemela(pedido);
     return guardada || descarga;  // sin copia: se sigue esperando a internet
   }
+}
+
+// "./" e "./index.html" son la misma página. La app instalada ahora abre "index.html", pero la copia
+// guardada puede estar con el otro nombre: sin internet, se usa la que haya.
+async function paginaGemela(pedido) {
+  if (pedido.mode !== "navigate") return undefined;
+  const carpeta = new URL("./", self.location).href;
+  const url = pedido.url.split(/[?#]/)[0];
+  if (url === carpeta) return caches.match(carpeta + "index.html");
+  if (url === carpeta + "index.html") return caches.match(carpeta);
+  return undefined;
 }
 
 async function primeroGuardado(pedido) {
@@ -187,8 +198,10 @@ def construir_manifiesto() -> dict:
         "short_name": NOMBRE,
         "description": "Registro de entrenamiento con sugerencias de progresión.",
         "lang": "es",
-        "start_url": "./",
-        "scope": "./",
+        # Dueña solo de su página: con "./" (toda la carpeta), Android abría /v2/ dentro de esta app.
+        "id": "/proyecto-gym/",          # su identidad de siempre (antes, sin id, era su start_url "./")
+        "start_url": "./index.html",
+        "scope": "./index.html",
         "display": "standalone",       # pantalla completa, sin la barra del navegador
         "orientation": "portrait",
         "background_color": COLOR_FONDO,  # pantalla de carga al abrir

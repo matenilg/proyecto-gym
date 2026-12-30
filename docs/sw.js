@@ -38,9 +38,20 @@ async function primeroInternet(pedido) {
   try {
     return await conLimite(descarga, ESPERA_MAXIMA_MS);
   } catch {
-    const guardada = await caches.match(pedido, { ignoreSearch: true });
+    const guardada = await caches.match(pedido, { ignoreSearch: true }) || await paginaGemela(pedido);
     return guardada || descarga;  // sin copia: se sigue esperando a internet
   }
+}
+
+// "./" e "./index.html" son la misma página. La app instalada ahora abre "index.html", pero la copia
+// guardada puede estar con el otro nombre: sin internet, se usa la que haya.
+async function paginaGemela(pedido) {
+  if (pedido.mode !== "navigate") return undefined;
+  const carpeta = new URL("./", self.location).href;
+  const url = pedido.url.split(/[?#]/)[0];
+  if (url === carpeta) return caches.match(carpeta + "index.html");
+  if (url === carpeta + "index.html") return caches.match(carpeta);
+  return undefined;
 }
 
 async function primeroGuardado(pedido) {
