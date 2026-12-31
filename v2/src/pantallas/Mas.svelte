@@ -2,8 +2,9 @@
 <script lang="ts">
 import type { EjercicioGuardado } from "../bd/bd";
 import type { BaseAbierta } from "../bd/cliente";
+import { leerBaseDeLaV1 } from "../bd/desdeV1";
 import { nombreArchivo } from "../bd/respaldo";
-import { hoy } from "../logica/fechas";
+import { fechaParaMostrar, hoy } from "../logica/fechas";
 import AgregarEjercicio from "./mas/AgregarEjercicio.svelte";
 import ImportarNotas from "./mas/ImportarNotas.svelte";
 import OpcionesEjercicio from "./mas/OpcionesEjercicio.svelte";
@@ -17,7 +18,8 @@ let vista = $state("Según el ejercicio");
 let ejercicios = $state.raw<EjercicioGuardado[]>([]); // una sola lista para todas las secciones
 let series = $state<number | null>(null); // null mientras cuenta
 let mensaje = $state("");
-let porRestaurar = $state.raw<{ nombre: string; datos: Uint8Array } | null>(null); // elegido, falta confirmar
+// Elegido, falta confirmar: un archivo o los datos de la v1. «que» lo describe y «listo» es el aviso al terminar.
+let porRestaurar = $state.raw<{ que: string; listo: string; datos: Uint8Array } | null>(null);
 let confirmado = $state(false);
 let restauraciones = $state(0); // sube al restaurar: las secciones se vuelven a crear con los datos nuevos
 
@@ -56,8 +58,26 @@ async function elegirArchivo(evento: Event) {
   cancelarRestaurar();
   const datos = new Uint8Array(await archivo.arrayBuffer());
   campo.value = ""; // para poder elegir el mismo archivo otra vez
-  if (await abierta.base.esRespaldoValido(datos)) porRestaurar = { nombre: archivo.name, datos };
+  if (await abierta.base.esRespaldoValido(datos))
+    porRestaurar = { que: `«${archivo.name}»`, listo: "✅ Respaldo restaurado.", datos };
   else mensaje = "❌ El archivo no es un respaldo válido de esta app.";
+}
+
+// Traer de la v1: la misma restauración, pero los bytes salen del almacenamiento de la v1 en este navegador.
+async function buscarDatosDeLaV1() {
+  cancelarRestaurar();
+  const datos = await leerBaseDeLaV1().catch(() => null);
+  const resumen = datos ? await abierta.base.resumirRespaldo(datos) : null;
+  if (!datos || !resumen) {
+    mensaje = "No encontré datos de la v1 en este navegador. Descarga un respaldo en la v1 y restáuralo aquí.";
+    return;
+  }
+  const ultima = resumen.ultimaFecha ? `, la última del ${fechaParaMostrar(resumen.ultimaFecha)}` : "";
+  porRestaurar = {
+    que: `los datos de la v1 (${resumen.series} ${resumen.series === 1 ? "serie" : "series"}${ultima})`,
+    listo: "✅ Datos de la v1 traídos.",
+    datos,
+  };
 }
 
 function cancelarRestaurar() {
@@ -68,14 +88,14 @@ function cancelarRestaurar() {
 
 async function restaurar() {
   if (!porRestaurar || !confirmado) return;
-  const { datos } = porRestaurar;
+  const { datos, listo } = porRestaurar;
   cancelarRestaurar();
   try {
     await abierta.base.restaurarRespaldo(datos);
     await actualizar();
     restauraciones++;
     alCambiar();
-    mensaje = "✅ Respaldo restaurado.";
+    mensaje = listo;
   } catch (e) {
     mensaje = `❌ ${e instanceof Error ? e.message : String(e)}`;
   }
@@ -110,9 +130,10 @@ async function restaurar() {
       ⬆️ Restaurar respaldo
       <input type="file" accept=".db,application/x-sqlite3,application/octet-stream" onchange={elegirArchivo} hidden />
     </label>
+    <button type="button" class="boton-secundario" onclick={buscarDatosDeLaV1}>📲 Traer datos de la v1</button>
     {#if porRestaurar}
       <div class="confirmar" role="group" aria-label="Confirmar restauración">
-        <p>Vas a restaurar «{porRestaurar.nombre}».</p>
+        <p>Vas a restaurar {porRestaurar.que}.</p>
         <label><input type="checkbox" bind:checked={confirmado} /> Entiendo que reemplaza mis datos actuales</label>
         <div class="chips">
           <button type="button" class="boton-secundario" onclick={cancelarRestaurar}>Cancelar</button>

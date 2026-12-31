@@ -52,7 +52,8 @@ Proyecto-Gym/
 │   ├── src/bd/            Base de datos (SQLite en el navegador):
 │   │   ├── bd.ts          Tablas, guardar y leer (traducción de db.py). Mismo esquema que la v1.
 │   │   ├── carga.ts       Cargar configuración y base grande; guardar lo importado de las notas.
-│   │   ├── respaldo.ts    Validar un respaldo .db antes de restaurarlo.
+│   │   ├── respaldo.ts    Validar un respaldo .db antes de restaurarlo y resumir qué trae (series, última fecha).
+│   │   ├── desdeV1.ts     Leer la base de la v1 desde IndexedDB (donde la guarda stlite), para traerla sin archivo.
 │   │   ├── trabajador.ts  El worker: abre la base en el almacenamiento del navegador (OPFS) y atiende pedidos.
 │   │   ├── cliente.ts     Lo que usan las pantallas: await base.listarEjercicios(), etc.
 │   │   ├── consultas.ts   Lo que necesita cada pantalla en un solo viaje al worker (datosParaRegistrar, datosParaProgreso).
@@ -66,7 +67,8 @@ Proyecto-Gym/
 │   ├── src/main.ts        Punto de entrada: monta App.svelte.
 │   ├── src/vite-env.d.ts  Tipos de lo que agregan Vite, Svelte y el PWA.
 │   ├── e2e/               Pruebas en navegador (Playwright), servidas en /v2/ como en GitHub Pages; ayuda.ts: pasos comunes.
-│   │                      sin_internet.spec.ts: abre sin red. datos/respaldo_v1.db: respaldo de prueba.
+│   │                      sin_internet.spec.ts: abre sin red. desde_v1.spec.ts: traer los datos de la v1.
+│   │                      datos/respaldo_v1.db: respaldo de prueba.
 │   ├── public/iconos/     Íconos de Fornnido (copia de docs/iconos).
 │   ├── index.html         Página de la v2.
 │   ├── package.json       Librerías y comandos (npm run ...). package-lock.json fija las versiones exactas.

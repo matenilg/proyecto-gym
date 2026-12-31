@@ -8,7 +8,7 @@ import sqlite3InitModule, { type OpfsSAHPoolDatabase, type SAHPoolUtil } from "@
 import * as bd from "./bd";
 import * as carga from "./carga";
 import * as consultas from "./consultas";
-import { esRespaldoValido } from "./respaldo";
+import { esRespaldoValido, type ResumenRespaldo, resumirRespaldo } from "./respaldo";
 
 const ARCHIVO = "/fornnido.db";
 const ANTES_DE_RESTAURAR = "/fornnido.antes_de_restaurar.db";
@@ -58,6 +58,7 @@ export type Estado = { versionSqlite: string; archivo: string };
 export type Api = { [K in keyof typeof conBase]: SinBase<(typeof conBase)[K]> } & {
   estado: () => Estado;
   esRespaldoValido: (datos: Uint8Array) => boolean;
+  resumirRespaldo: (datos: Uint8Array) => ResumenRespaldo | null;
   exportarRespaldo: () => Uint8Array;
   restaurarRespaldo: (datos: Uint8Array) => Promise<void>;
 };
@@ -90,6 +91,7 @@ async function iniciar(): Promise<Api> {
 
   api.estado = () => ({ versionSqlite: sqlite3.version.libVersion, archivo: ARCHIVO });
   api.esRespaldoValido = (datos: Uint8Array) => esRespaldoValido(sqlite3, datos); // antes de pedir confirmación
+  api.resumirRespaldo = (datos: Uint8Array) => resumirRespaldo(sqlite3, datos); // qué trae, antes de confirmar
   api.exportarRespaldo = () => pool.exportFile(ARCHIVO);
   api.restaurarRespaldo = async (datos: Uint8Array) => {
     if (!esRespaldoValido(sqlite3, datos)) throw new Error("El archivo no es un respaldo válido de esta app.");
