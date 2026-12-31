@@ -107,7 +107,7 @@ Descartados por ahora (27-12-2026, decisión del usuario): asistente con IA y m�
 
 Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, app web instalable): el usuario partió el plan sin elegir otra opción. Motivo: la v1 demora 10 a 15 s en abrir porque arranca Python en el navegador. La v1 sigue siendo la oficial hasta que la v2 la iguale.
 
-- [ ] 1. Medir cuánto demora en abrir la v1 en el teléfono (línea base). Lo hace el usuario.
+- [x] 1. Medir cuánto abre cada una en el teléfono (30-12-2026): la v1 demora 10 a 15 s y la v2 abre al instante («altiro»), según el usuario. Objetivo de la Fase 4 cumplido.
 - [x] 2. Proyecto `v2/` con Vite, TypeScript y Vitest (avisados antes de instalar). La app armada pesa 3 KB y en el PC carga en ~0,15 s.
 - [x] 2b. Las 6 herramientas aprobadas por el usuario quedaron configuradas: Svelte, vite-plugin-pwa, Playwright, Capacitor (sin APK aún), Biome y GitHub Actions. `npm run todo` pasa completo.
 - [x] Orden del proyecto (27-12-2026): la v1 pasó a `v1/`, los documentos a `documentacion/`; raíz limpia.
@@ -131,7 +131,7 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - [x] Gráfico del peso corporal en Más (28-12-2026): tarjeta «Evolución del peso», con el mismo componente de Progreso (`Grafico.svelte`). Desde 2 registros.
   Incluye, de la lógica: `filtrar_ejercicios` (por tipo de día) y proponer ejercicios por GitHub (`linea_configuracion`, `url_propuesta`, `normalizar_video`).
 - [x] 6. Uso sin internet y publicación en `/v2` (30-12-2026). `npm run publicar` arma la app en `docs/v2/` (como la v1, sin cambiar GitHub Pages). Se llama «Fornnido v2» mientras conviva con la v1. Las pruebas en navegador sirven la app en `/v2/`, y `sin_internet.spec.ts` comprueba que abre sin red (falla si se bloquea el service worker). El service worker de la v1 ya no atiende `v2/`. Probadas las dos juntas desde `docs/`: cada una con su caché y las dos abren sin internet.
-  - Pendiente (lo hace el usuario): abrir https://matenilg.github.io/proyecto-gym/v2/ en el teléfono, instalarla, abrirla en modo avión y restaurar un respaldo de la v1.
+  - Probado en el teléfono (30-12-2026): la v2 funciona y abre al instante. Pendiente (usuario): abrirla en modo avión y restaurar un respaldo de la v1 (es la migración del paso 7).
   - Visto en el teléfono (30-12-2026): con la v1 instalada, Android abría `/v2/` dentro de la app de la v1 (su alcance era toda la carpeta), y no ofrecía instalar la v2. Arreglo aprobado por el usuario: el manifiesto de la v1 ahora tiene `scope` y `start_url` en `./index.html`, e `id` en `/proyecto-gym/` (su identidad de siempre: no hay que reinstalarla). Su service worker, sin internet, usa la copia de `./` si le piden `index.html`, y al revés. Chrome aplica el manifiesto nuevo a la app instalada al abrirla (puede tardar hasta un día). Pendiente (usuario): abrir la v1 con internet unas veces y comprobar que `/v2/` ya no se abre dentro de ella.
 - [ ] 7. Probar en el gym, pasar los datos y retirar la v1. Al retirarla, la v2 vuelve a llamarse «Fornnido» (`vite.config.ts`).
 
