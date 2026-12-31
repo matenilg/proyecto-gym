@@ -135,7 +135,9 @@ Plan completo: `documentacion/PLAN_FASE4.md`. Elegida la opción A (TypeScript, 
   - Visto en el teléfono (30-12-2026): con la v1 instalada, Android abría `/v2/` dentro de la app de la v1 (su alcance era toda la carpeta), y no ofrecía instalar la v2. Arreglo aprobado por el usuario: el manifiesto de la v1 ahora tiene `scope` y `start_url` en `./index.html`, e `id` en `/proyecto-gym/` (su identidad de siempre: no hay que reinstalarla). Su service worker, sin internet, usa la copia de `./` si le piden `index.html`, y al revés. Chrome aplica el manifiesto nuevo a la app instalada al abrirla (puede tardar hasta un día). Pendiente (usuario): abrir la v1 con internet unas veces y comprobar que `/v2/` ya no se abre dentro de ella.
 - [ ] 7. Probar en el gym, pasar los datos y retirar la v1.
   - [x] Traer los datos de la v1 sin archivo (30-12-2026, pedido por el usuario): botón «📲 Traer datos de la v1» en Más > Respaldo. Lee la base que stlite deja en IndexedDB (`/mnt` > `FILE_DATA` > `/mnt/gym.db`, el mismo dominio), muestra cuántas series trae y la última fecha, y usa la misma confirmación y restauración que un respaldo (con copia de lo que había). Probado con la v1 real: una serie guardada en la v1 llegó a la v2. El respaldo manual sigue disponible.
-  - Pendiente (usuario): descargar un respaldo de la v1 y guardarlo, y después traer los datos en la v2 del teléfono. Al retirarla, la v2 vuelve a llamarse «Fornnido» (`vite.config.ts`).
+  - [x] Datos migrados en el teléfono (30-12-2026): el usuario trajo sus datos de la v1 a la v2 y se ven bien. Desde ahora se registra solo en la v2.
+  - [ ] Usar la v2 en el gym unas sesiones (con modo avión al menos una vez, y el temporizador: vibración, pantalla encendida, teléfono bloqueado).
+  - [ ] Retirar la v1: la v2 vuelve a llamarse «Fornnido», y se decide qué pasa con la dirección de la v1 (la raíz de la página). Al retirarla, la v2 vuelve a llamarse «Fornnido» (`vite.config.ts`).
 
 ## Pendientes
 
